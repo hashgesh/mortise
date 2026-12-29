@@ -170,3 +170,49 @@ small { display: block; font-size: 13px; color: var(--soft); overflow-wrap: anyw
   .checks { grid-template-columns: minmax(0, 1fr) }
   .results { max-height: none }
 }
+
+/* Visual explanation: one picture that changes from step to step. Colors come from the theme. */
+.ders:has(.story) { overflow-y: auto; grid-template-rows: max-content 1fr }
+.ders:has(.story) > :is(article, aside) { overflow: visible }
+.story { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 290px; border-bottom: 1px solid var(--line) }
+.picture { width: 100%; max-height: 440px; padding: 16px 20px; align-self: center }
+.picture text { fill: var(--ink); font: 600 14px var(--mono) }
+.picture [data-layer=log] { --hue: var(--accent) }
+.picture [data-layer=cache] { --hue: var(--blue) }
+.picture [data-layer=core] { --hue: var(--ok) }
+.picture [data-layer=time] { --hue: var(--soft) }
+.picture rect { stroke: var(--hue); stroke-width: 2; transition: x .7s, y .7s, width .7s, height .7s }
+.picture .layer rect { fill: color-mix(in srgb, var(--hue) 10%, var(--bg)) }
+.picture .job rect { fill: color-mix(in srgb, var(--hue) 24%, var(--bg)) }
+.picture g, .picture g text { transition: transform .7s, opacity .4s }
+.picture .job text { font: 14px system-ui, 'Segoe UI', sans-serif }
+.picture .job[data-layer=core] text { font-weight: 700 }
+.picture .note, .picture .job .note { fill: var(--soft); font: 400 13px system-ui, 'Segoe UI', sans-serif }
+.picture [data-hidden] { opacity: 0 }
+.picture .record { font-weight: 400; font-size: 13px }
+.picture .value { font-size: 13px }
+.route, .arrow { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.traveler { fill: var(--accent); stroke: var(--ink); stroke-width: 2; animation: travel linear both }
+.late { animation: appear .3s both }
+@keyframes travel { from { offset-distance: 0% } to { offset-distance: 100% } }
+@keyframes appear { from { opacity: 0 } }
+.steps { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; background: var(--chrome); border-left: 1px solid var(--line) }
+.steps > * { flex-shrink: 0 }
+.ders .steps :is(ol, li, p) { margin: 0; padding: 0 }
+.steps ol { list-style: none }
+.steps li button { width: 100%; gap: 10px; padding: 0 8px; border-color: transparent; background: none }
+.steps li button:hover { background: var(--hover) }
+.steps li b { color: var(--soft); font-weight: 400 }
+.steps [aria-current] { background: var(--bg); border-color: var(--line); font-weight: 600 }
+.steps p { min-height: 8.5em; user-select: text }
+@media (max-width: 1100px) {
+  .story { grid-template-columns: minmax(0, 1fr) }
+  .steps { border-left: 0; border-top: 1px solid var(--line) }
+  .steps ol { display: flex; flex-wrap: wrap }
+  .steps li button { width: auto }
+  .steps p { min-height: 4.5em }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picture *, .traveler, .late { transition: none; animation: none }
+  .traveler { offset-distance: 100% }
+}

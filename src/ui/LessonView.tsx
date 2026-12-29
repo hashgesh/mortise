@@ -1,6 +1,8 @@
 import { tracks } from '../content';
 import type { Topic } from '../content/types';
+import { visuals } from '../content/visuals';
 import { useMessages, useStore } from '../store';
+import { LayerStoryView } from './LayerStoryView';
 
 export function LessonView({ topic }: { topic: Topic }) {
   const lesson = topic.lesson!;
@@ -8,8 +10,10 @@ export function LessonView({ topic }: { topic: Topic }) {
   const t = useMessages();
   const antipattern = tracks[locale].find((x) => x.id === 'antipatterns')!.topics.includes(topic);
   const group = tracks[locale].flatMap((x) => x.groups ?? []).find((g) => g.topics.includes(topic));
+  const story = visuals[locale][topic.id];
   return (
     <>
+      {story && <LayerStoryView key={topic.id} story={story} />}
       <article tabIndex={0}>
         <h2>{t.idea}</h2>
         {lesson.idea.map((p) => <p key={p}>{p}</p>)}
