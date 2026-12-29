@@ -89,5 +89,10 @@ export default function CodeEditor({ files, active, onChange }: Props) {
     if (editor.current && editor.current.getModel() !== target) editor.current.setModel(target);
   }, [files, active]);
 
+  // Monaco only rechecks the file being edited. Recheck all of them when files are added, removed
+  // or switched, so imports are not reported as missing.
+  const names = Object.keys(files).join();
+  useEffect(() => monaco.typescript.typescriptDefaults.setExtraLibs([]), [names, active]);
+
   return <div className="editor" ref={host} />;
 }

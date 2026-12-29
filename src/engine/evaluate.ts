@@ -79,6 +79,20 @@ function findVariantBranching(files: Files, variants: string[]): string[] {
   });
 }
 
+/** Files from `targets` that `from` imports, directly or through other files. Type imports count too. */
+function findDependencies(files: Files, from: string, targets: string[]): string[] {
+  const seen = new Set<string>();
+  const follow = (name: string) => {
+    if (seen.has(name) || !Object.hasOwn(files, name)) return;
+    seen.add(name);
+    for (const { fileName } of ts.preProcessFile(files[name], true, true).importedFiles) {
+      follow(`${fileName.replace(/^\.\//, '').replace(/\.(js|ts)$/, '')}.ts`);
+    }
+  };
+  follow(from);
+  return targets.filter((f) => seen.has(f));
+}
+
 function runTests(files: Files, exercise: Exercise, cases: TestCase[], t: Messages) {
   let exports: Record<string, any>;
   try {
@@ -92,13 +106,14 @@ function runTests(files: Files, exercise: Exercise, cases: TestCase[], t: Messag
   let usesCore = false;
   const tests = cases.map(({ name, run }): Check => {
     try {
-      const subject = exports[exercise.factory]();
+      const output: string[] = [];
+      const subject = exports[exercise.factory]((line: string) => { output.push(line); });
       const Core = load(files, exercise.core.file, t)[exercise.core.className];
       // Modules are loaded separately, so names in the prototype chain are compared instead of class identity.
       for (let p = subject && Object.getPrototypeOf(subject); p; p = Object.getPrototypeOf(p)) {
         if (Core && p.constructor?.name === exercise.core.className) usesCore = true;
       }
-      run(subject);
+      run(subject, output);
       return { name, ok: true };
     } catch (e) {
       return { name, ok: false, detail: message(e) };
@@ -115,13 +130,13 @@ export function evaluate(exercise: Exercise, files: Files, phase: Phase, baselin
   const { tests, usesCore } = runTests(files, exercise, cases, t);
   const { file: coreFile, className } = exercise.core;
 
-  const branching = findVariantBranching(files, exercise.variants);
   const structure: Check[] = [
-    {
-      name: t.noBranching,
-      ok: branching.length === 0,
-      detail: branching.length ? t.branchingIn(branching.join(', ')) : undefined,
-    },
+    ...exercise.checks.map((check): Check => {
+      const found = check.kind === 'branching'
+        ? findVariantBranching(files, check.variants)
+        : findDependencies(files, coreFile, check.files);
+      return { name: check.name, ok: !found.length, detail: found.length ? `${found.join(', ')}: ${check.detail}` : undefined };
+    }),
     {
       name: t.usesCore(className),
       ok: usesCore,
@@ -145,7 +160,7 @@ export function evaluate(exercise: Exercise, files: Files, phase: Phase, baselin
       ok: same,
       detail: same
         ? undefined
-        : t.coreChanged,
+        : exercise.coreAdvice,
     });
   }
 

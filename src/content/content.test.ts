@@ -22,4 +22,11 @@ it('English content has no Turkish text left and quiz answers match', () => {
   expect(JSON.stringify(tracks.en)).not.toMatch(turkish);
   const answers = (l: 'tr' | 'en') => tracks[l].flatMap((t) => t.topics.map((x) => x.lesson!.quiz.map((q) => q.answer)));
   expect(answers('en')).toEqual(answers('tr'));
+  const exercises = (l: 'tr' | 'en') => tracks[l].flatMap((t) => t.topics.map((x) => x.exercise));
+  const names = (l: 'tr' | 'en') => exercises(l).map((e) => e && [...e.tests, ...e.change.tests, ...e.checks].map((c) => c.name));
+  names('en').forEach((list, i) => list?.forEach((name, j) => expect(name).not.toBe(names('tr')[i]![j])));
+  exercises('en').forEach((e, i) => {
+    const other = exercises('tr')[i];
+    expect([e?.rules.length, e?.hints.length]).toEqual([other?.rules.length, other?.hints.length]);
+  });
 });

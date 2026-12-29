@@ -47,12 +47,9 @@ const tr = {
   loadFailed: 'Kod yüklenemedi',
   importMissing: (from: string, spec: string) => `${from}: "${spec}" bulunamadı`,
   exportMissing: (file: string, fn: string) => `${file} dosyası ${fn} fonksiyonunu export etmeli`,
-  noBranching: 'Yöntem adına göre dallanma yok',
-  branchingIn: (files: string) => `${files} içinde tek fonksiyon birden fazla yöntemi ayırt ediyor`,
-  usesCore: (cls: string) => `Hesap hâlâ ${cls} üzerinden yapılıyor`,
+  usesCore: (cls: string) => `${cls} sınıfı hâlâ kullanılıyor`,
   mustReturn: (fn: string, cls: string) => `${fn}() bir ${cls} döndürmeli`,
   coreSame: (file: string) => `${file} yeni istekte değişmedi`,
-  coreChanged: 'Yeni yöntem için çalışan sınıfı açman gerekti. 1. aşamaya dönüp yöntem listesini sınıfın dışından vermeyi dene.',
 };
 
 export type Messages = typeof tr;
@@ -98,12 +95,9 @@ const en: Messages = {
   loadFailed: 'The code could not be loaded',
   importMissing: (from, spec) => `${from}: "${spec}" was not found`,
   exportMissing: (file, fn) => `${file} must export the ${fn} function`,
-  noBranching: 'No branching on method names',
-  branchingIn: (files) => `A single function in ${files} tells several methods apart`,
-  usesCore: (cls) => `Fees are still calculated through ${cls}`,
+  usesCore: (cls) => `${cls} is still in use`,
   mustReturn: (fn, cls) => `${fn}() must return a ${cls}`,
   coreSame: (file) => `${file} did not change for the new request`,
-  coreChanged: 'You had to open the working class to add a method. Go back to step 1 and try passing the list of methods in from outside.',
 };
 
 export const messages: Record<Locale, Messages> = { tr, en };

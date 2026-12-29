@@ -49,6 +49,12 @@ const phrases: [string, string][] = [
   // Exercise
   ['%2.9 + 0.30 sabit ücret', '2.9% + 0.30 fixed fee'], ['Sabit ücret', 'Fixed fee'], ['%1.5, en fazla 5', '1.5%, at most 5'],
   ['Desteklenmeyen ödeme yöntemi', 'Unsupported payment method'],
+  ['Listenin sonunda durur', 'Stops at the end of the list'], ['Listenin başında durur', 'Stops at the start of the list'],
+  ['Aynı parçada kalır', 'Stays on the same track'], ['Bilinmeyen mod', 'Unknown mode'],
+  ['Teklif en yüksek teklifi geçmeli', 'A bid must beat the highest bid'],
+  ['Teklifle ilgilenen herkes buraya ekleniyor', 'Everyone interested in a bid gets added here'],
+  ['Teklifi geçilen kişi, ilk teklifte yoktur', 'The person who was outbid, missing on the first bid'],
+  ['Dış dünyaya giden mesajlar, testler bunları okur', 'Messages to the outside world, read by the tests'],
   ['Uygulamanın parçaları burada birbirine bağlanır.', 'The parts of the application are wired together here.'],
 ];
 phrases.sort((a, b) => b[0].length - a[0].length);

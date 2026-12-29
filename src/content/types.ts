@@ -20,9 +20,20 @@ export interface Lesson {
 
 export interface TestCase {
   name: string;
-  /** Receives the object returned by the entry point; the test fails if it throws. */
-  run: (subject: any) => void;
+  /**
+   * Receives the object returned by the factory and the lines written through the `output`
+   * function passed to it. The test fails if this throws.
+   */
+  run: (subject: any, output: string[]) => void;
 }
+
+/** `name` is the rule shown to the user, `detail` follows the names of the offending files. */
+export type StructureCheck = { name: string; detail: string } & (
+  /** No single function may tell several of these values apart. */
+  | { kind: 'branching'; variants: string[] }
+  /** The core file must not import these files, directly or through others. */
+  | { kind: 'independent'; files: string[] }
+);
 
 export interface Exercise {
   title: string;
@@ -36,8 +47,9 @@ export interface Exercise {
   factory: string;
   /** The file and class that must not change for the new requirement. */
   core: { file: string; className: string };
-  /** Values the code must not branch on. */
-  variants: string[];
+  /** Shown when the core had to change for the new requirement. */
+  coreAdvice: string;
+  checks: StructureCheck[];
   hints: string[];
   tests: TestCase[];
   change: { request: string; detail: string; tests: TestCase[] };

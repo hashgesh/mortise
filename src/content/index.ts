@@ -1,11 +1,13 @@
 import type { Locale } from '../i18n';
-import { ocpExercise } from './exercise.en';
+import { englishExercises } from './exercise.en';
+import { observerExercise, strategyExercise } from './exercises';
 import * as lessons from './lessons';
 import * as english from './lessons.en';
 import { ocp } from './ocp';
 import type { Topic, Track } from './types';
 
-const topic = (id: string, short: string, name: string, summary: string, lesson?: Topic['lesson']): Topic => ({ id, short, name, summary, lesson });
+const topic = (id: string, short: string, name: string, summary: string, lesson?: Topic['lesson'], exercise?: Topic['exercise']): Topic =>
+  ({ id, short, name, summary, lesson, exercise });
 
 const turkish: Track[] = [
   {
@@ -26,8 +28,8 @@ const turkish: Track[] = [
     name: 'Design patternler',
     summary: 'Tekrar eden tasarım sorunlarının bilinen çözümleri.',
     topics: [
-      topic('strategy', 'Strategy', 'Strategy', 'Kuralları birbirinin yerine takılabilir yapmak.', lessons.strategy),
-      topic('observer', 'Observer', 'Observer', 'Bir olayı, dinleyenleri tanımadan duyurmak.', lessons.observer),
+      topic('strategy', 'Strategy', 'Strategy', 'Kuralları birbirinin yerine takılabilir yapmak.', lessons.strategy, strategyExercise),
+      topic('observer', 'Observer', 'Observer', 'Bir olayı, dinleyenleri tanımadan duyurmak.', lessons.observer, observerExercise),
     ],
     upcoming: [
       'Factory Method', 'Abstract Factory', 'Builder', 'Prototype', 'Singleton', 'Adapter', 'Bridge', 'Composite', 'Decorator',
@@ -69,7 +71,7 @@ export const tracks: Record<Locale, Track[]> = {
       ...t,
       summary: english.summaries[t.id],
       lesson: englishLessons[t.id],
-      exercise: t.id === 'ocp' ? ocpExercise : undefined,
+      exercise: englishExercises[t.id],
     })),
   })),
 };

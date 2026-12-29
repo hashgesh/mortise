@@ -124,7 +124,13 @@ export function createFeeCalculator() {
     entry: 'main.ts',
     factory: 'createFeeCalculator',
     core: { file: 'feeCalculator.ts', className: 'FeeCalculator' },
-    variants: ['card', 'transfer', 'wallet', 'crypto'],
+    coreAdvice: 'Yeni yöntem için çalışan sınıfı açman gerekti. 1. aşamaya dönüp yöntem listesini sınıfın dışından vermeyi dene.',
+    checks: [{
+      kind: 'branching',
+      variants: ['card', 'transfer', 'wallet', 'crypto'],
+      name: 'Yöntem adına göre dallanma yok',
+      detail: 'tek fonksiyon birden fazla yöntemi ayırt ediyor',
+    }],
     hints: [
       'Yeni bir ödeme yöntemi geldiğinde hangi satırlar değişiyor, hangileri hep aynı kalıyor? Değişenleri ayır.',
       'Her yöntemin cevapladığı soru aynı: “Bu tutarın komisyonu ne kadar?” Bu soruyu bir interface olarak yaz.',
