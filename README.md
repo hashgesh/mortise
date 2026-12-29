@@ -1,20 +1,56 @@
 # Mortise
 
-SOLID, design patternler ve antipatternleri öğreten, uygulatan ve değerlendiren desktop uygulaması (Electron). Arayüz tarayıcıda da çalışır.
+A desktop app for learning, practising and testing your knowledge of SOLID principles, design patterns and antipatterns.
 
-    npm install
-    npm run dev     # geliştirme
-    npm test        # değerlendirme motoru testleri
-    npm run build   # dist/ klasörüne statik çıktı
-    npm run desktop # desktop penceresinde aç
-    npm run package # kurulum paketi (release/)
-    npm run check:samples # ders örneklerini derleyicilerden geçir
+## Features
 
-- `src/content`: dersler. Yeni ders: `lessons.ts` içine metin, `samples/<konu>/` içine her dil için `bad` ve `good`, `index.ts` içine kayıt.
-- Kullanıcı temaları: `~/.mortise/themes/*.json`. Örnek `desktop/example-theme.json`, biçim `desktop/theme.schema.json`.
-- `src/i18n`: arayüz metinleri (Türkçe, İngilizce). Derslerin İngilizcesi `*.en.ts` dosyalarındadır.
-- `src/engine`: kullanıcı kodunu worker içinde derler, test eder ve AST ile inceler. Dallanma ve değişiklik kontrolleri OCP tarzı egzersizler içindir; diğer konular kendi yapı kontrollerini ister.
-- `src/ui`: konu ağacı ve anlatım, kod, quiz, egzersiz sekmeleri.
-- `desktop`: Electron penceresi, menü çubuğu ve kısayollar.
+- **Lessons** on the five SOLID principles, Strategy, Observer and the God Object antipattern. More topics are planned.
+- **Code samples** for every lesson, before and after, in Java, C#, TypeScript, Python, Go and C++.
+- **Quizzes** for each lesson.
+- **Hands-on exercise** (Open/Closed Principle, in TypeScript): refactor the code, then handle a new feature request. Your code is compiled, tested and checked for structure inside the app.
+- **Interface in English and Turkish.**
+- **Themes:** system, light, dark, sepia, high contrast, or your own JSON file.
 
-İçerik ve kodlar özgündür; dış kaynaklara yalnızca bağlantı verilir.
+## Getting started
+
+Requires a recent version of Node.js.
+
+```sh
+npm install
+npm run desktop
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server (runs in the browser) |
+| `npm run build` | Type-check and build into `dist/` |
+| `npm run desktop` | Build and open the desktop window |
+| `npm test` | Run the tests |
+| `npm run check:samples` | Run the lesson samples through their compilers and interpreters |
+| `npm run package` | Build a desktop package into `release/` |
+
+## Custom themes
+
+Put a `.json` file in `~/.mortise/themes/` (on Windows, `C:\Users\<you>\.mortise\themes\`). It appears in the theme list, and changes apply as soon as you save the file. The **Theme folder** button in the status bar opens this folder.
+
+```json
+{
+  "$schema": "../theme.schema.json",
+  "name": "My theme",
+  "base": "dark",
+  "colors": { "background": "#10231f", "text": "#e4f1ea", "accent": "#f2a65a" },
+  "syntax": { "keyword": "#f2a65a" }
+}
+```
+
+Colors you leave out come from `base` (`light` or `dark`). See the [example theme](desktop/example-theme.json) and the [schema](desktop/theme.schema.json) for all fields.
+
+## Project structure
+
+- `src/content`: lessons and code samples. To add a lesson, write its text in `lessons.ts` and `lessons.en.ts`, add `bad` and `good` samples for each language under `samples/<topic>/`, and register it in `index.ts`.
+- `src/engine`: compiles, tests and inspects the user's code in a Web Worker.
+- `src/i18n`: interface text.
+- `src/ui`: topic tree and the lesson, code, quiz and exercise views.
+- `desktop`: Electron window, menu, shortcuts and theme files.
+
+All lessons and code samples are original. External sources are only linked for further reading.
