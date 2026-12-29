@@ -1,6 +1,6 @@
 import ts from 'typescript';
 import { messages, type Locale, type Messages } from '../i18n';
-import type { Exercise, Files, TestCase } from '../content/types';
+import type { Exercise, Files, StructureCheck, TestCase } from '../content/types';
 
 export type Phase = 1 | 2;
 export interface Check { name: string; ok: boolean; detail?: string }
@@ -110,8 +110,12 @@ function runTests(files: Files, exercise: Exercise, cases: TestCase[], t: Messag
       const subject = exports[exercise.factory]((line: string) => { output.push(line); });
       const Core = load(files, exercise.core.file, t)[exercise.core.className];
       // Modules are loaded separately, so names in the prototype chain are compared instead of class identity.
-      for (let p = subject && Object.getPrototypeOf(subject); p; p = Object.getPrototypeOf(p)) {
-        if (Core && p.constructor?.name === exercise.core.className) usesCore = true;
+      // The factory returns either the core object or a plain object that holds some.
+      for (const candidate of [subject, ...Object.values(subject ?? {})]) {
+        if (typeof candidate !== 'object' || !candidate) continue;
+        for (let p = Object.getPrototypeOf(candidate); p; p = Object.getPrototypeOf(p)) {
+          if (Core && p.constructor?.name === exercise.core.className) usesCore = true;
+        }
       }
       run(subject, output);
       return { name, ok: true };
@@ -120,6 +124,43 @@ function runTests(files: Files, exercise: Exercise, cases: TestCase[], t: Messag
     }
   });
   return { tests, usesCore };
+}
+
+/** All nodes of a file that satisfy the test. */
+function findNodes<T extends ts.Node>(files: Files, file: string, test: (node: ts.Node) => node is T): T[] {
+  const found: T[] = [];
+  const visit = (node: ts.Node) => {
+    if (test(node)) found.push(node);
+    ts.forEachChild(node, visit);
+  };
+  visit(parse(file, files[file] ?? ''));
+  return found;
+}
+
+/** What breaks the rule: names of files, classes or identifiers. Empty if it holds. */
+function findProblems(check: StructureCheck, exercise: Exercise, files: Files): string[] {
+  const { file, className } = exercise.core;
+  switch (check.kind) {
+    case 'branching': return findVariantBranching(files, check.variants);
+    case 'independent': return findDependencies(files, file, check.files);
+    case 'extended': {
+      const parents = Object.keys(files).flatMap((f) => findNodes(files, f, ts.isHeritageClause))
+        .filter((h) => h.token === ts.SyntaxKind.ExtendsKeyword && h.types[0]?.expression.getText() === className);
+      return parents.length < check.count ? [file] : [];
+    }
+    case 'constructs': {
+      const created = findNodes(files, file, ts.isNewExpression).map((n) => n.expression.getText());
+      return check.classes.filter((name) => created.includes(name));
+    }
+    case 'mentions': {
+      const used = findNodes(files, file, ts.isIdentifier).map((n) => n.text);
+      return check.names.filter((name) => used.includes(name));
+    }
+    case 'untouched': {
+      const given: Files = { ...exercise.files, ...exercise.change.files };
+      return check.files.filter((f) => f in files && normalize(f, files[f]) !== normalize(f, given[f]));
+    }
+  }
 }
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -132,9 +173,7 @@ export function evaluate(exercise: Exercise, files: Files, phase: Phase, baselin
 
   const structure: Check[] = [
     ...exercise.checks.map((check): Check => {
-      const found = check.kind === 'branching'
-        ? findVariantBranching(files, check.variants)
-        : findDependencies(files, coreFile, check.files);
+      const found = findProblems(check, exercise, files);
       return { name: check.name, ok: !found.length, detail: found.length ? `${found.join(', ')}: ${check.detail}` : undefined };
     }),
     {

@@ -18,6 +18,11 @@ const subscribe = (auction: any, listener: (event: any) => void): (() => void) =
   return stop;
 };
 
+const meeting = (desk: any, title: string) => {
+  if (typeof desk.meeting !== 'function') throw new Error('desk.meeting is not a function');
+  return desk.meeting(title);
+};
+
 export const strategyExercise: Exercise = {
   title: 'Müzik çalar',
   brief:
@@ -273,6 +278,479 @@ export type Output = (line: string) => void;
     paragraphs: [
       'Güvenlik ekibi Auction’a dokunmadan akışa katıldı. Haber veren taraf dinleyicilerin sayısını da türünü de bilmiyor; bağlantı yalnızca main.ts içinde kuruluyor.',
       'Bedeli, akışın tek dosyadan okunamaması: bir teklifin neye yol açtığını görmek için abonelere bakman gerekir. Bırakılmayan abonelik bellekte kalır, çağrı sırasına güvenmek de hataya açıktır. Tek ve değişmeyen bir alıcı varsa doğrudan çağrı daha anlaşılırdır.',
+    ],
+  },
+};
+
+const mainRule = 'main.ts parçaların bağlandığı yerdir, onu her aşamada değiştirebilirsin.';
+
+export const factoryMethodExercise: Exercise = {
+  title: 'Oyun bölümleri',
+  brief:
+    'Level, bir bölümü başlatır: düşmanları sırayla oluşturur, duyurur ve toplam canı hesaplar. Bu akış her bölümde aynı, yalnızca düşman değişiyor. Ama hangi düşmanın oluşturulacağı akışın ortasında seçiliyor. Akışı Level’da bırak, düşman seçimini alt sınıflara taşı.',
+  rules: [
+    'createLevels(output), forest, cave ve start(adet) aynı kalmalı, testler bunları çağırır.',
+    'Her bölüm Level’ın bir alt sınıfı olmalı ve kendi düşmanını oluşturmalı.',
+    mainRule,
+  ],
+  files: {
+    'level.ts': `import { Bat, Wolf } from './enemies';
+import type { Enemy, Output } from './types';
+
+export class Level {
+  constructor(private kind: string, private output: Output) {}
+
+  start(count: number) {
+    if (count < 1) throw new Error('En az bir düşman gerekli');
+
+    let health = 0;
+    for (let i = 1; i <= count; i++) {
+      // Ortak akış, düşman türlerini de tanıyor
+      let enemy: Enemy;
+      if (this.kind === 'forest') enemy = new Wolf();
+      else if (this.kind === 'cave') enemy = new Bat();
+      else throw new Error(\`Bilinmeyen bölüm: \${this.kind}\`);
+
+      this.output(\`spawn: \${enemy.name} \${i}\`);
+      health += enemy.health;
+    }
+    return health;
+  }
+}
+`,
+    'enemies.ts': `import type { Enemy } from './types';
+
+export class Wolf implements Enemy {
+  name = 'wolf';
+  health = 30;
+}
+
+export class Bat implements Enemy {
+  name = 'bat';
+  health = 10;
+}
+`,
+    'main.ts': `import { Level } from './level';
+import type { Output } from './types';
+
+// Uygulamanın parçaları burada birbirine bağlanır.
+export function createLevels(output: Output) {
+  return {
+    forest: new Level('forest', output),
+    cave: new Level('cave', output),
+  };
+}
+`,
+    'types.ts': `export interface Enemy {
+  name: string;
+  health: number;
+}
+
+/** Dış dünyaya giden mesajlar, testler bunları okur */
+export type Output = (line: string) => void;
+`,
+  },
+  locked: ['level.ts', 'enemies.ts', 'main.ts', 'types.ts'],
+  entry: 'main.ts',
+  factory: 'createLevels',
+  core: { file: 'level.ts', className: 'Level' },
+  coreAdvice: 'Yeni bölüm için Level’ı açman gerekti. 1. aşamaya dönüp düşman oluşturmayı alt sınıfların yazdığı bir metoda bırakmayı dene.',
+  checks: [
+    { kind: 'independent', files: ['enemies.ts'], name: 'Level düşman türlerini tanımıyor', detail: 'level.ts bu dosyaya doğrudan veya dolaylı bağlı' },
+    { kind: 'extended', count: 2, name: 'Bölümler Level’ın alt sınıfı', detail: 'Level’ı extends eden en az iki sınıf olmalı' },
+  ],
+  hints: [
+    'start() içinde bölüme göre değişen tek şey hangi düşmanın oluşturulduğu. Geri kalanı hep aynı.',
+    'Level’ı abstract yap ve içine gövdesiz bir metot koy: protected abstract createEnemy(): Enemy. start() onu çağırsın.',
+    'ForestLevel ve CaveLevel, Level’dan türesin ve yalnızca createEnemy() yazsın. main.ts artık bu iki sınıfı kursun.',
+  ],
+  tests: [
+    { name: 'Orman: kurtlar sırayla çıkar', run: (l, output) => { l.forest.start(2); same(output, ['spawn: wolf 1', 'spawn: wolf 2']); } },
+    { name: 'Orman: toplam can 2 kurt için 60', run: (l) => same(l.forest.start(2), 60) },
+    { name: 'Mağara: yarasalar çıkar, toplam can 30', run: (l, output) => { same(l.cave.start(3), 30); same(output[2], 'spawn: bat 3'); } },
+    { name: 'Sıfır düşmanla bölüm başlamaz', run: (l, output) => { throws(() => l.forest.start(0)); same(output, []); } },
+  ],
+  change: {
+    request: 'Çöl bölümü ekliyoruz, içinde akrepler var.',
+    detail: 'createLevels bir de desert döndürsün. Düşmanın adı scorpion, canı 45. Diğer bölümler aynı kalmalı.',
+    tests: [
+      { name: 'Çöl: akrepler çıkar', run: (l, output) => { l.desert.start(1); same(output, ['spawn: scorpion 1']); } },
+      { name: 'Çöl: 2 akrep 90 can', run: (l) => same(l.desert.start(2), 90) },
+      { name: 'Çöl de sıfır düşmanla başlamaz', run: (l) => { if (!l.desert) throw new Error('levels.desert is missing'); throws(() => l.desert.start(0)); } },
+    ],
+  },
+  debrief: {
+    title: 'createEnemy() bir factory method',
+    paragraphs: [
+      'Akış Level’da bir kez yazılı. Çöl bölümü onu miras aldı, sıfır düşman kontrolü de kendiliğinden geldi. Alt sınıfların cevapladığı tek soru: “Düşman kim?”',
+      'Burada kalıtımın karşılığı var, çünkü paylaşılan bir akış var ve nesne akışın içinde defalarca oluşturuluyor. Akış olmasaydı düşmanı kuran bir fonksiyonu parametreyle vermek daha sade olurdu.',
+    ],
+  },
+};
+
+export const builderExercise: Exercise = {
+  title: 'Toplantı planlayıcı',
+  brief:
+    'Calendar hazır toplantılar açıyor. Meeting altı parametre aldığı için çağrılarda hangi true’nun ne olduğu anlaşılmıyor. Yeri olmayan veya süresi sıfır olan toplantılar da kurulabiliyor. Toplantıyı adı belli adımlarla kuran bir builder yaz ve Calendar’ı ona geçir.',
+  rules: [
+    'createDesk(), calendar.standup() ve calendar.review() aynı sonucu vermeli.',
+    'desk.meeting(başlık) bir builder döndürmeli. Adımları: minutes(n), room(ad), online(), recorded(), attendees(...isimler) ve build().',
+    'Süre yazılmazsa 30 dakikadır. Süre 1’den azsa ya da oda da online da seçilmemişse build() hata fırlatmalı.',
+    mainRule,
+  ],
+  files: {
+    'calendar.ts': `import { Meeting } from './meeting';
+
+export class Calendar {
+  standup() {
+    // Hangi true neyi açıyor?
+    return new Meeting('Standup', 15, undefined, true, false, ['Ada', 'Deniz']);
+  }
+
+  review() {
+    return new Meeting('Review', 60, 'A1', false, true, []);
+  }
+}
+`,
+    'meeting.ts': `export class Meeting {
+  constructor(
+    readonly title: string,
+    readonly minutes: number,
+    readonly room: string | undefined,
+    readonly online: boolean,
+    readonly recorded: boolean,
+    readonly attendees: string[],
+  ) {}
+}
+`,
+    'main.ts': `import { Calendar } from './calendar';
+
+// Uygulamanın parçaları burada birbirine bağlanır.
+export function createDesk() {
+  return { calendar: new Calendar() };
+}
+`,
+  },
+  locked: ['calendar.ts', 'meeting.ts', 'main.ts'],
+  entry: 'main.ts',
+  factory: 'createDesk',
+  core: { file: 'calendar.ts', className: 'Calendar' },
+  coreAdvice: 'Yeni seçenek için hazır toplantıları da değiştirmen gerekti. 1. aşamaya dönüp varsayılan değerleri builder’ın içinde tutmayı dene.',
+  checks: [{ kind: 'constructs', classes: ['Meeting'], name: 'Calendar, Meeting’i doğrudan kurmuyor', detail: 'calendar.ts içinde new ile kuruluyor' }],
+  hints: [
+    'Builder, değerleri biriktiren küçük bir sınıf. Her adım bir alanı yazar ve return this ile kendisini döndürür; zincir böyle oluşur.',
+    'Varsayılanları alanların başlangıç değeri yap: minutes 30, online false, recorded false. Kontrolleri build() içine koy.',
+    'build() her çağrıda yeni bir Meeting kursun ve katılımcı listesini kopyalasın. Yoksa builder’ı kullanmaya devam etmek, verilmiş toplantıyı da değiştirir.',
+  ],
+  tests: [
+    { name: 'Standup: 15 dakika, online, iki kişi', run: (d) => { const m = d.calendar.standup(); same([m.title, m.minutes, m.online, m.recorded, m.attendees], ['Standup', 15, true, false, ['Ada', 'Deniz']]); } },
+    { name: 'Review: A1 odasında 60 dakika, kayıtlı', run: (d) => { const m = d.calendar.review(); same([m.title, m.minutes, m.room, m.online, m.recorded], ['Review', 60, 'A1', false, true]); } },
+    { name: 'Yazılmayan adımlar varsayılan değeri alır', run: (d) => { const m = meeting(d, 'Demo').room('B2').build(); same([m.title, m.minutes, m.room, m.online, m.recorded, m.attendees], ['Demo', 30, 'B2', false, false, []]); } },
+    { name: 'Adımlar her sırada zincirlenir', run: (d) => { const m = meeting(d, 'Demo').attendees('Ada').recorded().online().minutes(45).build(); same([m.minutes, m.online, m.recorded, m.attendees], [45, true, true, ['Ada']]); } },
+    { name: 'Yeri olmayan toplantı kurulamaz', run: (d) => { const b = meeting(d, 'Demo').minutes(20); throws(() => b.build()); } },
+    { name: 'Süre en az 1 dakika', run: (d) => { const b = meeting(d, 'Demo').online(); throws(() => b.minutes(0).build()); } },
+    {
+      name: 'Kurulan toplantı sonradan değişmez',
+      run: (d) => {
+        const b = meeting(d, 'Demo').online().attendees('Ada');
+        const first = b.build();
+        b.minutes(90).attendees('Deniz').build();
+        same([first.minutes, first.attendees], [30, ['Ada']]);
+      },
+    },
+  ],
+  change: {
+    request: 'Toplantılara hatırlatma süresi eklensin.',
+    detail: 'Builder’a remind(dakika) adımı, toplantıya remind alanı ekle. Yazılmazsa 10 dakikadır, hazır toplantılar da 10 alır.',
+    tests: [
+      { name: 'Hatırlatma ayarlanabilir', run: (d) => same(meeting(d, 'Demo').online().remind(5).build().remind, 5) },
+      { name: 'Hatırlatma yazılmazsa 10 dakika', run: (d) => same(meeting(d, 'Demo').online().build().remind, 10) },
+      { name: 'Hazır toplantılar da 10 dakika önce hatırlatır', run: (d) => same([d.calendar.standup().remind, d.calendar.review().remind], [10, 10]) },
+    ],
+  },
+  debrief: {
+    title: 'Yeni seçenek, eski çağrılara dokunmadı',
+    paragraphs: [
+      'Çağrılar artık kendini anlatıyor ve geçersiz toplantı hiç oluşmuyor. Hatırlatma, builder’da bir adım ve bir varsayılan olarak eklendi; Calendar’ın bundan haberi yok.',
+      'TypeScript’te aynı kazancın çoğunu, varsayılanları olan tek bir nesne parametresiyle de alırsın. Builder, adımlar arasında kural varsa veya nesne parça parça toplanıyorsa öne çıkar.',
+    ],
+  },
+};
+
+export const singletonExercise: Exercise = {
+  title: 'Sıra numarası',
+  brief:
+    'Bankadaki A ve B gişeleri aynı sıradan numara vermeli. Bunun için Counter bir singleton yapılmış ve Kiosk ona gizlice erişiyor. Sonuç: sayaç hiç sıfırlanmıyor, bir testin aldığı numara sonrakine taşıyor. Sayaç yine tek olsun, ama tekliğini sınıf değil main.ts sağlasın.',
+  rules: [
+    'createBank(), a, b ve take() aynı kalmalı, testler bunları çağırır.',
+    'A ve B aynı sayacı paylaşmalı.',
+    'createBank() her çağrıldığında sıra 1’den başlamalı.',
+    mainRule,
+  ],
+  files: {
+    'kiosk.ts': `import { Counter } from './counter';
+
+export class Kiosk {
+  constructor(private name: string) {}
+
+  take() {
+    // Bağımlılık imzada görünmüyor
+    return \`\${this.name}-\${Counter.getInstance().next()}\`;
+  }
+}
+`,
+    'counter.ts': `export class Counter {
+  private static instance?: Counter;
+  private last = 0;
+
+  private constructor() {}
+
+  static getInstance() {
+    return (Counter.instance ??= new Counter());
+  }
+
+  next() {
+    return ++this.last;
+  }
+}
+`,
+    'main.ts': `import { Kiosk } from './kiosk';
+
+// Uygulamanın parçaları burada birbirine bağlanır.
+export function createBank() {
+  return { a: new Kiosk('A'), b: new Kiosk('B') };
+}
+`,
+  },
+  locked: ['kiosk.ts', 'counter.ts', 'main.ts'],
+  entry: 'main.ts',
+  factory: 'createBank',
+  core: { file: 'kiosk.ts', className: 'Kiosk' },
+  coreAdvice: 'VIP gişesi için Kiosk’u açman gerekti. 1. aşamaya dönüp sayacı Kiosk’a constructor’dan vermeyi dene.',
+  checks: [{ kind: 'mentions', names: ['getInstance'], name: 'Kiosk sayaca gizlice erişmiyor', detail: 'kiosk.ts global nesneye uzanıyor' }],
+  hints: [
+    'Kiosk’un sayaca ihtiyacı var ama onu bulmak zorunda değil. İhtiyacını constructor’da istesin.',
+    'Counter’dan static instance’ı, getInstance()’ı ve private constructor’ı kaldır; geriye sıradan bir sınıf kalsın.',
+    'createBank() içinde bir tane Counter kur ve ikisine de aynısını ver. Teklik artık bu satırda.',
+  ],
+  tests: [
+    { name: 'A ve B aynı sıradan numara verir', run: (b) => same([b.a.take(), b.b.take(), b.a.take()], ['A-1', 'B-2', 'A-3']) },
+    { name: 'Yeni banka 1’den başlar', run: (b) => same(b.b.take(), 'B-1') },
+    { name: 'Önceki bankanın numaraları taşınmaz', run: (b) => same([b.a.take(), b.b.take()], ['A-1', 'B-2']) },
+  ],
+  change: {
+    request: 'VIP müşteriler kendi sıralarını beklesin.',
+    detail: 'createBank bir de vip döndürsün. Adı V, sırası A ve B’den ayrı ve 1’den başlıyor: V-1, V-2.',
+    tests: [
+      { name: 'VIP kendi sırasını kullanır', run: (b) => same([b.a.take(), b.vip.take(), b.vip.take()], ['A-1', 'V-1', 'V-2']) },
+      { name: 'VIP, A ve B’nin sırasını ilerletmez', run: (b) => { b.vip.take(); same([b.a.take(), b.b.take()], ['A-1', 'B-2']); } },
+    ],
+  },
+  debrief: {
+    title: 'Teklik, sınıfın değil kurulumun kararı oldu',
+    paragraphs: [
+      'A ve B hâlâ tek sayacı paylaşıyor. VIP için ikinci sayaç gerektiğinde main.ts’te bir satır yetti. Counter singleton kalsaydı bu istek, sınıfı baştan yazdırırdı.',
+      '“Bundan yalnızca bir tane olur” cümlesi çoğu zaman bugün için doğrudur. Bu kararı sınıfın içine yazmazsan yarın değiştirmek ucuz kalır, testler de birbirini etkilemez.',
+    ],
+  },
+};
+
+export const adapterExercise: Exercise = {
+  title: 'Randevu hatırlatma',
+  brief:
+    'Reminders, hastalara SmsGate kütüphanesiyle mesaj atıyor. Kütüphane numarayı yalnızca rakam olarak istiyor ve sonucu kod olarak döndürüyor. Bu ayrıntılar her metotta tekrar ediyor. Reminders için sade bir sözleşme yaz, kütüphaneye çeviriyi bir adapter yapsın.',
+  rules: [
+    'createClinic(output), local, appointment(telefon, gün) ve overdue(telefon, tutar) aynı kalmalı.',
+    'smsGate.ts dış kütüphane, değiştirilemez.',
+    mainRule,
+  ],
+  files: {
+    'reminders.ts': `import { SmsGate } from './smsGate';
+import type { Output } from './types';
+
+export class Reminders {
+  private gate: SmsGate;
+
+  constructor(output: Output) {
+    this.gate = new SmsGate(output);
+  }
+
+  /** Mesaj gittiyse true döner */
+  appointment(phone: string, day: string) {
+    const result = this.gate.dispatch({ to: phone.replace(/\\D/g, ''), body: \`appointment \${day}\` });
+    return result.code === 0;
+  }
+
+  overdue(phone: string, amount: number) {
+    const result = this.gate.dispatch({ to: phone.replace(/\\D/g, ''), body: \`overdue \${amount}\` });
+    return result.code === 0;
+  }
+}
+`,
+    'main.ts': `import { Reminders } from './reminders';
+import type { Output } from './types';
+
+// Uygulamanın parçaları burada birbirine bağlanır.
+export function createClinic(output: Output) {
+  return { local: new Reminders(output) };
+}
+`,
+    'smsGate.ts': `import type { Output } from './types';
+
+// Dış kütüphane, değiştiremiyoruz
+export class SmsGate {
+  constructor(private output: Output) {}
+
+  /** Numara yalnızca rakam olmalı. code 0 ise mesaj gitti. */
+  dispatch(message: { to: string; body: string }): { code: number } {
+    if (!/^\\d{10,}$/.test(message.to)) return { code: 21 };
+    this.output(\`sms: \${message.to} \${message.body}\`);
+    return { code: 0 };
+  }
+}
+`,
+    'types.ts': `/** Dış dünyaya giden mesajlar, testler bunları okur */
+export type Output = (line: string) => void;
+`,
+  },
+  locked: ['reminders.ts', 'main.ts', 'smsGate.ts', 'types.ts'],
+  entry: 'main.ts',
+  factory: 'createClinic',
+  core: { file: 'reminders.ts', className: 'Reminders' },
+  coreAdvice: 'Yeni sağlayıcı için Reminders’ı açman gerekti. 1. aşamaya dönüp mesaj göndereni dışarıdan vermeyi dene.',
+  checks: [
+    { kind: 'independent', files: ['smsGate.ts'], name: 'Reminders kütüphaneyi tanımıyor', detail: 'reminders.ts bu dosyaya doğrudan veya dolaylı bağlı' },
+    { kind: 'untouched', files: ['smsGate.ts', 'chatHub.ts'], name: 'Dış kütüphane değiştirilmedi', detail: 'bu dosya bizim değil, ilk hâline döndür' },
+  ],
+  hints: [
+    'Reminders’ın gerçekte ihtiyacı olan tek şey: “bu numaraya bu metni gönder, gitti mi söyle.”',
+    'Bunu bir interface olarak yaz: send(phone: string, text: string): boolean. Reminders constructor’dan bunu alsın.',
+    'SmsGate’i saran bir adapter yaz. Rakamları ayıklama ve code === 0 kontrolü yalnızca orada olsun. main.ts ikisini bağlasın.',
+  ],
+  tests: [
+    { name: 'Randevu mesajı gider', run: (c, output) => { same(c.local.appointment('0555 111 22 33', 'monday'), true); same(output, ['sms: 05551112233 appointment monday']); } },
+    { name: 'Gecikmiş ödeme mesajı gider', run: (c, output) => { same(c.local.overdue('(0555) 111-2233', 250), true); same(output, ['sms: 05551112233 overdue 250']); } },
+    { name: 'Hatalı numarada false döner, mesaj gitmez', run: (c, output) => { same([c.local.appointment('123', 'monday'), c.local.overdue('123', 5)], [false, false]); same(output, []); } },
+  ],
+  change: {
+    request: 'Yurt dışındaki hastalara ChatHub üzerinden yazalım.',
+    detail: 'chatHub.ts dosyası projene eklendi, o da dış kütüphane. createClinic bir de abroad döndürsün; o ChatHub ile göndersin. local aynı kalmalı.',
+    files: {
+      'chatHub.ts': `import type { Output } from './types';
+
+// Dış kütüphane, değiştiremiyoruz
+export class ChatHub {
+  constructor(private output: Output) {}
+
+  /** Kanal, + ile başlayan ve boşluksuz bir numara olmalı */
+  publish(channel: string, lines: string[]): 'sent' | 'blocked' {
+    if (!/^\\+\\d{10,}$/.test(channel)) return 'blocked';
+    this.output(\`chat: \${channel} \${lines.join(' / ')}\`);
+    return 'sent';
+  }
+}
+`,
+    },
+    tests: [
+      { name: 'Yurt dışı: mesaj ChatHub ile gider', run: (c, output) => { same(c.abroad.appointment('+49 30 1234 5678', 'monday'), true); same(output, ['chat: +493012345678 appointment monday']); } },
+      { name: 'Yurt dışı: gecikmiş ödeme de gider', run: (c, output) => { same(c.abroad.overdue('+49 30 1234 5678', 90), true); same(output, ['chat: +493012345678 overdue 90']); } },
+      { name: 'Yurt dışı: hatalı numarada false döner', run: (c, output) => { same(c.abroad.appointment('+49', 'monday'), false); same(output, []); } },
+    ],
+  },
+  debrief: {
+    title: 'Her kütüphanenin huyu kendi adapter’ında kaldı',
+    paragraphs: [
+      'Biri rakam ve kod istiyor, diğeri + ve metin döndürüyor. Reminders bunların hiçbirini bilmiyor, yalnızca “gönder” diyor. İkinci kütüphane, ikinci bir adapter demek oldu.',
+      'Sözleşmeyi kütüphaneye değil kendi ihtiyacına göre yazdığın için bu mümkün oldu. dispatch({ to, body }) biçimini sözleşme yapsaydın, ChatHub’ı da SmsGate gibi davranmaya zorlardın.',
+    ],
+  },
+};
+
+export const decoratorExercise: Exercise = {
+  title: 'Sözlük',
+  brief:
+    'Translator önce önbellek, sonra yedek özelliği kazandı: bilinmeyen kelimede hata vermek yerine kelimenin kendisini döndürüyor. Her özellik bir bayrak ve birkaç dal ekledi. Translator yalnızca çevirsin, her özelliği aynı sözleşmeyi sağlayan ayrı bir sarmalayıcıya taşı.',
+  rules: [
+    'createTranslators(output), plain, cached, safe ve translate(kelime) aynı kalmalı.',
+    'safe hem önbelleği hem yedeği kullanır.',
+    mainRule,
+  ],
+  files: {
+    'translator.ts': `import type { Output } from './types';
+
+const words: Record<string, string> = { cat: 'gato', house: 'casa', sun: 'sol' };
+
+export class Translator {
+  private cache = new Map<string, string>();
+
+  constructor(private output: Output, private useCache = false, private useFallback = false) {}
+
+  // Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
+  translate(word: string): string {
+    const known = this.cache.get(word);
+    if (this.useCache && known !== undefined) return known;
+
+    this.output(\`lookup: \${word}\`);
+    const found = words[word];
+    if (found === undefined) {
+      if (this.useFallback) return word;
+      throw new Error(\`Kelime bulunamadı: \${word}\`);
+    }
+    if (this.useCache) this.cache.set(word, found);
+    return found;
+  }
+}
+`,
+    'main.ts': `import { Translator } from './translator';
+import type { Output } from './types';
+
+// Uygulamanın parçaları burada birbirine bağlanır.
+export function createTranslators(output: Output) {
+  return {
+    plain: new Translator(output),
+    cached: new Translator(output, true),
+    safe: new Translator(output, true, true),
+  };
+}
+`,
+    'types.ts': `/** Dış dünyaya giden mesajlar, testler bunları okur */
+export type Output = (line: string) => void;
+`,
+  },
+  locked: ['translator.ts', 'main.ts', 'types.ts'],
+  entry: 'main.ts',
+  factory: 'createTranslators',
+  core: { file: 'translator.ts', className: 'Translator' },
+  coreAdvice: 'Yeni özellik için Translator’ı açman gerekti. 1. aşamaya dönüp özellikleri onu saran ayrı sınıflara taşımayı dene.',
+  checks: [{ kind: 'mentions', names: ['useCache', 'useFallback', 'cache'], name: 'Translator yalnızca çeviriyor', detail: 'translator.ts ek özellikleri hâlâ taşıyor' }],
+  hints: [
+    'Önce sözleşmeyi yaz: translate(word: string): string. Hem Translator hem sarmalayıcılar bunu sağlasın.',
+    'Bir sarmalayıcı, içindekini constructor’dan alır ve işi ona bırakır. Önbellek önce kendi kaydına bakar, yoksa içeridekine sorar.',
+    'Yedek, içeridekini try/catch ile çağırır. main.ts’te üst üste koy: safe = yedek(önbellek(çevirmen)).',
+  ],
+  tests: [
+    { name: 'plain: kelimeyi çevirir', run: (t) => same([t.plain.translate('cat'), t.plain.translate('sun')], ['gato', 'sol']) },
+    { name: 'plain: her seferinde sözlüğe bakar', run: (t, output) => { t.plain.translate('cat'); t.plain.translate('cat'); same(output, ['lookup: cat', 'lookup: cat']); } },
+    { name: 'plain ve cached: bilinmeyen kelime hata fırlatır', run: (t) => { throws(() => t.plain.translate('xyz')); throws(() => t.cached.translate('xyz')); } },
+    { name: 'cached: aynı kelimeye bir kez bakar', run: (t, output) => { same([t.cached.translate('cat'), t.cached.translate('cat')], ['gato', 'gato']); same(output, ['lookup: cat']); } },
+    { name: 'safe: bilinmeyen kelimeyi olduğu gibi döndürür', run: (t) => same(t.safe.translate('xyz'), 'xyz') },
+    { name: 'safe: bilinen kelimede önbelleği kullanır', run: (t, output) => { same([t.safe.translate('house'), t.safe.translate('house')], ['casa', 'casa']); same(output, ['lookup: house']); } },
+  ],
+  change: {
+    request: 'Kullanıcılar “ Cat ” yazınca da çalışsın.',
+    detail: 'createTranslators bir de tidy döndürsün. safe’in yaptığı her şeyi yapsın, önce kelimenin kenar boşluklarını silsin ve küçük harfe çevirsin. “ Cat ” ile “cat” sözlüğe yalnızca bir kez baktırmalı.',
+    tests: [
+      { name: 'tidy: boşluk ve büyük harfi düzeltir', run: (t) => same(t.tidy.translate('  Cat '), 'gato') },
+      { name: 'tidy: “ Cat ” ve “cat” için bir kez bakar', run: (t, output) => { t.tidy.translate(' Cat '); t.tidy.translate('cat'); same(output, ['lookup: cat']); } },
+      { name: 'tidy: bilinmeyen kelimeyi düzeltilmiş hâliyle döndürür', run: (t) => same(t.tidy.translate(' Xyz '), 'xyz') },
+      { name: 'safe büyük harfi hâlâ düzeltmez', run: (t) => same(t.safe.translate('Cat'), 'Cat') },
+    ],
+  },
+  debrief: {
+    title: 'Özellikleri üst üste koydun',
+    paragraphs: [
+      'Her sarmalayıcı tek iş yapıyor ve hepsi aynı sözleşmeyi sağlıyor. tidy için Translator’a dokunmadın, bir kat daha sardın.',
+      'Sıra önemliydi: düzeltme önbelleğin dışında olmasaydı “ Cat ” ile “cat” ayrı ayrı saklanırdı. Katman sayısı arttıkça hangi sıranın neden seçildiğini main.ts’te görünür tutmak gerekir.',
     ],
   },
 };

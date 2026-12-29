@@ -99,7 +99,7 @@ export function PracticeView({ topic }: { topic: Topic }) {
         </Suspense>
         <div className="actionbar">
           <button id="evaluate" title="F5" className="primary" disabled={busy} onClick={run}>{busy ? t.evaluating : t.evaluate}</button>
-          {!ex.locked.includes(active) && <button onClick={removeFile}>{t.deleteFile(active)}</button>}
+          {!ex.locked.includes(active) && !(active in (ex.change.files ?? {})) && <button onClick={removeFile}>{t.deleteFile(active)}</button>}
           {work.phase === 2 && <button onClick={() => { save({ phase: 1, files: work.baseline!, baseline: undefined, done: false }); setActive(ex.core.file); clear(); }}>{t.backToPhase1}</button>}
           {confirmReset ? (
             <>
@@ -127,7 +127,7 @@ export function PracticeView({ topic }: { topic: Topic }) {
               )}
               {report.passed && work.phase === 1 && (
                 <p className="row">
-                  <button className="primary" onClick={() => { save({ phase: 2, baseline: work.files }); clear(); }}>{t.takeRequest}</button>
+                  <button className="primary" onClick={() => { const files = { ...work.files, ...ex.change.files }; save({ phase: 2, files, baseline: files }); clear(); }}>{t.takeRequest}</button>
                   <span>{t.realTest}</span>
                 </p>
               )}

@@ -33,6 +33,14 @@ export type StructureCheck = { name: string; detail: string } & (
   | { kind: 'branching'; variants: string[] }
   /** The core file must not import these files, directly or through others. */
   | { kind: 'independent'; files: string[] }
+  /** At least this many classes must extend the core class directly. */
+  | { kind: 'extended'; count: number }
+  /** The core file must not create these classes with `new`. */
+  | { kind: 'constructs'; classes: string[] }
+  /** The core file must not use these identifiers. */
+  | { kind: 'mentions'; names: string[] }
+  /** These files must stay as they were given. */
+  | { kind: 'untouched'; files: string[] }
 );
 
 export interface Exercise {
@@ -52,7 +60,8 @@ export interface Exercise {
   checks: StructureCheck[];
   hints: string[];
   tests: TestCase[];
-  change: { request: string; detail: string; tests: TestCase[] };
+  /** `files` are added to the project when the request arrives. */
+  change: { request: string; detail: string; files?: Files; tests: TestCase[] };
   debrief: { title: string; paragraphs: string[] };
 }
 
