@@ -12,7 +12,7 @@ interface State {
   language: LanguageId;
   locale: Locale;
   last: string;
-  /** Hazır tema adı veya file:<dosya>.json */
+  /** Built-in theme name or file:<name>.json */
   theme: string;
 }
 
@@ -36,7 +36,7 @@ export function update(change: (s: State) => State) {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
-    // Depolama kapalıysa ilerleme yalnızca bu oturumda kalır.
+    // If storage is unavailable, progress only lasts for this session.
   }
   listeners.forEach((l) => l());
 }

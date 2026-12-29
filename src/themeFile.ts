@@ -1,7 +1,7 @@
-/** Kullanıcının tema dosyaları: ~/.mortise/themes/*.json. Biçim: desktop/theme.schema.json */
+/** User theme files: ~/.mortise/themes/*.json. Format: desktop/theme.schema.json */
 export type Base = 'light' | 'dark';
 
-/** JSON alanı -> arayüzdeki CSS değişkeni */
+/** JSON field -> CSS variable in the interface */
 export const colorFields = {
   background: '--bg', panel: '--chrome', text: '--ink', mutedText: '--soft', border: '--line', hover: '--hover',
   accent: '--blue', accentText: '--on-blue', link: '--link', highlight: '--accent', success: '--ok', error: '--bad',
@@ -16,7 +16,7 @@ export type ThemeProblem =
   | { file: string; kind: 'shape' }
   | { file: string; kind: 'unknown' | 'color' | 'base'; detail: string };
 
-/** Küçük harfli #rrggbb döndürür; #rgb kısaltmasını açar. */
+/** Returns lowercase #rrggbb and expands the #rgb shorthand. */
 function hex(value: unknown): string | undefined {
   if (typeof value !== 'string' || !/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)) return undefined;
   const digits = value.slice(1).toLowerCase();

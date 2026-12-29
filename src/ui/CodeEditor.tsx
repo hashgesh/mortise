@@ -73,7 +73,7 @@ export default function CodeEditor({ files, active, onChange }: Props) {
     };
   }, []);
 
-  // Dosyaları editör modelleriyle eşitle.
+  // Sync the files with the editor models.
   useEffect(() => {
     for (const model of monaco.editor.getModels()) {
       if (model.uri.path.startsWith('/egzersiz/') && !(model.uri.path.slice(10) in files)) model.dispose();

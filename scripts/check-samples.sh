@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Ders örneklerini gerçek derleyicilerden geçirir. Kurulu olmayan diller atlanır.
-# Kullanım: check-samples.sh [java|cs|ts|py|go|cpp]   (boşsa hepsi, paralel)
+# Runs the lesson samples through real compilers. Languages that are not installed are skipped.
+# Usage: check-samples.sh [java|cs|ts|py|go|cpp]   (all in parallel if omitted)
 cd "$(dirname "$0")/.." || exit 1
 if [ -z "$1" ]; then
   pids=(); fail=0
@@ -22,8 +22,8 @@ for f in src/content/samples/*/*."$1".txt; do
     ts) tool=npx; run() { (echo 'export {};' >> "$file"; cp "$file" "$root/.sample.ts"; npx tsc --noEmit --strict --target es2022 --module nodenext --types node "$root/.sample.ts"; r=$?; rm "$root/.sample.ts"; exit $r); } ;;
     cs) tool=dotnet; run() { cp "$file" "$tmp/cs/s.cs"; (cd "$tmp/cs" && dotnet build -v q --nologo); } ;;
   esac
-  command -v $tool >/dev/null || { echo "$ext: $tool yok, atlandı"; break; }
-  if out=$(run 2>&1); then count[$ext]=$((${count[$ext]:-0} + 1)); else echo "HATA $f"; echo "$out" | head -8; bad=1; fi
+  command -v $tool >/dev/null || { echo "$ext: $tool not found, skipped"; break; }
+  if out=$(run 2>&1); then count[$ext]=$((${count[$ext]:-0} + 1)); else echo "FAILED $f"; echo "$out" | head -8; bad=1; fi
 done
-for k in "${!count[@]}"; do echo "$k: ${count[$k]} örnek geçti"; done
+for k in "${!count[@]}"; do echo "$k: ${count[$k]} samples passed"; done
 exit $bad

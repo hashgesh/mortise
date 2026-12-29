@@ -24,13 +24,13 @@ function Pane({ title, topic, kind, note }: { title: string; topic: string; kind
   const lines = useMemo(() => {
     const code = sample(topic, kind, language, locale).trimEnd();
     const html = highlightLines(code, hl);
-    // Sarılan satırın devamı, satırın kendi girintisinden iki karakter içeride başlar.
+    // Wrapped text continues two characters in from the line's own indentation.
     return code.split('\n').map((line, i) => ({ html: html[i], indent: line.search(/\S|$/) + 2 + (line.match(/^\t*/)![0].length * 3) }));
   }, [topic, kind, language, locale, hl]);
   return (
     <section className={`pane ${kind}`}>
       <header><h2>{title}</h2><p>{note}</p></header>
-      {/* highlight.js kodu kendisi escape eder */}
+      {/* highlight.js escapes the code itself */}
       <pre tabIndex={0}>{lines.map(({ html, indent }, i) => <code key={i} style={{ '--indent': `${indent}ch` } as CSSProperties} dangerouslySetInnerHTML={{ __html: html || ' ' }} />)}</pre>
     </section>
   );

@@ -8,7 +8,7 @@ import typescript from 'highlight.js/lib/languages/typescript';
 
 Object.entries({ cpp, csharp, go, java, python, typescript }).forEach(([name, language]) => hljs.registerLanguage(name, language));
 
-/** Kodu renklendirip satırlara böler. Satır sonunda açık kalan etiketler sonraki satırda yeniden açılır. */
+/** Highlights the code and splits it into lines. Tags still open at the end of a line are reopened on the next one. */
 export function highlightLines(code: string, language: string): string[] {
   let open: string[] = [];
   return hljs.highlight(code.trimEnd(), { language }).value.split('\n').map((line) => {

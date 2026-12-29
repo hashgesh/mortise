@@ -5,7 +5,7 @@ const path = require('node:path');
 const home = path.join(os.homedir(), '.mortise');
 const folder = path.join(home, 'themes');
 
-/** Klasör yoksa örnek temayla kurulur. Var olan tema dosyalarına dokunulmaz. */
+/** Creates the folder with an example theme if it is missing. Existing theme files are left alone. */
 function prepare() {
   if (!fs.existsSync(folder)) {
     fs.mkdirSync(folder, { recursive: true });
@@ -28,7 +28,7 @@ function read() {
   } catch { return []; }
 }
 
-/** Klasör değişince haber verir; editörlerin art arda ürettiği olaylar birleştirilir. */
+/** Reports folder changes; bursts of events from editors are merged into one. */
 function watch(onChange) {
   let timer;
   try {

@@ -42,11 +42,11 @@ const withCrypto = {
   'main.ts': strategy['main.ts'].replace('wallet]', 'wallet, crypto]') + `\nimport { crypto } from './crypto';`,
 };
 
-describe('OCP değerlendirmesi', () => {
-  it('başlangıç kodunda yalnızca dallanmayı reddeder', () => {
+describe('OCP evaluation', () => {
+  it('rejects only the branching in the starter code', () => {
     expect(failed(evaluate(ex, ex.files, 1))).toEqual(['Yöntem adına göre dallanma yok']);
   });
-  it('strategy çözümünü iki aşamada da kabul eder', () => {
+  it('accepts the strategy solution in both phases', () => {
     expect(failed(evaluate(ex, strategy, 1))).toEqual([]);
     const r = evaluate(ex, withCrypto, 2, strategy);
     expect(failed(r)).toEqual([]);
@@ -54,34 +54,34 @@ describe('OCP değerlendirmesi', () => {
       'crypto.ts': 'new', 'feeCalculator.ts': 'same', 'main.ts': 'changed', 'rules.ts': 'same', 'types.ts': 'same',
     });
   });
-  it('sınıf içindeki tabloyu yeni istekte yakalar', () => {
+  it('catches a lookup table inside the class on the new request', () => {
     expect(evaluate(ex, table(), 1).passed).toBe(true);
     const r = evaluate(ex, table('crypto: a => Math.max(a * 0.01, 2)'), 2, table());
     expect(failed(r)).toEqual(['feeCalculator.ts yeni istekte değişmedi']);
   });
-  it('başka dosyaya taşınan if zincirini yakalar', () => {
+  it('catches an if chain moved to another file', () => {
     const files: Files = { ...ex.files, 'helper.ts': `export const f = (m: string) => m === 'card' ? 1 : m === 'wallet' ? 2 : 3;` };
     files['feeCalculator.ts'] = strategy['feeCalculator.ts'];
     expect(evaluate(ex, files, 1).structure[0].ok).toBe(false);
   });
-  it('kural başına tek karşılaştırmaya (supports) izin verir', () => {
+  it('allows a single comparison per rule (supports)', () => {
     const files = { ...strategy, 'a.ts': `export class A { supports(m: string) { return m === 'card' } }
 export class B { supports(m: string) { return m === 'wallet' } }` };
     expect(evaluate(ex, files, 1).passed).toBe(true);
   });
-  it('çekirdeği devre dışı bırakan çözümü reddeder', () => {
+  it('rejects a solution that bypasses the core', () => {
     const files = { ...ex.files, 'main.ts': `export const createFeeCalculator = () => ({ calculate: () => 1 });` };
     expect(evaluate(ex, files, 1).structure[1].ok).toBe(false);
   });
-  it('yorum ve boşluk farkını değişiklik saymaz', () => {
+  it('does not count comment and whitespace differences as changes', () => {
     const files = { ...withCrypto, 'feeCalculator.ts': '// not\n' + strategy['feeCalculator.ts'] + '\n\n' };
     expect(evaluate(ex, files, 2, strategy).passed).toBe(true);
   });
-  it('söz dizimi hatasını dosya ve satırla bildirir', () => {
+  it('reports syntax errors with file and line', () => {
     const r = evaluate(ex, { ...ex.files, 'main.ts': 'export const = 3;' }, 1);
     expect(r.tests[0].detail).toMatch(/^main\.ts:1 /);
   });
-  it('İngilizce egzersiz ve mesajlarla da çalışır', async () => {
+  it('also works with the English exercise and messages', async () => {
     const { ocpExercise } = await import('../content/exercise.en');
     expect(failed(evaluate(ocpExercise, ocpExercise.files, 1, undefined, 'en'))).toEqual(['No branching on method names']);
     expect(failed(evaluate(ocpExercise, withCrypto, 2, strategy, 'en'))).toEqual([]);

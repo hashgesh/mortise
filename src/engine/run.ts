@@ -5,7 +5,7 @@ import type { Request } from './worker';
 const LOAD_TIMEOUT = 60_000;
 const RUN_TIMEOUT = 5_000;
 
-/** Kodu ayrı bir worker'da çalıştırır; sonsuz döngüde worker kapatılır. */
+/** Runs the code in a separate worker, which is terminated on an infinite loop. */
 export function runEvaluation(request: Request): Promise<Report> {
   const t = messages[request.locale];
   return new Promise((resolve, reject) => {

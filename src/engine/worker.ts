@@ -5,7 +5,7 @@ import { evaluate, type Phase } from './evaluate';
 
 export interface Request { topicId: string; files: Files; phase: Phase; baseline?: Files; locale: Locale }
 
-// Kullanıcı kodunun konsol çıktısı değerlendirmeyi etkilemesin.
+// Keep console output from user code out of the evaluation.
 console.log = console.info = () => {};
 
 self.onmessage = ({ data }: MessageEvent<Request>) => {

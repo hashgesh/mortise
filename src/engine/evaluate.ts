@@ -9,7 +9,7 @@ export interface Report {
   passed: boolean;
   tests: Check[];
   structure: Check[];
-  /** Yalnızca 2. aşamada: 1. aşamanın sonuna göre dosyaların durumu. */
+  /** Phase 2 only: file status compared with the end of phase 1. */
   changes: { file: string; status: FileStatus }[];
 }
 
@@ -17,7 +17,7 @@ const parse = (name: string, code: string) =>
   ts.createSourceFile(name, code, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS);
 
 const printer = ts.createPrinter({ removeComments: true });
-/** Yorum ve boşluk farklarını yok sayarak karşılaştırmak için. */
+/** Used to compare code while ignoring comments and whitespace. */
 const normalize = (name: string, code: string) =>
   printer.printFile(parse(name, code)).replace(/\s+/g, ' ').trim();
 
@@ -55,7 +55,7 @@ function resolve(files: Files, spec: string, from: string, t: Messages): string 
   return file;
 }
 
-/** Tek fonksiyonda birden fazla varyanta göre dallanan dosyaları bulur. */
+/** Finds files where a single function branches on more than one variant. */
 function findVariantBranching(files: Files, variants: string[]): string[] {
   const isVariant = (n: ts.Expression) => ts.isStringLiteralLike(n) && variants.includes(n.text);
   const equality = new Set([
@@ -94,7 +94,7 @@ function runTests(files: Files, exercise: Exercise, cases: TestCase[], t: Messag
     try {
       const subject = exports[exercise.factory]();
       const Core = load(files, exercise.core.file, t)[exercise.core.className];
-      // Modüller ayrı yüklendiği için sınıf kimliği yerine zincirdeki adı karşılaştırılır.
+      // Modules are loaded separately, so names in the prototype chain are compared instead of class identity.
       for (let p = subject && Object.getPrototypeOf(subject); p; p = Object.getPrototypeOf(p)) {
         if (Core && p.constructor?.name === exercise.core.className) usesCore = true;
       }

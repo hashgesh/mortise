@@ -1,5 +1,5 @@
 interface Window {
-  /** Yalnızca Electron içinde vardır (desktop/preload.cjs). */
+  /** Only present inside Electron (desktop/preload.cjs). */
   desktop?: {
     onCommand(run: (command: string) => void): () => void;
     onThemes(run: (files: { file: string; text: string }[]) => void): () => void;

@@ -7,7 +7,7 @@ const themeFiles = require('./themes.cjs');
 
 const root = path.join(__dirname, '..', 'dist');
 
-// file:// modül ve worker yüklemeyi engeller, bu yüzden arayüz kendi protokolünden sunulur.
+// file:// blocks loading modules and workers, so the interface is served from its own protocol.
 protocol.registerSchemesAsPrivileged([
   { scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } },
 ]);
@@ -18,14 +18,14 @@ const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 let settings = { locale: 'tr', theme: 'system', base: 'system' };
 const save = (change) => {
   settings = { ...settings, ...change };
-  try { fs.writeFileSync(settingsFile(), JSON.stringify(settings)); } catch { /* ayar kaydedilemezse uygulama çalışmaya devam eder */ }
+  try { fs.writeFileSync(settingsFile(), JSON.stringify(settings)); } catch { /* the app keeps working if settings cannot be saved */ }
 };
 
 function prepareThemes() {
-  try { themeFiles.prepare(); } catch (e) { console.error('Tema klasörü hazırlanamadı:', e.message); }
+  try { themeFiles.prepare(); } catch (e) { console.error('Could not prepare the theme folder:', e.message); }
 }
 
-/** Kayıtlı konum, artık bağlı olmayan bir ekrandaysa kullanılmaz. */
+/** The saved position is ignored if it is on a display that is no longer connected. */
 function windowBounds() {
   const b = settings.bounds;
   const visible = b && screen.getAllDisplays().some(({ workArea: w }) =>
@@ -86,7 +86,7 @@ app.whenReady().then(() => {
     if (!file.startsWith(root + path.sep)) return new Response('Yasak', { status: 403 });
     return net.fetch(pathToFileURL(file).toString());
   });
-  try { settings = { ...settings, ...JSON.parse(fs.readFileSync(settingsFile(), 'utf8')) }; } catch { /* ilk açılış */ }
+  try { settings = { ...settings, ...JSON.parse(fs.readFileSync(settingsFile(), 'utf8')) }; } catch { /* first launch */ }
   nativeTheme.themeSource = bases.includes(settings.base) ? settings.base : 'system';
   prepareThemes();
   createWindow();

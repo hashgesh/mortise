@@ -10,7 +10,7 @@ export interface QuizQuestion {
 export interface Lesson {
   problem: string;
   idea: string[];
-  /** Kodlar samples/<konu>/{bad,good}.<dil>.txt dosyalarındadır. */
+  /** The code is in samples/<topic>/{bad,good}.<language>.txt. */
   bad: string;
   good: string;
   avoidWhen: string[];
@@ -20,7 +20,7 @@ export interface Lesson {
 
 export interface TestCase {
   name: string;
-  /** Giriş noktasının döndürdüğü nesneyi alır, hata fırlatırsa test kalır. */
+  /** Receives the object returned by the entry point; the test fails if it throws. */
   run: (subject: any) => void;
 }
 
@@ -29,14 +29,14 @@ export interface Exercise {
   brief: string;
   rules: string[];
   files: Files;
-  /** Silinemeyen dosyalar. */
+  /** Files that cannot be deleted. */
   locked: string[];
-  /** Bağlantıların kurulduğu dosya, 2. aşamada değişmesi normaldir. */
+  /** The file where the parts are wired together; it is expected to change in phase 2. */
   entry: string;
   factory: string;
-  /** Yeni gereksinimde değişmemesi gereken dosya ve sınıfı. */
+  /** The file and class that must not change for the new requirement. */
   core: { file: string; className: string };
-  /** Üzerinde dallanılmaması gereken değerler. */
+  /** Values the code must not branch on. */
   variants: string[];
   hints: string[];
   tests: TestCase[];

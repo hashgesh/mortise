@@ -1,4 +1,4 @@
-/** Kod örneklerindeki Türkçe yorum ve metinlerin karşılıkları. Koda dokunmaz. */
+/** English versions of the Turkish comments and strings in the code samples. The code itself is not changed. */
 const phrases: [string, string][] = [
   ['Muhasebe kuralı', 'Accounting rule'],
   ["Görünüm: Invoice'u okur, değiştirmez", 'Presentation: reads the Invoice, never changes it'],
@@ -46,7 +46,7 @@ const phrases: [string, string][] = [
   ['stok, kupon, rapor, ayarlar', 'stock, coupons, reports, settings'],
   ['Checkout yalnızca akışı yönetir, işi sahiplerine bırakır', 'Checkout only runs the flow and leaves the work to its owners'],
   ['Yalnızca akışı yönetir, işi sahiplerine bırakır', 'Only runs the flow and leaves the work to its owners'],
-  // Egzersiz
+  // Exercise
   ['%2.9 + 0.30 sabit ücret', '2.9% + 0.30 fixed fee'], ['Sabit ücret', 'Fixed fee'], ['%1.5, en fazla 5', '1.5%, at most 5'],
   ['Desteklenmeyen ödeme yöntemi', 'Unsupported payment method'],
   ['Uygulamanın parçaları burada birbirine bağlanır.', 'The parts of the application are wired together here.'],

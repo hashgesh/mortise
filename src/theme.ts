@@ -8,7 +8,7 @@ const root = document.documentElement;
 const inherited = root.dataset.theme;
 const variableNames = [...Object.values(colorFields), ...Object.values(syntaxFields)];
 
-/** Temayı sayfaya uygular; masaüstü penceresinin bilmesi gerekenleri döndürür. */
+/** Applies the theme to the page and returns what the desktop window needs to know. */
 export function applyTheme(id: string, files: FileTheme[]) {
   const custom = files.find((f) => f.id === id);
   const base = custom?.base ?? bases[id];
@@ -24,7 +24,7 @@ export function applyTheme(id: string, files: FileTheme[]) {
 
 export interface ThemeFiles { themes: FileTheme[]; problems: ThemeProblem[] }
 
-/** Bozulan bir dosyanın son geçerli hâli korunur, böylece düzenlerken görünüm sıfırlanmaz. */
+/** Keeps the last valid version of a broken file, so the look does not reset while it is being edited. */
 export function readThemeFiles(files: { file: string; text: string }[], previous: ThemeFiles): ThemeFiles {
   const result: ThemeFiles = { themes: [], problems: [] };
   for (const { file, text } of files) {
