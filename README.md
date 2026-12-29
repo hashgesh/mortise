@@ -13,7 +13,11 @@ A desktop app for learning, practising and testing your knowledge of SOLID princ
 - **Interface in English and Turkish.**
 - **Themes:** system, light, dark, sepia, high contrast, or your own JSON file.
 
-## Getting started
+## Download
+
+Get the latest version for Windows, macOS or Linux from the [releases page](https://github.com/hashgesh/mortise/releases/latest). The packages are not signed, so Windows and macOS show a warning when you first open the app.
+
+## Run from source
 
 Requires a recent version of Node.js.
 
@@ -46,6 +50,10 @@ Put a `.json` file in `~/.mortise/themes/` (on Windows, `C:\Users\<you>\.mortise
 ```
 
 Colors you leave out come from `base` (`light` or `dark`). See the [example theme](desktop/example-theme.json) and the [schema](desktop/theme.schema.json) for all fields.
+
+## Releasing
+
+Change the version with `npm version <version> --no-git-tag-version` and push to `main`. CI builds the packages for all three systems, opens each one to check it, and creates the release.
 
 ## Project structure
 

@@ -1,0 +1,112 @@
+name: CI
+
+# Checks every push and pull request. When main holds a version that has no release yet, also builds the
+# desktop packages, opens each of them once and releases them. To release, change the version in package.json.
+# Run by hand, it builds the packages and keeps them with the run.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: ci-${{ github.ref }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          release=false
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+            if ! grep -qxF "v$version" <<< "$releases"; then release=true; fi
+          fi
+          echo "$version, to release: $release"
+          printf 'version=%s\nrelease=%s\n' "$version" "$release" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:samples
+
+  package:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' || needs.check.outputs.release == 'true'
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run package -- --publish never
+      - name: Open the package (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: node scripts/smoke.mjs release/Mortise-*.exe
+      - name: Open the package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach release/Mortise-*-arm64.dmg -mountpoint /tmp/mortise -nobrowse
+          codesign --verify --deep --strict /tmp/mortise/Mortise.app
+          node scripts/smoke.mjs /tmp/mortise/Mortise.app/Contents/MacOS/Mortise
+      - name: Open the package (Linux)
+        if: runner.os == 'Linux'
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+        run: xvfb-run -a node scripts/smoke.mjs release/Mortise-*.AppImage --no-sandbox
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mortise-${{ matrix.os }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
+          if-no-files-found: error
+
+  # Alone with the right to release: no dependency's code runs here. Needs all packages, or none is released.
+  release:
+    needs: [check, package]
+    if: needs.check.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          cat > notes.md <<EOF
+          | System | File |
+          | --- | --- |
+          | Windows (64-bit) | \`Mortise-$VERSION.exe\`, runs without installation |
+          | macOS (Apple silicon) | \`Mortise-$VERSION-arm64.dmg\` |
+          | macOS (Intel) | \`Mortise-$VERSION-x64.dmg\` |
+          | Linux (64-bit) | \`Mortise-$VERSION.AppImage\`, make it executable first |
+
+          The packages are not signed with a developer certificate, so Windows and macOS warn when you first open the app.
+          EOF
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Mortise $VERSION" --notes-file notes.md --generate-notes release/*

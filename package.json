@@ -45,7 +45,19 @@
       "target": "portable"
     },
     "mac": {
-      "target": "dmg"
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "Mortise-${version}-${arch}.${ext}"
     },
     "linux": {
       "target": "AppImage",
