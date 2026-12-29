@@ -1,0 +1,25 @@
+#include <functional>
+#include <iostream>
+#include <map>
+
+class TemperatureSensor {
+    using Listener = std::function<void(double)>;
+    std::map<int, Listener> listeners;
+    int nextId = 0;
+
+public:
+    int subscribe(Listener l) {
+        listeners[nextId] = std::move(l);
+        return nextId++;
+    }
+    void unsubscribe(int id) { listeners.erase(id); }
+
+    void measured(double celsius) const {
+        const auto current = listeners; // dinleyici abonelikten çıkabilir
+        for (const auto& [id, listener] : current) listener(celsius);
+    }
+};
+
+void alarm(double celsius) {
+    if (celsius > 80) std::cout << "Çok sıcak\n";
+}

@@ -1,0 +1,10 @@
+class ShippingService
+{
+    public double Cost(string carrier, double kg) => carrier switch
+    {
+        "hizli" => 40 + kg * 6,
+        "ekonomik" => 25 + kg * 4,
+        // Her yeni firma için bu sınıf açılır
+        _ => throw new ArgumentException("Bilinmeyen firma"),
+    };
+}

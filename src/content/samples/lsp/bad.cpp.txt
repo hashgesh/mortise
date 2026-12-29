@@ -1,0 +1,23 @@
+#include <map>
+#include <stdexcept>
+#include <string>
+
+class Storage {
+protected:
+    std::map<std::string, std::string> data;
+
+public:
+    virtual ~Storage() = default;
+    std::string read(const std::string& key) const { return data.at(key); }
+    virtual void write(const std::string& key, const std::string& value) {
+        data[key] = value;
+    }
+};
+
+class ReadOnlyStorage : public Storage {
+public:
+    // Üst sınıfın verdiği söz bozuluyor
+    void write(const std::string&, const std::string&) override {
+        throw std::logic_error("Desteklenmiyor");
+    }
+};

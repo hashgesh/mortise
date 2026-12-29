@@ -1,0 +1,24 @@
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+interface TemperatureListener {
+    void onTemperature(double celsius);
+}
+
+class TemperatureSensor {
+    private final List<TemperatureListener> listeners =
+        new CopyOnWriteArrayList<>();
+
+    void subscribe(TemperatureListener l) { listeners.add(l); }
+    void unsubscribe(TemperatureListener l) { listeners.remove(l); }
+
+    void measured(double celsius) {
+        for (var l : listeners) l.onTemperature(celsius);
+    }
+}
+
+class Alarm implements TemperatureListener {
+    public void onTemperature(double celsius) {
+        if (celsius > 80) System.out.println("Çok sıcak");
+    }
+}

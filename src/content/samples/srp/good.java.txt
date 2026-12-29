@@ -1,0 +1,25 @@
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.List;
+
+class Invoice {
+    private final List<Double> lines;
+
+    Invoice(List<Double> lines) { this.lines = lines; }
+
+    double total() {
+        return lines.stream().mapToDouble(x -> x).sum() * 1.20;
+    }
+}
+
+class InvoiceHtml {
+    String render(Invoice invoice) {
+        return "<b>" + invoice.total() + "</b>";
+    }
+}
+
+class InvoiceArchive {
+    void save(Path path, String content) throws IOException {
+        Files.writeString(path, content);
+    }
+}

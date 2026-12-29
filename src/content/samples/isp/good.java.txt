@@ -1,0 +1,14 @@
+interface Switchable { void turnOn(); }
+interface Heater     { void setTemperature(int celsius); }
+interface Player     { void play(String song); }
+
+class Lamp implements Switchable {
+    public void turnOn() { System.out.println("Lamba açık"); }
+}
+
+class AirConditioner implements Switchable, Heater {
+    public void turnOn() { System.out.println("Klima açık"); }
+    public void setTemperature(int celsius) {
+        System.out.println("Hedef: " + celsius);
+    }
+}

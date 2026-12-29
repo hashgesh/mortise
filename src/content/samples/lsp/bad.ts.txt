@@ -1,0 +1,17 @@
+class DataStore {
+  protected data = new Map<string, string>();
+
+  read(key: string) {
+    return this.data.get(key);
+  }
+  write(key: string, value: string) {
+    this.data.set(key, value);
+  }
+}
+
+class ReadOnlyStore extends DataStore {
+  // Üst sınıfın verdiği söz bozuluyor
+  override write(): void {
+    throw new Error('Desteklenmiyor');
+  }
+}

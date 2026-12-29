@@ -1,0 +1,20 @@
+#include <cmath>
+#include <functional>
+
+// Tek metotluk strategy için std::function yeterli
+using Tariff = std::function<double(int)>;
+
+double hourly(int hours) { return hours * 50; }
+double daily(int hours) { return std::ceil(hours / 24.0) * 300; }
+
+class ParkingLot {
+    Tariff tariff;
+
+public:
+    explicit ParkingLot(Tariff t) : tariff(std::move(t)) {}
+
+    // Kural çalışma anında değişebilir
+    void use(Tariff t) { tariff = std::move(t); }
+
+    double fee(int hours) const { return tariff(hours); }
+};

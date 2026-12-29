@@ -1,0 +1,19 @@
+from typing import Protocol
+
+
+# Sözleşme iş kuralının ihtiyacına göre yazılır
+class Notifier(Protocol):
+    def notify(self, customer: str, text: str) -> None: ...
+
+
+class OrderService:
+    def __init__(self, notifier: Notifier):
+        self.notifier = notifier
+
+    def confirm(self, customer: str) -> None:
+        self.notifier.notify(customer, "Siparişin onaylandı")
+
+
+class SmtpNotifier:
+    def notify(self, customer: str, text: str) -> None:
+        ...  # SMTP bağlantısı

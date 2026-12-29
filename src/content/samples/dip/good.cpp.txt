@@ -1,0 +1,24 @@
+#include <string>
+
+// Sözleşme iş kuralının ihtiyacına göre yazılır
+struct Notifier {
+    virtual ~Notifier() = default;
+    virtual void notify(const std::string& customer, const std::string& text) = 0;
+};
+
+class OrderService {
+    Notifier& notifier;
+
+public:
+    explicit OrderService(Notifier& n) : notifier(n) {}
+
+    void confirm(const std::string& customer) {
+        notifier.notify(customer, "Siparişin onaylandı");
+    }
+};
+
+struct SmtpNotifier : Notifier {
+    void notify(const std::string& customer, const std::string& text) override {
+        /* SMTP bağlantısı */
+    }
+};

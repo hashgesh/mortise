@@ -1,0 +1,17 @@
+interface ICarrier
+{
+    double Cost(double kg);
+}
+
+class FastCarrier : ICarrier
+{
+    public double Cost(double kg) => 40 + kg * 6;
+}
+
+class ShippingService(IReadOnlyDictionary<string, ICarrier> carriers)
+{
+    public double Cost(string id, double kg) =>
+        carriers.TryGetValue(id, out var carrier)
+            ? carrier.Cost(kg)
+            : throw new ArgumentException("Bilinmeyen firma");
+}

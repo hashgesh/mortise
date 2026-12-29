@@ -1,0 +1,22 @@
+interface ITariff
+{
+    double Fee(int hours);
+}
+
+class HourlyTariff : ITariff
+{
+    public double Fee(int hours) => hours * 50;
+}
+
+class DailyTariff : ITariff
+{
+    public double Fee(int hours) => Math.Ceiling(hours / 24.0) * 300;
+}
+
+class ParkingLot(ITariff tariff)
+{
+    // Kural çalışma anında değişebilir
+    public ITariff Tariff { get; set; } = tariff;
+
+    public double Fee(int hours) => Tariff.Fee(hours);
+}

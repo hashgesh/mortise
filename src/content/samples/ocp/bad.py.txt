@@ -1,0 +1,8 @@
+class ShippingService:
+    def cost(self, carrier: str, kg: float) -> float:
+        if carrier == "hizli":
+            return 40 + kg * 6
+        if carrier == "ekonomik":
+            return 25 + kg * 4
+        # Her yeni firma için bu sınıf açılır
+        raise ValueError("Bilinmeyen firma")

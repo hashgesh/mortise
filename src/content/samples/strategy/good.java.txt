@@ -1,0 +1,22 @@
+interface Tariff {
+    double fee(int hours);
+}
+
+class HourlyTariff implements Tariff {
+    public double fee(int hours) { return hours * 50; }
+}
+
+class DailyTariff implements Tariff {
+    public double fee(int hours) { return Math.ceil(hours / 24.0) * 300; }
+}
+
+class ParkingLot {
+    private Tariff tariff;
+
+    ParkingLot(Tariff tariff) { this.tariff = tariff; }
+
+    // Kural çalışma anında değişebilir
+    void use(Tariff tariff) { this.tariff = tariff; }
+
+    double fee(int hours) { return tariff.fee(hours); }
+}

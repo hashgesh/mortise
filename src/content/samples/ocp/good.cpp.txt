@@ -1,0 +1,26 @@
+#include <map>
+#include <memory>
+#include <string>
+
+struct Carrier {
+    virtual ~Carrier() = default;
+    virtual double cost(double kg) const = 0;
+};
+
+struct FastCarrier : Carrier {
+    double cost(double kg) const override { return 40 + kg * 6; }
+};
+
+class ShippingService {
+    std::map<std::string, std::unique_ptr<Carrier>> carriers;
+
+public:
+    void add(std::string id, std::unique_ptr<Carrier> carrier) {
+        carriers[std::move(id)] = std::move(carrier);
+    }
+
+    // Bilinmeyen firmada at() std::out_of_range fırlatır
+    double cost(const std::string& id, double kg) const {
+        return carriers.at(id)->cost(kg);
+    }
+};

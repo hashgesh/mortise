@@ -1,0 +1,15 @@
+import math
+
+
+class ParkingLot:
+    def __init__(self, tariff: str):
+        self.tariff = tariff
+
+    def fee(self, hours: int) -> float:
+        if self.tariff == "saatlik":
+            return hours * 50
+        if self.tariff == "gunluk":
+            return math.ceil(hours / 24) * 300
+        if self.tariff == "abone":
+            return 0
+        raise ValueError("Bilinmeyen tarife")

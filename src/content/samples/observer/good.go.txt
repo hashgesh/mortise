@@ -1,0 +1,33 @@
+package sensor
+
+import "fmt"
+
+type Listener func(celsius float64)
+
+type Sensor struct {
+	listeners map[int]Listener
+	nextID    int
+}
+
+func New() *Sensor { return &Sensor{listeners: map[int]Listener{}} }
+
+// Subscribe, aboneliği bırakan fonksiyonu döndürür.
+// Birden fazla goroutine kullanacaksa mutex gerekir.
+func (s *Sensor) Subscribe(l Listener) (stop func()) {
+	id := s.nextID
+	s.nextID++
+	s.listeners[id] = l
+	return func() { delete(s.listeners, id) }
+}
+
+func (s *Sensor) Measured(celsius float64) {
+	for _, l := range s.listeners {
+		l(celsius)
+	}
+}
+
+func Alarm(celsius float64) {
+	if celsius > 80 {
+		fmt.Println("Çok sıcak")
+	}
+}

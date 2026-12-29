@@ -1,0 +1,17 @@
+package storage
+
+type Storage interface {
+	Read(key string) string
+	Write(key, value string)
+}
+
+type ReadOnly struct{ data map[string]string }
+
+func (r ReadOnly) Read(key string) string { return r.data[key] }
+
+// Go'da kalıtım yok, ama interface'in sözü yine bozulabilir
+func (r ReadOnly) Write(key, value string) {
+	panic("desteklenmiyor")
+}
+
+var _ Storage = ReadOnly{}

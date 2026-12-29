@@ -1,0 +1,13 @@
+interface SmartDevice {
+    void turnOn();
+    void setTemperature(int celsius);
+    void play(String song);
+}
+
+class Lamp implements SmartDevice {
+    public void turnOn() { System.out.println("Lamba açık"); }
+
+    // Lambanın bunlarla işi yok
+    public void setTemperature(int celsius) { }
+    public void play(String song) { }
+}

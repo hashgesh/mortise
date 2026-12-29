@@ -1,0 +1,26 @@
+{
+  "$schema": "../theme.schema.json",
+  "name": "Forest",
+  "base": "dark",
+  "colors": {
+    "background": "#10231f",
+    "panel": "#173029",
+    "text": "#e4f1ea",
+    "mutedText": "#a3bdb1",
+    "border": "#2f4d43",
+    "hover": "#21423a",
+    "accent": "#f2a65a",
+    "accentText": "#10231f",
+    "link": "#f7c08a",
+    "highlight": "#ffd43b",
+    "success": "#7fe0ab",
+    "error": "#ff9d94"
+  },
+  "syntax": {
+    "keyword": "#f2a65a",
+    "string": "#c5e478",
+    "number": "#ffd580",
+    "comment": "#8fab9f",
+    "name": "#7fd8e8"
+  }
+}

@@ -1,0 +1,36 @@
+package shop
+
+import (
+	"errors"
+	"fmt"
+)
+
+type Manager struct {
+	users       map[string]string
+	cart        map[string]float64
+	currentUser string
+}
+
+func (m *Manager) Login(name string) error {
+	if _, ok := m.users[name]; !ok {
+		return errors.New("kullanıcı yok")
+	}
+	m.currentUser = name
+	return nil
+}
+
+func (m *Manager) AddToCart(item string, price float64) { m.cart[item] = price }
+
+func (m *Manager) Total() (sum float64) {
+	for _, price := range m.cart {
+		sum += price
+	}
+	return sum
+}
+
+func (m *Manager) Checkout() {
+	fmt.Println(m.users[m.currentUser], m.Total())
+	clear(m.cart)
+}
+
+// ... stok, kupon, rapor, ayarlar

@@ -1,0 +1,11 @@
+class Invoice(List<decimal> lines)
+{
+    // Muhasebe kuralı
+    public decimal Total() => lines.Sum() * 1.20m;
+
+    // Görünüm
+    public string ToHtml() => $"<b>{Total()}</b>";
+
+    // Depolama
+    public void Save(string path) => File.WriteAllText(path, ToHtml());
+}

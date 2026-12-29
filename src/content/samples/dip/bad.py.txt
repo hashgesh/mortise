@@ -1,0 +1,12 @@
+class SmtpMailer:
+    def send_mail(self, to: str, text: str) -> None:
+        ...  # SMTP bağlantısı
+
+
+class OrderService:
+    def __init__(self):
+        # İş kuralı, teknik detayı kendisi seçiyor
+        self.mailer = SmtpMailer()
+
+    def confirm(self, customer: str) -> None:
+        self.mailer.send_mail(customer, "Siparişin onaylandı")

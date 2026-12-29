@@ -1,0 +1,23 @@
+import java.util.Map;
+
+interface Carrier {
+    double cost(double kg);
+}
+
+class FastCarrier implements Carrier {
+    public double cost(double kg) { return 40 + kg * 6; }
+}
+
+class ShippingService {
+    private final Map<String, Carrier> carriers;
+
+    ShippingService(Map<String, Carrier> carriers) {
+        this.carriers = carriers;
+    }
+
+    double cost(String id, double kg) {
+        Carrier carrier = carriers.get(id);
+        if (carrier == null) throw new IllegalArgumentException("Bilinmeyen firma");
+        return carrier.cost(kg);
+    }
+}

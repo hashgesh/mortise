@@ -1,0 +1,18 @@
+#include <string>
+
+class SmtpMailer {
+public:
+    void sendMail(const std::string& to, const std::string& text) {
+        /* SMTP bağlantısı */
+    }
+};
+
+class OrderService {
+    // İş kuralı, teknik detayı kendisi seçiyor
+    SmtpMailer mailer;
+
+public:
+    void confirm(const std::string& customer) {
+        mailer.sendMail(customer, "Siparişin onaylandı");
+    }
+};

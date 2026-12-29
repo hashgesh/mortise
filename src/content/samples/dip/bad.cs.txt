@@ -1,0 +1,13 @@
+class SmtpMailer
+{
+    public void SendMail(string to, string text) { /* SMTP bağlantısı */ }
+}
+
+class OrderService
+{
+    // İş kuralı, teknik detayı kendisi seçiyor
+    private readonly SmtpMailer mailer = new();
+
+    public void Confirm(string customer) =>
+        mailer.SendMail(customer, "Siparişin onaylandı");
+}

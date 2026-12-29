@@ -1,0 +1,23 @@
+package home
+
+import "fmt"
+
+type SmartDevice interface {
+	TurnOn()
+	SetTemperature(celsius int)
+	Play(song string)
+}
+
+type Lamp struct{}
+
+func (Lamp) TurnOn() { fmt.Println("Lamba açık") }
+
+// Lambanın bunlarla işi yok
+func (Lamp) SetTemperature(int) {}
+func (Lamp) Play(string)        {}
+
+func EveningMode(devices []SmartDevice) {
+	for _, d := range devices {
+		d.TurnOn()
+	}
+}

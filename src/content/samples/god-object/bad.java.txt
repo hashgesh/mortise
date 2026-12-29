@@ -1,0 +1,21 @@
+import java.util.*;
+
+class ShopManager {
+    private final Map<String, String> users = new HashMap<>();
+    private final Map<String, Double> cart = new HashMap<>();
+    private String currentUser;
+
+    void login(String name) {
+        if (!users.containsKey(name)) throw new IllegalArgumentException();
+        currentUser = name;
+    }
+    void addToCart(String item, double price) { cart.put(item, price); }
+    double total() {
+        return cart.values().stream().mapToDouble(x -> x).sum();
+    }
+    void checkout() {
+        System.out.println(users.get(currentUser) + ": " + total());
+        cart.clear();
+    }
+    // ... stok, kupon, rapor, ayarlar
+}

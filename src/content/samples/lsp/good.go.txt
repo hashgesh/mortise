@@ -1,0 +1,24 @@
+package storage
+
+type Reader interface {
+	Read(key string) string
+}
+
+type Writer interface {
+	Reader
+	Write(key, value string)
+}
+
+type Archive struct{ data map[string]string }
+
+func (a Archive) Read(key string) string { return a.data[key] }
+
+type Memory struct{ data map[string]string }
+
+func NewMemory() Memory { return Memory{data: map[string]string{}} }
+
+func (m Memory) Read(key string) string  { return m.data[key] }
+func (m Memory) Write(key, value string) { m.data[key] = value }
+
+var _ Reader = Archive{}
+var _ Writer = Memory{}

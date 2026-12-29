@@ -1,0 +1,24 @@
+from abc import ABC, abstractmethod
+
+
+class Switchable(ABC):
+    @abstractmethod
+    def turn_on(self) -> None: ...
+
+
+class Heater(ABC):
+    @abstractmethod
+    def set_temperature(self, celsius: int) -> None: ...
+
+
+class Lamp(Switchable):
+    def turn_on(self) -> None:
+        print("Lamba açık")
+
+
+class AirConditioner(Switchable, Heater):
+    def turn_on(self) -> None:
+        print("Klima açık")
+
+    def set_temperature(self, celsius: int) -> None:
+        print(f"Hedef: {celsius}")

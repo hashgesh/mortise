@@ -1,0 +1,12 @@
+class SmtpMailer {
+    void sendMail(String to, String text) { /* SMTP bağlantısı */ }
+}
+
+class OrderService {
+    // İş kuralı, teknik detayı kendisi seçiyor
+    private final SmtpMailer mailer = new SmtpMailer();
+
+    void confirm(String customer) {
+        mailer.sendMail(customer, "Siparişin onaylandı");
+    }
+}

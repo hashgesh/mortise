@@ -1,0 +1,17 @@
+class Screen:
+    def show(self, celsius: float) -> None: ...
+
+
+class Alarm:
+    def check(self, celsius: float) -> None: ...
+
+
+class TemperatureSensor:
+    def __init__(self):
+        # Sensör, ilgilenen herkesi tek tek tanıyor
+        self.screen = Screen()
+        self.alarm = Alarm()
+
+    def measured(self, celsius: float) -> None:
+        self.screen.show(celsius)
+        self.alarm.check(celsius)

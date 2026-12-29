@@ -1,0 +1,12 @@
+#include <stdexcept>
+#include <string>
+
+class ShippingService {
+public:
+    double cost(const std::string& carrier, double kg) const {
+        if (carrier == "hizli") return 40 + kg * 6;
+        if (carrier == "ekonomik") return 25 + kg * 4;
+        // Her yeni firma için bu sınıf açılır
+        throw std::invalid_argument("Bilinmeyen firma");
+    }
+};

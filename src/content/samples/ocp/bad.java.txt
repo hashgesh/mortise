@@ -1,0 +1,8 @@
+class ShippingService {
+    double cost(String carrier, double kg) {
+        if (carrier.equals("hizli")) return 40 + kg * 6;
+        if (carrier.equals("ekonomik")) return 25 + kg * 4;
+        // Her yeni firma için bu sınıf açılır
+        throw new IllegalArgumentException("Bilinmeyen firma");
+    }
+}

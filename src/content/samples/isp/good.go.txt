@@ -1,0 +1,23 @@
+package home
+
+import "fmt"
+
+// Interface'i kullanan taraf, yalnızca ihtiyacı kadar tanımlar
+type Switchable interface{ TurnOn() }
+
+type Lamp struct{}
+
+func (Lamp) TurnOn() { fmt.Println("Lamba açık") }
+
+type AirConditioner struct{}
+
+func (AirConditioner) TurnOn() { fmt.Println("Klima açık") }
+func (AirConditioner) SetTemperature(celsius int) {
+	fmt.Println("Hedef:", celsius)
+}
+
+func EveningMode(devices []Switchable) {
+	for _, d := range devices {
+		d.TurnOn()
+	}
+}

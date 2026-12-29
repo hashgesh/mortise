@@ -1,0 +1,17 @@
+#include <cmath>
+#include <stdexcept>
+#include <string>
+
+class ParkingLot {
+    std::string tariff;
+
+public:
+    explicit ParkingLot(std::string t) : tariff(std::move(t)) {}
+
+    double fee(int hours) const {
+        if (tariff == "saatlik") return hours * 50;
+        if (tariff == "gunluk") return std::ceil(hours / 24.0) * 300;
+        if (tariff == "abone") return 0;
+        throw std::logic_error("Bilinmeyen tarife");
+    }
+};

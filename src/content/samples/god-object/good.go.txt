@@ -1,0 +1,28 @@
+package shop
+
+type Customer struct{ Name, Email string }
+
+type Cart struct{ items map[string]float64 }
+
+func NewCart() *Cart { return &Cart{items: map[string]float64{}} }
+
+func (c *Cart) Add(item string, price float64) { c.items[item] = price }
+func (c *Cart) Clear()                         { clear(c.items) }
+func (c *Cart) Total() (sum float64) {
+	for _, price := range c.items {
+		sum += price
+	}
+	return sum
+}
+
+type Receipts interface {
+	Send(customer Customer, total float64)
+}
+
+// Checkout yalnızca akışı yönetir, işi sahiplerine bırakır.
+type Checkout struct{ Receipts Receipts }
+
+func (c Checkout) Complete(customer Customer, cart *Cart) {
+	c.Receipts.Send(customer, cart.Total())
+	cart.Clear()
+}

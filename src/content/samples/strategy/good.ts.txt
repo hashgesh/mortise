@@ -1,0 +1,17 @@
+// Tek metotluk strategy için bir fonksiyon tipi yeterli
+type Tariff = (hours: number) => number;
+
+const hourly: Tariff = (hours) => hours * 50;
+const daily: Tariff = (hours) => Math.ceil(hours / 24) * 300;
+
+class ParkingLot {
+  // Kural çalışma anında değişebilir
+  constructor(public tariff: Tariff) {}
+
+  fee(hours: number) {
+    return this.tariff(hours);
+  }
+}
+
+const lot = new ParkingLot(hourly);
+lot.tariff = daily;

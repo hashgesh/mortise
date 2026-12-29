@@ -1,0 +1,22 @@
+interface IReadable
+{
+    string? Read(string key);
+}
+
+interface IWritable : IReadable
+{
+    void Write(string key, string value);
+}
+
+class ArchiveStorage(IReadOnlyDictionary<string, string> data) : IReadable
+{
+    public string? Read(string key) => data.GetValueOrDefault(key);
+}
+
+class MemoryStorage : IWritable
+{
+    private readonly Dictionary<string, string> data = new();
+
+    public string? Read(string key) => data.GetValueOrDefault(key);
+    public void Write(string key, string value) => data[key] = value;
+}

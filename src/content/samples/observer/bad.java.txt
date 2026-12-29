@@ -1,0 +1,13 @@
+class Screen { void show(double celsius) { } }
+class Alarm  { void check(double celsius) { } }
+
+class TemperatureSensor {
+    // Sensör, ilgilenen herkesi tek tek tanıyor
+    private final Screen screen = new Screen();
+    private final Alarm alarm = new Alarm();
+
+    void measured(double celsius) {
+        screen.show(celsius);
+        alarm.check(celsius);
+    }
+}

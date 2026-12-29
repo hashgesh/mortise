@@ -1,0 +1,27 @@
+import { tracks } from '../content';
+import type { Topic } from '../content/types';
+import { useMessages, useStore } from '../store';
+
+export function LessonView({ topic }: { topic: Topic }) {
+  const lesson = topic.lesson!;
+  const { locale } = useStore();
+  const t = useMessages();
+  const antipattern = tracks[locale].find((x) => x.id === 'antipatterns')!.topics.includes(topic);
+  return (
+    <>
+      <article tabIndex={0}>
+        <h2>{t.idea}</h2>
+        {lesson.idea.map((p) => <p key={p}>{p}</p>)}
+        <h2>{antipattern ? t.notAProblem : t.notNeeded}</h2>
+        <ul>{lesson.avoidWhen.map((a) => <li key={a}>{a}</li>)}</ul>
+        <p className="row"><a className="button primary" href={`#${topic.id}-kod`}>{t.openCode}</a><a className="button" href={`#${topic.id}-quiz`}>{t.openQuiz}</a></p>
+      </article>
+      <aside>
+        <h2>{t.problem}</h2>
+        <p>{lesson.problem}</p>
+        {lesson.further.length > 0 && <h2>{t.further}</h2>}
+        <ul>{lesson.further.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer">{f.label}</a></li>)}</ul>
+      </aside>
+    </>
+  );
+}

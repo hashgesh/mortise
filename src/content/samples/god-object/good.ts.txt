@@ -1,0 +1,29 @@
+interface Customer { name: string; email: string }
+
+class Cart {
+  private items = new Map<string, number>();
+
+  add(item: string, price: number) {
+    this.items.set(item, price);
+  }
+  clear() {
+    this.items.clear();
+  }
+  total() {
+    return [...this.items.values()].reduce((a, b) => a + b, 0);
+  }
+}
+
+interface Receipts {
+  send(customer: Customer, total: number): void;
+}
+
+// Yalnızca akışı yönetir, işi sahiplerine bırakır
+class Checkout {
+  constructor(private receipts: Receipts) {}
+
+  complete(customer: Customer, cart: Cart) {
+    this.receipts.send(customer, cart.total());
+    cart.clear();
+  }
+}

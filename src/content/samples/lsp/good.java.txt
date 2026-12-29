@@ -1,0 +1,24 @@
+import java.util.*;
+
+interface Readable {
+    String read(String key);
+}
+
+interface Writable extends Readable {
+    void write(String key, String value);
+}
+
+class ArchiveStorage implements Readable {
+    private final Map<String, String> data;
+
+    ArchiveStorage(Map<String, String> data) { this.data = Map.copyOf(data); }
+
+    public String read(String key) { return data.get(key); }
+}
+
+class MemoryStorage implements Writable {
+    private final Map<String, String> data = new HashMap<>();
+
+    public String read(String key) { return data.get(key); }
+    public void write(String key, String value) { data.put(key, value); }
+}

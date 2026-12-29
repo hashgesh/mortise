@@ -1,0 +1,18 @@
+package order
+
+// Sözleşme iş kuralının ihtiyacına göre yazılır
+type Notifier interface {
+	Notify(customer, text string)
+}
+
+type Service struct{ notifier Notifier }
+
+func NewService(n Notifier) Service { return Service{notifier: n} }
+
+func (s Service) Confirm(customer string) {
+	s.notifier.Notify(customer, "Siparişin onaylandı")
+}
+
+type SMTPNotifier struct{}
+
+func (SMTPNotifier) Notify(customer, text string) { /* SMTP bağlantısı */ }

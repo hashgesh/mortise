@@ -1,0 +1,16 @@
+import java.util.*;
+
+class Storage {
+    protected final Map<String, String> data = new HashMap<>();
+
+    String read(String key) { return data.get(key); }
+    void write(String key, String value) { data.put(key, value); }
+}
+
+class ReadOnlyStorage extends Storage {
+    // Üst sınıfın verdiği söz bozuluyor
+    @Override
+    void write(String key, String value) {
+        throw new UnsupportedOperationException();
+    }
+}

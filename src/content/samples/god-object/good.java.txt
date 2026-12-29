@@ -1,0 +1,29 @@
+import java.util.*;
+
+record Customer(String name, String email) { }
+
+class Cart {
+    private final Map<String, Double> items = new HashMap<>();
+
+    void add(String item, double price) { items.put(item, price); }
+    void clear() { items.clear(); }
+    double total() {
+        return items.values().stream().mapToDouble(x -> x).sum();
+    }
+}
+
+interface Receipts {
+    void send(Customer customer, double total);
+}
+
+// Yalnızca akışı yönetir, işi sahiplerine bırakır
+class Checkout {
+    private final Receipts receipts;
+
+    Checkout(Receipts receipts) { this.receipts = receipts; }
+
+    void complete(Customer customer, Cart cart) {
+        receipts.send(customer, cart.total());
+        cart.clear();
+    }
+}

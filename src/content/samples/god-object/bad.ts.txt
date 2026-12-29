@@ -1,0 +1,21 @@
+class ShopManager {
+  private users = new Map<string, string>();
+  private cart = new Map<string, number>();
+  private currentUser = '';
+
+  login(name: string) {
+    if (!this.users.has(name)) throw new Error('Kullanıcı yok');
+    this.currentUser = name;
+  }
+  addToCart(item: string, price: number) {
+    this.cart.set(item, price);
+  }
+  total() {
+    return [...this.cart.values()].reduce((a, b) => a + b, 0);
+  }
+  checkout() {
+    console.log(`${this.users.get(this.currentUser)}: ${this.total()}`);
+    this.cart.clear();
+  }
+  // ... stok, kupon, rapor, ayarlar
+}

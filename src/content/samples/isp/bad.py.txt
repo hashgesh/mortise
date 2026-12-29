@@ -1,0 +1,24 @@
+from abc import ABC, abstractmethod
+
+
+class SmartDevice(ABC):
+    @abstractmethod
+    def turn_on(self) -> None: ...
+
+    @abstractmethod
+    def set_temperature(self, celsius: int) -> None: ...
+
+    @abstractmethod
+    def play(self, song: str) -> None: ...
+
+
+class Lamp(SmartDevice):
+    def turn_on(self) -> None:
+        print("Lamba açık")
+
+    # Lambanın bunlarla işi yok
+    def set_temperature(self, celsius: int) -> None:
+        pass
+
+    def play(self, song: str) -> None:
+        pass

@@ -1,0 +1,21 @@
+package shipping
+
+import "errors"
+
+type Carrier interface {
+	Cost(kg float64) float64
+}
+
+type FastCarrier struct{}
+
+func (FastCarrier) Cost(kg float64) float64 { return 40 + kg*6 }
+
+type Service struct{ Carriers map[string]Carrier }
+
+func (s Service) Cost(id string, kg float64) (float64, error) {
+	carrier, ok := s.Carriers[id]
+	if !ok {
+		return 0, errors.New("bilinmeyen firma")
+	}
+	return carrier.Cost(kg), nil
+}

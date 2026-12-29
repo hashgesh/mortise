@@ -1,0 +1,14 @@
+struct Screen { void show(double celsius) {} };
+struct Alarm { void check(double celsius) {} };
+
+class TemperatureSensor {
+    // Sensör, ilgilenen herkesi tek tek tanıyor
+    Screen screen;
+    Alarm alarm;
+
+public:
+    void measured(double celsius) {
+        screen.show(celsius);
+        alarm.check(celsius);
+    }
+};

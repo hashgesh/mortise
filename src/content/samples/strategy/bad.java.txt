@@ -1,0 +1,12 @@
+class ParkingLot {
+    private final String tariff;
+
+    ParkingLot(String tariff) { this.tariff = tariff; }
+
+    double fee(int hours) {
+        if (tariff.equals("saatlik")) return hours * 50;
+        if (tariff.equals("gunluk")) return Math.ceil(hours / 24.0) * 300;
+        if (tariff.equals("abone")) return 0;
+        throw new IllegalStateException("Bilinmeyen tarife");
+    }
+}

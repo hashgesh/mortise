@@ -1,0 +1,10 @@
+class ParkingLot {
+  constructor(private tariff: string) {}
+
+  fee(hours: number) {
+    if (this.tariff === 'saatlik') return hours * 50;
+    if (this.tariff === 'gunluk') return Math.ceil(hours / 24) * 300;
+    if (this.tariff === 'abone') return 0;
+    throw new Error('Bilinmeyen tarife');
+  }
+}

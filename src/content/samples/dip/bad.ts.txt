@@ -1,0 +1,14 @@
+class SmtpMailer {
+  sendMail(to: string, text: string) {
+    /* SMTP bağlantısı */
+  }
+}
+
+class OrderService {
+  // İş kuralı, teknik detayı kendisi seçiyor
+  private mailer = new SmtpMailer();
+
+  confirm(customer: string) {
+    this.mailer.sendMail(customer, 'Siparişin onaylandı');
+  }
+}

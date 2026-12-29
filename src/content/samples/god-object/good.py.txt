@@ -1,0 +1,37 @@
+from dataclasses import dataclass
+from typing import Protocol
+
+
+@dataclass(frozen=True)
+class Customer:
+    name: str
+    email: str
+
+
+class Cart:
+    def __init__(self):
+        self._items: dict[str, float] = {}
+
+    def add(self, item: str, price: float) -> None:
+        self._items[item] = price
+
+    def clear(self) -> None:
+        self._items.clear()
+
+    def total(self) -> float:
+        return sum(self._items.values())
+
+
+class Receipts(Protocol):
+    def send(self, customer: Customer, total: float) -> None: ...
+
+
+class Checkout:
+    """Yalnızca akışı yönetir, işi sahiplerine bırakır."""
+
+    def __init__(self, receipts: Receipts):
+        self.receipts = receipts
+
+    def complete(self, customer: Customer, cart: Cart) -> None:
+        self.receipts.send(customer, cart.total())
+        cart.clear()

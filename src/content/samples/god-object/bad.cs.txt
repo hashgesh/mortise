@@ -1,0 +1,20 @@
+class ShopManager
+{
+    private readonly Dictionary<string, string> users = new();
+    private readonly Dictionary<string, decimal> cart = new();
+    private string currentUser = "";
+
+    public void Login(string name)
+    {
+        if (!users.ContainsKey(name)) throw new ArgumentException(name);
+        currentUser = name;
+    }
+    public void AddToCart(string item, decimal price) => cart[item] = price;
+    public decimal Total() => cart.Values.Sum();
+    public void Checkout()
+    {
+        Console.WriteLine($"{users[currentUser]}: {Total()}");
+        cart.Clear();
+    }
+    // ... stok, kupon, rapor, ayarlar
+}

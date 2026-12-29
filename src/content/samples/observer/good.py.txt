@@ -1,0 +1,28 @@
+from collections.abc import Callable
+
+Listener = Callable[[float], None]
+
+
+class TemperatureSensor:
+    def __init__(self):
+        self._listeners: list[Listener] = []
+
+    def subscribe(self, listener: Listener) -> None:
+        self._listeners.append(listener)
+
+    def unsubscribe(self, listener: Listener) -> None:
+        self._listeners.remove(listener)
+
+    def measured(self, celsius: float) -> None:
+        for listener in list(self._listeners):
+            listener(celsius)
+
+
+def alarm(celsius: float) -> None:
+    if celsius > 80:
+        print("Çok sıcak")
+
+
+sensor = TemperatureSensor()
+sensor.subscribe(alarm)
+sensor.measured(90)

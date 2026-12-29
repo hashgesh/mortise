@@ -1,0 +1,19 @@
+interface Carrier {
+  cost(kg: number): number;
+}
+
+class FastCarrier implements Carrier {
+  cost(kg: number) {
+    return 40 + kg * 6;
+  }
+}
+
+class ShippingService {
+  constructor(private carriers: Map<string, Carrier>) {}
+
+  cost(id: string, kg: number) {
+    const carrier = this.carriers.get(id);
+    if (!carrier) throw new Error('Bilinmeyen firma');
+    return carrier.cost(kg);
+  }
+}

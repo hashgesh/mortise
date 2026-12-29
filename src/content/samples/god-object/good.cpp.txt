@@ -1,0 +1,35 @@
+#include <map>
+#include <string>
+
+struct Customer { std::string name, email; };
+
+class Cart {
+    std::map<std::string, double> items;
+
+public:
+    void add(const std::string& item, double price) { items[item] = price; }
+    void clear() { items.clear(); }
+    double total() const {
+        double sum = 0;
+        for (const auto& [item, price] : items) sum += price;
+        return sum;
+    }
+};
+
+struct Receipts {
+    virtual ~Receipts() = default;
+    virtual void send(const Customer& customer, double total) = 0;
+};
+
+// Yalnızca akışı yönetir, işi sahiplerine bırakır
+class Checkout {
+    Receipts& receipts;
+
+public:
+    explicit Checkout(Receipts& r) : receipts(r) {}
+
+    void complete(const Customer& customer, Cart& cart) {
+        receipts.send(customer, cart.total());
+        cart.clear();
+    }
+};

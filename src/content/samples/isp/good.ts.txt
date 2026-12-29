@@ -1,0 +1,18 @@
+interface Switchable { turnOn(): void }
+interface Heater { setTemperature(celsius: number): void }
+interface Player { play(song: string): void }
+
+class Lamp implements Switchable {
+  turnOn() {
+    console.log('Lamba açık');
+  }
+}
+
+class AirConditioner implements Switchable, Heater {
+  turnOn() {
+    console.log('Klima açık');
+  }
+  setTemperature(celsius: number) {
+    console.log(`Hedef: ${celsius}`);
+  }
+}

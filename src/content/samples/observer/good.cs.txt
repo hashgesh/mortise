@@ -1,0 +1,27 @@
+class TemperatureSensor
+{
+    // C#'ta observer dilin içinde: event
+    public event Action<double>? TemperatureChanged;
+
+    public void Measured(double celsius) =>
+        TemperatureChanged?.Invoke(celsius);
+}
+
+class Alarm : IDisposable
+{
+    private readonly TemperatureSensor sensor;
+
+    public Alarm(TemperatureSensor sensor)
+    {
+        this.sensor = sensor;
+        sensor.TemperatureChanged += Check;
+    }
+
+    private void Check(double celsius)
+    {
+        if (celsius > 80) Console.WriteLine("Çok sıcak");
+    }
+
+    // Abonelik bırakılmazsa sensör bu nesneyi bellekte tutar
+    public void Dispose() => sensor.TemperatureChanged -= Check;
+}

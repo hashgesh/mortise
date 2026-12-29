@@ -1,0 +1,22 @@
+type Listener = (celsius: number) => void;
+
+class TemperatureSensor {
+  private listeners = new Set<Listener>();
+
+  /** Aboneliği bırakan fonksiyonu döndürür. */
+  subscribe(listener: Listener) {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  measured(celsius: number) {
+    for (const listener of [...this.listeners]) listener(celsius);
+  }
+}
+
+const sensor = new TemperatureSensor();
+const stop = sensor.subscribe((c) => {
+  if (c > 80) console.log('Çok sıcak');
+});
+sensor.measured(90);
+stop();

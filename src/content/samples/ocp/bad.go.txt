@@ -1,0 +1,14 @@
+package shipping
+
+import "errors"
+
+func Cost(carrier string, kg float64) (float64, error) {
+	switch carrier {
+	case "hizli":
+		return 40 + kg*6, nil
+	case "ekonomik":
+		return 25 + kg*4, nil
+	}
+	// Her yeni firma için bu fonksiyon açılır
+	return 0, errors.New("bilinmeyen firma")
+}

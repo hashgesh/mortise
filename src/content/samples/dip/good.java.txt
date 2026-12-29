@@ -1,0 +1,18 @@
+// Sözleşme iş kuralının ihtiyacına göre yazılır
+interface Notifier {
+    void notify(String customer, String text);
+}
+
+class OrderService {
+    private final Notifier notifier;
+
+    OrderService(Notifier notifier) { this.notifier = notifier; }
+
+    void confirm(String customer) {
+        notifier.notify(customer, "Siparişin onaylandı");
+    }
+}
+
+class SmtpNotifier implements Notifier {
+    public void notify(String customer, String text) { /* SMTP bağlantısı */ }
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mortise theme",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "Menüde görünen ad / Name in the menu",
+      "maxLength": 60
+    },
+    "base": {
+      "enum": [
+        "light",
+        "dark"
+      ],
+      "description": "Yazılmayan renkler bu temadan gelir / Missing colors come from this theme"
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "$ref": "#/definitions/color",
+          "description": "Ana arka plan / Main background"
+        },
+        "panel": {
+          "$ref": "#/definitions/color",
+          "description": "Kenar çubuğu, araç çubuğu / Sidebar and toolbars"
+        },
+        "text": {
+          "$ref": "#/definitions/color",
+          "description": "Yazı / Text"
+        },
+        "mutedText": {
+          "$ref": "#/definitions/color",
+          "description": "İkincil yazı / Secondary text"
+        },
+        "border": {
+          "$ref": "#/definitions/color",
+          "description": "Çizgiler / Borders"
+        },
+        "hover": {
+          "$ref": "#/definitions/color",
+          "description": "Fare üzerindeyken / Hover"
+        },
+        "accent": {
+          "$ref": "#/definitions/color",
+          "description": "Seçili öğe ve ana düğme / Selection and primary button"
+        },
+        "accentText": {
+          "$ref": "#/definitions/color",
+          "description": "Vurgu üzerindeki yazı / Text on accent"
+        },
+        "link": {
+          "$ref": "#/definitions/color",
+          "description": "Bağlantı / Links"
+        },
+        "highlight": {
+          "$ref": "#/definitions/color",
+          "description": "Yeni istek kutusu, değişen dosya / Request box, changed files"
+        },
+        "success": {
+          "$ref": "#/definitions/color",
+          "description": "Başarılı / Success"
+        },
+        "error": {
+          "$ref": "#/definitions/color",
+          "description": "Hata / Error"
+        }
+      }
+    },
+    "syntax": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keyword": {
+          "$ref": "#/definitions/color",
+          "description": "Anahtar kelime / Keyword"
+        },
+        "string": {
+          "$ref": "#/definitions/color",
+          "description": "Metin / String"
+        },
+        "number": {
+          "$ref": "#/definitions/color",
+          "description": "Sayı / Number"
+        },
+        "comment": {
+          "$ref": "#/definitions/color",
+          "description": "Yorum / Comment"
+        },
+        "name": {
+          "$ref": "#/definitions/color",
+          "description": "Sınıf ve fonksiyon adı / Class and function names"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "color": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    }
+  }
+}

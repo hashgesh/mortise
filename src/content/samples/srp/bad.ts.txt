@@ -1,0 +1,20 @@
+import { writeFileSync } from 'node:fs';
+
+class Invoice {
+  constructor(private lines: number[]) {}
+
+  // Muhasebe kuralı
+  total() {
+    return this.lines.reduce((sum, x) => sum + x, 0) * 1.2;
+  }
+
+  // Görünüm
+  toHtml() {
+    return `<b>${this.total()}</b>`;
+  }
+
+  // Depolama
+  save(path: string) {
+    writeFileSync(path, this.toHtml());
+  }
+}

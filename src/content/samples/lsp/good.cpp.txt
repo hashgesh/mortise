@@ -1,0 +1,30 @@
+#include <map>
+#include <string>
+
+struct Readable {
+    virtual ~Readable() = default;
+    virtual std::string read(const std::string& key) const = 0;
+};
+
+struct Writable : Readable {
+    virtual void write(const std::string& key, const std::string& value) = 0;
+};
+
+class ArchiveStorage : public Readable {
+    std::map<std::string, std::string> data;
+
+public:
+    explicit ArchiveStorage(std::map<std::string, std::string> d)
+        : data(std::move(d)) {}
+    std::string read(const std::string& key) const override { return data.at(key); }
+};
+
+class MemoryStorage : public Writable {
+    std::map<std::string, std::string> data;
+
+public:
+    std::string read(const std::string& key) const override { return data.at(key); }
+    void write(const std::string& key, const std::string& value) override {
+        data[key] = value;
+    }
+};

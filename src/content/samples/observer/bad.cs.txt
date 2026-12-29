@@ -1,0 +1,15 @@
+class Screen { public void Show(double celsius) { } }
+class Alarm { public void Check(double celsius) { } }
+
+class TemperatureSensor
+{
+    // Sensör, ilgilenen herkesi tek tek tanıyor
+    private readonly Screen screen = new();
+    private readonly Alarm alarm = new();
+
+    public void Measured(double celsius)
+    {
+        screen.Show(celsius);
+        alarm.Check(celsius);
+    }
+}

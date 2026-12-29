@@ -1,0 +1,21 @@
+import { writeFileSync } from 'node:fs';
+
+class Invoice {
+  constructor(private lines: number[]) {}
+
+  total() {
+    return this.lines.reduce((sum, x) => sum + x, 0) * 1.2;
+  }
+}
+
+class InvoiceHtml {
+  render(invoice: Invoice) {
+    return `<b>${invoice.total()}</b>`;
+  }
+}
+
+class InvoiceArchive {
+  save(path: string, content: string) {
+    writeFileSync(path, content);
+  }
+}

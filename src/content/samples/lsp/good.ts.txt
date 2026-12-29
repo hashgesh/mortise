@@ -1,0 +1,26 @@
+interface Readable {
+  read(key: string): string | undefined;
+}
+
+interface Writable extends Readable {
+  write(key: string, value: string): void;
+}
+
+class ArchiveStore implements Readable {
+  constructor(private data: ReadonlyMap<string, string>) {}
+
+  read(key: string) {
+    return this.data.get(key);
+  }
+}
+
+class MemoryStore implements Writable {
+  private data = new Map<string, string>();
+
+  read(key: string) {
+    return this.data.get(key);
+  }
+  write(key: string, value: string) {
+    this.data.set(key, value);
+  }
+}

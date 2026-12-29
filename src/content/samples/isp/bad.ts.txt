@@ -1,0 +1,15 @@
+interface SmartDevice {
+  turnOn(): void;
+  setTemperature(celsius: number): void;
+  play(song: string): void;
+}
+
+class Lamp implements SmartDevice {
+  turnOn() {
+    console.log('Lamba açık');
+  }
+
+  // Lambanın bunlarla işi yok
+  setTemperature() {}
+  play() {}
+}

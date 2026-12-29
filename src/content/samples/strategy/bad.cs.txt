@@ -1,0 +1,10 @@
+class ParkingLot(string tariff)
+{
+    public double Fee(int hours) => tariff switch
+    {
+        "saatlik" => hours * 50,
+        "gunluk" => Math.Ceiling(hours / 24.0) * 300,
+        "abone" => 0,
+        _ => throw new InvalidOperationException("Bilinmeyen tarife"),
+    };
+}

@@ -1,0 +1,19 @@
+package parking
+
+import "math"
+
+// Tek metotluk strategy için bir fonksiyon tipi yeterli
+type Tariff func(hours int) float64
+
+func Hourly(hours int) float64 { return float64(hours) * 50 }
+
+func Daily(hours int) float64 {
+	return math.Ceil(float64(hours)/24) * 300
+}
+
+// Kural çalışma anında değişebilir
+type Lot struct{ Tariff Tariff }
+
+func (l Lot) Fee(hours int) float64 { return l.Tariff(hours) }
+
+var lot = Lot{Tariff: Hourly}

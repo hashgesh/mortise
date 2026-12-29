@@ -1,0 +1,20 @@
+package sensor
+
+type Screen struct{}
+
+func (Screen) Show(celsius float64) {}
+
+type Alarm struct{}
+
+func (Alarm) Check(celsius float64) {}
+
+// Sensör, ilgilenen herkesi tek tek tanıyor
+type Sensor struct {
+	screen Screen
+	alarm  Alarm
+}
+
+func (s Sensor) Measured(celsius float64) {
+	s.screen.Show(celsius)
+	s.alarm.Check(celsius)
+}

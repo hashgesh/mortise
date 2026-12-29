@@ -1,0 +1,20 @@
+package parking
+
+import (
+	"errors"
+	"math"
+)
+
+type Lot struct{ Tariff string }
+
+func (l Lot) Fee(hours int) (float64, error) {
+	switch l.Tariff {
+	case "saatlik":
+		return float64(hours) * 50, nil
+	case "gunluk":
+		return math.Ceil(float64(hours)/24) * 300, nil
+	case "abone":
+		return 0, nil
+	}
+	return 0, errors.New("bilinmeyen tarife")
+}

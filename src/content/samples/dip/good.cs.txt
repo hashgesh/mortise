@@ -1,0 +1,16 @@
+// Sözleşme iş kuralının ihtiyacına göre yazılır
+interface INotifier
+{
+    void Notify(string customer, string text);
+}
+
+class OrderService(INotifier notifier)
+{
+    public void Confirm(string customer) =>
+        notifier.Notify(customer, "Siparişin onaylandı");
+}
+
+class SmtpNotifier : INotifier
+{
+    public void Notify(string customer, string text) { /* SMTP bağlantısı */ }
+}

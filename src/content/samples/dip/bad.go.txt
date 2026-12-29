@@ -1,0 +1,14 @@
+package order
+
+type SMTPMailer struct{}
+
+func (SMTPMailer) SendMail(to, text string) { /* SMTP bağlantısı */ }
+
+type Service struct {
+	// İş kuralı, teknik detaya doğrudan bağlı
+	mailer SMTPMailer
+}
+
+func (s Service) Confirm(customer string) {
+	s.mailer.SendMail(customer, "Siparişin onaylandı")
+}

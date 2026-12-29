@@ -1,0 +1,17 @@
+#include <iostream>
+#include <string>
+
+struct SmartDevice {
+    virtual ~SmartDevice() = default;
+    virtual void turnOn() = 0;
+    virtual void setTemperature(int celsius) = 0;
+    virtual void play(const std::string& song) = 0;
+};
+
+struct Lamp : SmartDevice {
+    void turnOn() override { std::cout << "Lamba açık\n"; }
+
+    // Lambanın bunlarla işi yok
+    void setTemperature(int) override {}
+    void play(const std::string&) override {}
+};

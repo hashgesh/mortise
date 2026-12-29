@@ -1,0 +1,25 @@
+record Customer(string Name, string Email);
+
+class Cart
+{
+    private readonly Dictionary<string, decimal> items = new();
+
+    public void Add(string item, decimal price) => items[item] = price;
+    public void Clear() => items.Clear();
+    public decimal Total() => items.Values.Sum();
+}
+
+interface IReceipts
+{
+    void Send(Customer customer, decimal total);
+}
+
+// Yalnızca akışı yönetir, işi sahiplerine bırakır
+class Checkout(IReceipts receipts)
+{
+    public void Complete(Customer customer, Cart cart)
+    {
+        receipts.Send(customer, cart.Total());
+        cart.Clear();
+    }
+}

@@ -1,0 +1,15 @@
+class Invoice(List<decimal> lines)
+{
+    public decimal Total() => lines.Sum() * 1.20m;
+}
+
+class InvoiceHtml
+{
+    public string Render(Invoice invoice) => $"<b>{invoice.Total()}</b>";
+}
+
+class InvoiceArchive
+{
+    public void Save(string path, string content) =>
+        File.WriteAllText(path, content);
+}

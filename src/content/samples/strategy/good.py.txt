@@ -1,0 +1,25 @@
+import math
+from collections.abc import Callable
+
+# Tek metotluk strategy için bir fonksiyon yeterli
+Tariff = Callable[[int], float]
+
+
+def hourly(hours: int) -> float:
+    return hours * 50
+
+
+def daily(hours: int) -> float:
+    return math.ceil(hours / 24) * 300
+
+
+class ParkingLot:
+    def __init__(self, tariff: Tariff):
+        self.tariff = tariff  # çalışma anında değişebilir
+
+    def fee(self, hours: int) -> float:
+        return self.tariff(hours)
+
+
+lot = ParkingLot(hourly)
+lot.tariff = daily

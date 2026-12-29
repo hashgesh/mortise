@@ -1,0 +1,27 @@
+#include <iostream>
+#include <map>
+#include <stdexcept>
+#include <string>
+
+class ShopManager {
+    std::map<std::string, std::string> users;
+    std::map<std::string, double> cart;
+    std::string currentUser;
+
+public:
+    void login(const std::string& name) {
+        if (!users.count(name)) throw std::invalid_argument(name);
+        currentUser = name;
+    }
+    void addToCart(const std::string& item, double price) { cart[item] = price; }
+    double total() const {
+        double sum = 0;
+        for (const auto& [item, price] : cart) sum += price;
+        return sum;
+    }
+    void checkout() {
+        std::cout << users[currentUser] << ": " << total() << "\n";
+        cart.clear();
+    }
+    // ... stok, kupon, rapor, ayarlar
+};

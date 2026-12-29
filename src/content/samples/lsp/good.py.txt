@@ -1,0 +1,32 @@
+from typing import Protocol
+
+
+class Readable(Protocol):
+    def read(self, key: str) -> str | None: ...
+
+
+class Writable(Readable, Protocol):
+    def write(self, key: str, value: str) -> None: ...
+
+
+class ArchiveStorage:
+    """Yalnızca Readable sözünü verir."""
+
+    def __init__(self, data: dict[str, str]):
+        self._data = dict(data)
+
+    def read(self, key: str) -> str | None:
+        return self._data.get(key)
+
+
+class MemoryStorage:
+    """Writable sözünü verir ve tutar."""
+
+    def __init__(self):
+        self._data: dict[str, str] = {}
+
+    def read(self, key: str) -> str | None:
+        return self._data.get(key)
+
+    def write(self, key: str, value: str) -> None:
+        self._data[key] = value

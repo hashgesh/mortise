@@ -1,0 +1,13 @@
+class Display { show(celsius: number) {} }
+class Alarm { check(celsius: number) {} }
+
+class TemperatureSensor {
+  // Sensör, ilgilenen herkesi tek tek tanıyor
+  private display = new Display();
+  private alarm = new Alarm();
+
+  measured(celsius: number) {
+    this.display.show(celsius);
+    this.alarm.check(celsius);
+  }
+}

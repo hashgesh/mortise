@@ -1,0 +1,15 @@
+interface ISwitchable { void TurnOn(); }
+interface IHeater { void SetTemperature(int celsius); }
+interface IPlayer { void Play(string song); }
+
+class Lamp : ISwitchable
+{
+    public void TurnOn() => Console.WriteLine("Lamba açık");
+}
+
+class AirConditioner : ISwitchable, IHeater
+{
+    public void TurnOn() => Console.WriteLine("Klima açık");
+    public void SetTemperature(int celsius) =>
+        Console.WriteLine($"Hedef: {celsius}");
+}

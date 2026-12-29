@@ -1,0 +1,20 @@
+from typing import Protocol
+
+
+class Carrier(Protocol):
+    def cost(self, kg: float) -> float: ...
+
+
+class FastCarrier:
+    def cost(self, kg: float) -> float:
+        return 40 + kg * 6
+
+
+class ShippingService:
+    def __init__(self, carriers: dict[str, Carrier]):
+        self.carriers = carriers
+
+    def cost(self, carrier_id: str, kg: float) -> float:
+        if carrier_id not in self.carriers:
+            raise ValueError("Bilinmeyen firma")
+        return self.carriers[carrier_id].cost(kg)
