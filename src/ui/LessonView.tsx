@@ -2,7 +2,7 @@ import { tracks } from '../content';
 import type { Topic } from '../content/types';
 import { visuals } from '../content/visuals';
 import { useMessages, useStore } from '../store';
-import { LayerStoryView } from './LayerStoryView';
+import { PeopleStoryView } from './PeopleStoryView';
 
 export function LessonView({ topic }: { topic: Topic }) {
   const lesson = topic.lesson!;
@@ -13,7 +13,7 @@ export function LessonView({ topic }: { topic: Topic }) {
   const story = visuals[locale][topic.id];
   return (
     <>
-      {story && <LayerStoryView key={topic.id} story={story} />}
+      {story && <PeopleStoryView key={topic.id} story={story} />}
       <article tabIndex={0}>
         <h2>{t.idea}</h2>
         {lesson.idea.map((p) => <p key={p}>{p}</p>)}
