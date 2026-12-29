@@ -171,38 +171,19 @@ small { display: block; font-size: 13px; color: var(--soft); overflow-wrap: anyw
   .results { max-height: none }
 }
 
-/* Visual explanation: a picture story, one event at a time. Colors come from the theme. */
-.ders:has(.story) { overflow-y: auto; grid-template-rows: max-content 1fr }
-.ders:has(.story) > :is(article, aside) { overflow: visible }
-.story { grid-column: 1 / -1; display: grid; justify-items: center; border-bottom: 1px solid var(--line) }
-.picture { width: 100%; max-width: 1000px; padding: 12px 16px 0 }
-.picture text { fill: var(--ink); font: 14px system-ui, 'Segoe UI', sans-serif; text-anchor: middle }
-.picture [data-person=customer] { --hue: var(--ink) }
-.picture [data-person=time] { --hue: var(--soft) }
-.picture [data-person=log] { --hue: var(--accent) }
-.picture [data-person=cache] { --hue: var(--blue) }
-.picture [data-person=core] { --hue: var(--ok) }
-.picture g, .picture text { transition: transform .7s, opacity .4s }
-.picture [data-faded] { opacity: .3 }
-.picture [data-hidden] { opacity: 0 }
-.shirt { fill: var(--hue) }
-.head { fill: var(--bg); stroke: var(--ink); stroke-width: 2 }
-.face path, .arrow, .tip { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
-.desk { fill: var(--chrome); stroke: var(--ink); stroke-width: 1.5 }
-.picture .role { font-weight: 600; font-size: 16px }
-.picture .class { font: 600 13px var(--mono) }
-.paper rect { fill: var(--bg); stroke: var(--hue); stroke-width: 2 }
-.paper path { stroke: var(--hue); stroke-width: 2 }
-.picture .line { font-size: 16px }
-.speech { animation: appear .35s both }
-.bubble { fill: var(--accent) }
-.picture .speech text { fill: #1d1e24; font-size: 17px; font-weight: 600 }
-.arrow { stroke-dasharray: 1; animation: draw .6s .25s both }
-.tip { animation: appear .2s .75s both }
-@keyframes draw { from { stroke-dashoffset: 1 } }
-@keyframes appear { from { opacity: 0 } }
-.telling { display: grid; justify-items: center; gap: 12px; padding: 12px 24px 18px; text-align: center }
-.ders .telling p { min-height: 3em; margin: 0; max-width: 46em; font-size: 17px; line-height: 1.5; user-select: text }
-.telling code { display: block; margin-top: 4px; font: 600 15px var(--mono) }
-.telling span { min-width: 3.5em; color: var(--soft) }
-@media (prefers-reduced-motion: reduce) { .picture * { transition: none; animation: none } }
+/* Visual explanation at the top of a lesson */
+.ders:has(.visual) { overflow-y: auto; grid-template-rows: max-content 1fr }
+.ders:has(.visual) > :is(article, aside) { overflow: visible }
+.visual { grid-column: 1 / -1; padding: 20px 24px; border-bottom: 1px solid var(--line) }
+.ders .visual .lead { font-size: 17px; margin-bottom: 18px }
+.strip { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 84px minmax(0, 1fr)); max-width: 1100px }
+.strip figure { margin: 0 }
+.strip svg { display: block; width: 100%; border-radius: 4px }
+.strip pre { margin: 10px 0 0; min-height: 7.6em; overflow: visible; tab-size: 2; font: 12px/1.5 var(--mono); color: var(--soft); user-select: text }
+.strip pre b { color: var(--ink) }
+.plus { display: grid; justify-items: center; align-self: start; padding-top: 28%; font-size: 13px; line-height: 1.3; text-align: center }
+.plus b { font-size: 26px; line-height: 1 }
+.visual .row { margin-top: 12px }
+.visual .row span { color: var(--soft) }
+.visual [aria-pressed=true] { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue) }
+@media (max-width: 1100px) { .strip { grid-template-columns: minmax(0, 1fr) repeat(3, 50px minmax(0, 1fr)) } .strip pre { font-size: 10px; tab-size: 1 } .plus { font-size: 12px } }
