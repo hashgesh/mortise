@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { topicById } from '../content';
 import type { Files } from '../content/types';
 import { evaluate } from './evaluate';
+import { solutions } from './exercises.solutions';
 
 const failed = (r: ReturnType<typeof evaluate>) => [...r.tests, ...r.structure].filter((c) => !c.ok).map((c) => c.name);
 const exercise = (id: string, locale: 'tr' | 'en' = 'tr') => topicById(id, locale)!.exercise!;
@@ -89,8 +90,16 @@ const auctionGuard: Files = {
   'main.ts': auction['main.ts'].replace('  return', "  auction.subscribe((e) => { if (e.amount >= 1000) output(`guard: ${e.bidder} ${e.amount}`); });\n  return"),
 };
 
+/** The project after each phase, with the files that arrive with the request. */
+const solved = (id: string) => {
+  const ex = exercise(id);
+  const first: Files = { ...ex.files, ...solutions[id].first };
+  const start: Files = { ...first, ...ex.change.files };
+  return { ex, first, start, second: { ...start, ...solutions[id].second } as Files };
+};
+
 describe('every exercise', () => {
-  it.each(['ocp', 'strategy', 'observer'])('%s starter files have no type errors', (id) => {
+  it.each(['ocp', 'strategy', 'observer', ...Object.keys(solutions)])('%s starter files have no type errors', (id) => {
     expect(typeErrors(exercise(id).files)).toEqual([]);
     expect(typeErrors(exercise(id, 'en').files)).toEqual([]);
   }, 30_000);
@@ -135,5 +144,68 @@ describe('Observer exercise', () => {
     const files = { ...auction, 'auction.ts': auction['auction.ts'].replace('new Set<Listener>()', '[] as Listener[]').replace('.add(', '.push(')
       .replace('this.listeners.delete(listener)', 'this.listeners.splice(this.listeners.indexOf(listener), 1)').replace('[...this.listeners]', 'this.listeners') };
     expect(failed(evaluate(ex, files, 1))).toEqual([ex.tests[5].name]);
+  });
+});
+
+describe('pattern exercises', () => {
+  it.each(Object.keys(solutions))('%s accepts a good solution in both phases', (id) => {
+    const { first, start, second } = solved(id);
+    expect(typeErrors(first)).toEqual([]);
+    expect(typeErrors(second)).toEqual([]);
+    for (const locale of ['tr', 'en'] as const) {
+      const ex = exercise(id, locale);
+      expect(failed(evaluate(ex, first, 1, undefined, locale))).toEqual([]);
+      expect(failed(evaluate(ex, second, 2, start, locale))).toEqual([]);
+      // Each new test must need new code. Tests that guard old behavior already pass.
+      expect(evaluate(ex, start, 2, start, locale).passed).toBe(false);
+    }
+  }, 60_000);
+
+  it.each([
+    ['factory-method', [], [0, 1]],
+    ['builder', [2, 3, 4, 5, 6], [0]],
+    ['singleton', [1, 2], [0]],
+    ['adapter', [], [0]],
+    ['decorator', [], [0]],
+  ] as const)('%s starter code fails only what has to be improved', (id, tests, checks) => {
+    const ex = exercise(id);
+    expect(failed(evaluate(ex, ex.files, 1))).toEqual([...tests.map((i) => ex.tests[i].name), ...checks.map((i) => ex.checks[i].name)]);
+  });
+
+  const change = (id: string, file: string, from: string, to: string) => {
+    const { ex, first } = solved(id);
+    expect(first[file]).toContain(from);
+    return failed(evaluate(ex, { ...first, [file]: first[file].replace(from, to) }, 1));
+  };
+  it('catches a builder that shares its list with finished meetings', () => {
+    expect(change('builder', 'builder.ts', '[...this.people]', 'this.people')).toEqual([exercise('builder').tests[6].name]);
+  });
+  it('catches kiosks that do not share a counter', () => {
+    expect(change('singleton', 'main.ts', "new Kiosk('B', counter)", "new Kiosk('B', new Counter())")).toEqual([0, 2].map((i) => exercise('singleton').tests[i].name));
+  });
+  it('catches a counter that is still global, created next to the factory', () => {
+    const { ex, first } = solved('singleton');
+    const main = first['main.ts'].replace('  const counter = new Counter();\n', '').replace('export', 'const counter = new Counter();\nexport');
+    expect(failed(evaluate(ex, { ...first, 'main.ts': main }, 1))).toEqual([1, 2].map((i) => ex.tests[i].name));
+  });
+  it('catches a changed library, but not a new comment in it', () => {
+    expect(change('adapter', 'smsGate.ts', 'code: 21', 'code: 22')).toEqual([exercise('adapter').checks[1].name]);
+    expect(change('adapter', 'smsGate.ts', 'code: 21', '/* bad number */ code: 21')).toEqual([]);
+  });
+  it('catches a deleted library', () => {
+    const { ex, start, second } = solved('adapter');
+    const { 'chatHub.ts': _, ...rest } = second;
+    expect(evaluate(ex, rest, 2, start).passed).toBe(false);
+  });
+  it('catches tidying done inside the cache', () => {
+    const { ex, start, second } = solved('decorator');
+    const main = second['main.ts'].replace('new Tidy(new Fallback(new Cached(new Translator(output))))', 'new Fallback(new Cached(new Tidy(new Translator(output))))');
+    const names = failed(evaluate(ex, { ...second, 'main.ts': main }, 2, start));
+    expect(names).toEqual([1, 2].map((i) => ex.change.tests[i].name));
+  });
+  it('catches a new feature added to the core class', () => {
+    const { ex, start, second } = solved('singleton');
+    const r = evaluate(ex, { ...second, 'kiosk.ts': second['kiosk.ts'] + 'export const extra = 1;' }, 2, start);
+    expect(failed(r)).toEqual(['kiosk.ts yeni istekte değişmedi']);
   });
 });

@@ -78,6 +78,12 @@ const phrases: [string, string][] = [
   ['Aynı sözleşmeyi sağlar ve içindekini sarar', 'Fulfills the same contract and wraps the one inside'],
   ['Sıra önemli: burada önbellekten gelenler de kaydedilir', 'Order matters: here, prices from the cache are logged too'],
   // Exercise
+  ['En az bir düşman gerekli', 'At least one enemy is required'],
+  ['Ortak akış, düşman türlerini de tanıyor', 'The shared flow also knows the enemy types'],
+  ['Bilinmeyen bölüm', 'Unknown level'], ['Kelime bulunamadı', 'Word not found'],
+  ['Mesaj gittiyse true döner', 'Returns true if the message was sent'],
+  ['Numara yalnızca rakam olmalı. code 0 ise mesaj gitti.', 'The number must contain only digits. The message was sent if code is 0.'],
+  ['Kanal, + ile başlayan ve boşluksuz bir numara olmalı', 'The channel must be a number that starts with + and has no spaces'],
   ['%2.9 + 0.30 sabit ücret', '2.9% + 0.30 fixed fee'], ['Sabit ücret', 'Fixed fee'], ['%1.5, en fazla 5', '1.5%, at most 5'],
   ['Desteklenmeyen ödeme yöntemi', 'Unsupported payment method'],
   ['Listenin sonunda durur', 'Stops at the end of the list'], ['Listenin başında durur', 'Stops at the start of the list'],

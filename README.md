@@ -12,7 +12,7 @@ A desktop app for learning, practising and testing your knowledge of SOLID princ
   - Behavioral: Strategy, Observer
 - **Code samples** for every lesson, before and after, in Java, C#, TypeScript, Python, Go and C++.
 - **Quizzes** for each lesson.
-- **Hands-on exercises** in TypeScript for the Open/Closed Principle, Strategy and Observer: refactor the code, then handle a new feature request. Your code is compiled, tested and checked for structure inside the app.
+- **Hands-on exercises** in TypeScript for the Open/Closed Principle and all seven design patterns: refactor the code, then handle a new feature request. Your code is compiled, tested and checked for structure inside the app.
 - **Interface in English and Turkish.**
 - **Themes:** system, light, dark, sepia, high contrast, or your own JSON file.
 

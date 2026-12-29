@@ -1,6 +1,8 @@
 import type { Locale } from '../i18n';
 import { englishExercises } from './exercise.en';
-import { observerExercise, strategyExercise } from './exercises';
+import {
+  adapterExercise, builderExercise, decoratorExercise, factoryMethodExercise, observerExercise, singletonExercise, strategyExercise,
+} from './exercises';
 import * as lessons from './lessons';
 import * as english from './lessons.en';
 import { ocp } from './ocp';
@@ -15,9 +17,9 @@ const patternGroups: Group[] = [
     name: 'Creational',
     summary: 'Nesnelerin nasıl oluşturulduğuyla ilgilenir.',
     topics: [
-      topic('factory-method', 'Factory Method', 'Factory Method', 'Nesne kurmayı ortak akışın alt sınıflarına bırakmak.', lessons.factoryMethod),
-      topic('builder', 'Builder', 'Builder', 'Çok seçenekli nesneleri adlandırılmış adımlarla kurmak.', lessons.builder),
-      topic('singleton', 'Singleton', 'Singleton', 'Tek nesne tutmak ve bunun bedeli.', lessons.singleton),
+      topic('factory-method', 'Factory Method', 'Factory Method', 'Nesne kurmayı ortak akışın alt sınıflarına bırakmak.', lessons.factoryMethod, factoryMethodExercise),
+      topic('builder', 'Builder', 'Builder', 'Çok seçenekli nesneleri adlandırılmış adımlarla kurmak.', lessons.builder, builderExercise),
+      topic('singleton', 'Singleton', 'Singleton', 'Tek nesne tutmak ve bunun bedeli.', lessons.singleton, singletonExercise),
     ],
     upcoming: ['Abstract Factory', 'Prototype'],
   },
@@ -26,8 +28,8 @@ const patternGroups: Group[] = [
     name: 'Structural',
     summary: 'Sınıf ve nesnelerin nasıl bir araya getirildiğiyle ilgilenir.',
     topics: [
-      topic('adapter', 'Adapter', 'Adapter', 'Bir arayüzü ihtiyacın olana çevirmek.', lessons.adapter),
-      topic('decorator', 'Decorator', 'Decorator', 'Nesneyi değiştirmeden, sararak davranış eklemek.', lessons.decorator),
+      topic('adapter', 'Adapter', 'Adapter', 'Bir arayüzü ihtiyacın olana çevirmek.', lessons.adapter, adapterExercise),
+      topic('decorator', 'Decorator', 'Decorator', 'Nesneyi değiştirmeden, sararak davranış eklemek.', lessons.decorator, decoratorExercise),
     ],
     upcoming: ['Bridge', 'Composite', 'Facade', 'Flyweight', 'Proxy'],
   },
