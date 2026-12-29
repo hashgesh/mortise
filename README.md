@@ -1,4 +1,6 @@
-# Mortise
+<div align="center">
+  <img src="assets/banner.svg" width="800" alt="mortise — learn SOLID, design patterns and antipatterns"/>
+</div>
 
 A desktop app for learning, practising and testing your knowledge of SOLID principles, design patterns and antipatterns.
 
