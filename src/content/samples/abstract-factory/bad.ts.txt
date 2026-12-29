@@ -1,0 +1,18 @@
+class Report {
+  constructor(private format: string) {}
+
+  // Biçim iki ayrı yerde seçiliyor, biri unutulursa parçalar karışır
+  private heading(text: string) {
+    if (this.format === 'html') return `<h1>${text}</h1>\n`;
+    return `# ${text}\n`;
+  }
+
+  private bullets(items: string[]) {
+    if (this.format === 'html') return `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+    return items.map((i) => `- ${i}`).join('\n');
+  }
+
+  render(title: string, items: string[]) {
+    return this.heading(title) + this.bullets(items);
+  }
+}

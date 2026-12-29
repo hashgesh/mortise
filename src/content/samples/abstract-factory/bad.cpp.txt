@@ -1,0 +1,30 @@
+#include <string>
+#include <utility>
+#include <vector>
+
+class Report {
+    std::string format;
+
+    // Biçim iki ayrı yerde seçiliyor, biri unutulursa parçalar karışır
+    std::string heading(const std::string& text) const {
+        if (format == "html") return "<h1>" + text + "</h1>\n";
+        return "# " + text + "\n";
+    }
+
+    std::string bullets(const std::vector<std::string>& items) const {
+        std::string out;
+        if (format == "html") {
+            for (const auto& item : items) out += "<li>" + item + "</li>";
+            return "<ul>" + out + "</ul>";
+        }
+        for (const auto& item : items) out += "- " + item + "\n";
+        return out;
+    }
+
+public:
+    explicit Report(std::string f) : format(std::move(f)) {}
+
+    std::string render(const std::string& title, const std::vector<std::string>& items) const {
+        return heading(title) + bullets(items);
+    }
+};

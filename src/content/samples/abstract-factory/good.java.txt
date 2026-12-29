@@ -1,0 +1,36 @@
+import java.util.List;
+import java.util.stream.Collectors;
+
+interface Heading { String render(String text); }
+interface Bullets { String render(List<String> items); }
+
+// Abstract factory: birbirine uyan parçaları birlikte verir
+interface Parts {
+    Heading heading();
+    Bullets bullets();
+}
+
+class HtmlParts implements Parts {
+    public Heading heading() { return text -> "<h1>" + text + "</h1>\n"; }
+    public Bullets bullets() {
+        return items -> items.stream().map(i -> "<li>" + i + "</li>").collect(Collectors.joining("", "<ul>", "</ul>"));
+    }
+}
+
+class MarkdownParts implements Parts {
+    public Heading heading() { return text -> "# " + text + "\n"; }
+    public Bullets bullets() { return items -> items.stream().map(i -> "- " + i).collect(Collectors.joining("\n")); }
+}
+
+// Report hangi biçimle çalıştığını bilmiyor
+class Report {
+    private final Heading heading;
+    private final Bullets bullets;
+
+    Report(Parts parts) {
+        heading = parts.heading();
+        bullets = parts.bullets();
+    }
+
+    String render(String title, List<String> items) { return heading.render(title) + bullets.render(items); }
+}

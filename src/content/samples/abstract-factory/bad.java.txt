@@ -1,0 +1,22 @@
+import java.util.List;
+import java.util.stream.Collectors;
+
+class Report {
+    private final String format;
+
+    Report(String format) { this.format = format; }
+
+    // Biçim iki ayrı yerde seçiliyor, biri unutulursa parçalar karışır
+    String heading(String text) {
+        if (format.equals("html")) return "<h1>" + text + "</h1>\n";
+        return "# " + text + "\n";
+    }
+
+    String bullets(List<String> items) {
+        if (format.equals("html"))
+            return items.stream().map(i -> "<li>" + i + "</li>").collect(Collectors.joining("", "<ul>", "</ul>"));
+        return items.stream().map(i -> "- " + i).collect(Collectors.joining("\n"));
+    }
+
+    String render(String title, List<String> items) { return heading(title) + bullets(items); }
+}

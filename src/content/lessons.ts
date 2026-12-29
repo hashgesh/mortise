@@ -260,3 +260,48 @@ export const decorator: Lesson = {
   ],
   further: [{ label: 'Refactoring Guru: Decorator', url: 'https://refactoring.guru/design-patterns/decorator' }],
 };
+
+export const abstractFactory: Lesson = {
+  problem: 'Raporlar HTML veya Markdown olarak çıkıyor. Başlığı yazan kod biçimi soruyor, listeyi yazan kod da soruyor. Üçüncü biçim eklenince birini güncellemeyi unuttun: Markdown başlığın altına HTML listesi geldi ve hiçbir yerde hata çıkmadı.',
+  idea: [
+    'Abstract Factory, birbirine uyması gereken nesneleri tek bir yerden verir. Biçim bir kez, factory seçilirken belirlenir; başlık ile liste artık farklı biçimlerden gelemez.',
+    'Kullanan kod yalnızca sözleşmeleri görür: Parts, Heading ve Bullets. HTML mi Markdown mı olduğunu bilmez.',
+    'Factory Method ile karıştırma. Orada alt sınıf, ortak bir akışın içindeki tek nesneyi seçer. Burada ise ayrı bir nesne, birbirine uyan bir takımın tamamını kurar.',
+    'Bedeli de var: yeni bir biçim eklemek kolaydır, takıma yeni bir parça (örneğin tablo) eklemek ise bütün factory’leri değiştirir.',
+  ],
+  bad: 'Biçim her parçada yeniden soruluyor. Parçaların uyumunu yalnızca senin dikkatin sağlıyor.',
+  good: 'Biçim bir kez seçiliyor. Aynı factory’den gelen parçalar hep birbirine uyuyor.',
+  avoidWhen: [
+    'Tek bir nesne türü değişiyorsa takım yoktur, nesneyi doğrudan vermek yeter.',
+    'Yalnızca bir takım varsa ve ikincisi ufukta görünmüyorsa bu kadar sözleşme boşuna yazılır.',
+    'Takım değil de parça listesi sık değişiyorsa her ekleme bütün factory’lere dokunur.',
+  ],
+  quiz: [
+    { question: 'Abstract Factory’nin sağladığı asıl güvence nedir?', options: ['Nesnelerin daha hızlı kurulması', 'Her nesneden yalnızca bir tane olması', 'Birlikte kullanılan nesnelerin aynı takımdan gelmesi'], answer: 2, why: 'Hepsi aynı factory’den geldiği için HTML başlık ile Markdown liste yan yana düşemez.' },
+    { question: 'Düzeltilmiş koda düz metin biçimi eklenecek. Ne yaparsın?', options: ['Parts sözleşmesini sağlayan yeni bir factory yazarım', 'Report’a bir koşul eklerim', 'Var olan iki factory’yi değiştiririm'], answer: 0, why: 'Yeni takım, yeni factory demektir. Report ve eski takımlar aynı kalır.' },
+    { question: 'Hangi değişiklik bu tasarımda pahalıdır?', options: ['Yeni bir biçim eklemek', 'Her biçime tablo parçası eklemek', 'Raporun başlığını değiştirmek'], answer: 1, why: 'Parts sözleşmesine yeni bir metot gelir ve bütün factory’lerin onu yazması gerekir.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Abstract Factory', url: 'https://refactoring.guru/design-patterns/abstract-factory' }],
+};
+
+export const prototype: Lesson = {
+  problem: 'Sunum programında “slaytı çoğalt” düğmesi var. Kod önce slaytın türüne bakıyor, sonra alanları tek tek kopyalıyor. Yeni bir slayt türü eklenince düğme onda çalışmadı. Metin slaytında daha kötüsü oldu: kopyaya eklenen satır asıl slaytta da belirdi.',
+  idea: [
+    'Prototype, kopyalama işini nesnenin kendisine verir. Kopyayı isteyen kod yalnızca copy() der; nesnenin türünü de gizli alanlarını da bilmesi gerekmez.',
+    'Asıl karar kopyanın derinliğidir. Yüzeysel kopyada iki nesne aynı listeyi paylaşır, derin kopyada her birinin kendi listesi olur. Sonradan değişebilen her parça için bu kararı bilerek ver.',
+    'Diller hazır araçlar sunar ama her biri aynı şeyi yapmaz. Python’da deepcopy derin kopyalar. C#’ta with ve Go’da struct ataması yüzeyseldir. TypeScript’te structuredClone sınıf metotlarını taşımaz. Java’da Cloneable yerine kendi copy() metodunu veya copy constructor’ı tercih et.',
+  ],
+  bad: 'Deck bütün slayt türlerini tanıyor. Paylaşılan liste yüzünden kopyayı düzenlemek aslını bozuyor.',
+  good: 'Her slayt kendini kopyalıyor ve listesini paylaşmıyor. Deck yalnızca copy() çağırıyor.',
+  avoidWhen: [
+    'Nesne hiç değişmiyorsa kopyaya gerek yoktur, aynı nesneyi paylaşmak güvenlidir.',
+    'Nesne birkaç basit değerle kolayca kurulabiliyorsa yenisini kurmak daha açıktır.',
+    'Nesne açık bir dosya veya bağlantı tutuyorsa kopyasının ne demek olduğu belirsizdir.',
+  ],
+  quiz: [
+    { question: 'Kopyaya satır ekleyince asıl slayt da değişti. Neden?', options: ['copy() iki kez çağrıldı', 'İki slayt aynı listeyi paylaşıyor', 'Slaytların başlığı aynı'], answer: 1, why: 'Yüzeysel kopya listenin kendisini değil, ona giden referansı kopyalar.' },
+    { question: 'Video slaytı ekleniyor. Düzeltilmiş kodda Deck’te ne değişir?', options: ['duplicate içine yeni bir dal eklenir', 'Deck videonun alanlarını öğrenir', 'Hiçbir şey, VideoSlide kendi copy() metodunu yazar'], answer: 2, why: 'Deck yalnızca Slide sözleşmesini kullanıyor, yeni türü tanıması gerekmiyor.' },
+    { question: 'Hangi nesneyi kopyalamak gereksizdir?', options: ['Hiç değişmeyen bir para birimi nesnesi', 'Kullanıcının düzenlediği bir slayt', 'İçinde satır listesi olan bir taslak'], answer: 0, why: 'Değişmeyen nesneyi herkes güvenle paylaşabilir.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Prototype', url: 'https://refactoring.guru/design-patterns/prototype' }],
+};

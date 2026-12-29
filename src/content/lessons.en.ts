@@ -288,6 +288,51 @@ export const decorator: Lesson = {
   further: [{ label: 'Refactoring Guru: Decorator', url: 'https://refactoring.guru/design-patterns/decorator' }],
 };
 
+export const abstractFactory: Lesson = {
+  problem: 'Reports are produced as HTML or Markdown. The code that writes the heading asks for the format, and so does the code that writes the list. When a third format was added, you forgot to update one of them: an HTML list appeared under a Markdown heading, and nothing reported an error.',
+  idea: [
+    'Abstract Factory provides objects that must fit together from a single place. The format is decided once, when the factory is chosen; the heading and the list can no longer come from different formats.',
+    'The code that uses them sees only the contracts: Parts, Heading and Bullets. It does not know whether it is writing HTML or Markdown.',
+    'Do not confuse it with Factory Method. There, a subclass chooses a single object inside a shared flow. Here, a separate object creates a whole family that fits together.',
+    'It has a price: adding a new format is easy, but adding a new part to the family, such as a table, changes every factory.',
+  ],
+  bad: 'Every part asks for the format again. Only your attention keeps the parts matching.',
+  good: 'The format is chosen once. Parts from the same factory always match.',
+  avoidWhen: [
+    'Only one kind of object varies. There is no family, so passing the object directly is enough.',
+    'There is only one family and no second one in sight. All those contracts would be written for nothing.',
+    'The list of parts changes often, rather than the families. Every addition then touches all factories.',
+  ],
+  quiz: [
+    { question: 'What does Abstract Factory really guarantee?', options: ['Objects are created faster', 'There is only one instance of each object', 'Objects used together come from the same family'], answer: 2, why: 'They all come from the same factory, so an HTML heading cannot end up next to a Markdown list.' },
+    { question: 'The improved code needs a plain text format. What do you do?', options: ['Write a new factory that fulfills the Parts contract', 'Add a condition to Report', 'Change the two existing factories'], answer: 0, why: 'A new family means a new factory. Report and the existing families stay the same.' },
+    { question: 'Which change is expensive in this design?', options: ['Adding a new format', 'Adding a table part to every format', 'Changing the title of the report'], answer: 1, why: 'The Parts contract gains a method, and every factory has to write it.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Abstract Factory', url: 'https://refactoring.guru/design-patterns/abstract-factory' }],
+};
+
+export const prototype: Lesson = {
+  problem: 'A presentation program has a “duplicate slide” button. The code first checks the type of the slide, then copies its fields one by one. When a new slide type was added, the button did not work on it. With text slides it was worse: a line added to the copy also appeared in the original.',
+  idea: [
+    'Prototype gives the job of copying to the object itself. Code that wants a copy only calls copy(); it needs to know neither the type of the object nor its private fields.',
+    'The real decision is how deep the copy goes. In a shallow copy, both objects share the same list; in a deep copy, each has its own. Make that decision deliberately for every part that can change later.',
+    'Languages offer ready-made tools, but they do not all do the same thing. In Python, deepcopy copies deeply. In C#, with is shallow, and so is struct assignment in Go. In TypeScript, structuredClone does not carry over class methods. In Java, prefer your own copy() method or a copy constructor to Cloneable.',
+  ],
+  bad: 'Deck knows every slide type. Because the list is shared, editing the copy damages the original.',
+  good: 'Each slide copies itself and does not share its list. Deck only calls copy().',
+  avoidWhen: [
+    'The object never changes. No copy is needed; sharing the same object is safe.',
+    'The object is easy to create from a few simple values. Creating a new one is clearer.',
+    'The object holds an open file or connection. It is unclear what a copy of it would mean.',
+  ],
+  quiz: [
+    { question: 'Adding a line to the copy also changed the original slide. Why?', options: ['copy() was called twice', 'Both slides share the same list', 'The slides have the same title'], answer: 1, why: 'A shallow copy copies the reference to the list, not the list itself.' },
+    { question: 'A video slide is being added. What changes in Deck in the improved code?', options: ['duplicate gets a new branch', 'Deck learns the fields of the video', 'Nothing, VideoSlide writes its own copy() method'], answer: 2, why: 'Deck only uses the Slide contract, so it does not need to know the new type.' },
+    { question: 'Which object is there no need to copy?', options: ['A currency object that never changes', 'A slide the user is editing', 'A draft that contains a list of lines'], answer: 0, why: 'Everyone can safely share an object that does not change.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Prototype', url: 'https://refactoring.guru/design-patterns/prototype' }],
+};
+
 export const summaries: Record<string, string> = {
   srp: 'A module has a single reason to change.',
   ocp: 'Add new behavior without reopening working code.',
@@ -295,6 +340,8 @@ export const summaries: Record<string, string> = {
   isp: 'Don’t depend on methods you don’t use.',
   dip: 'Separate business rules from technical details.',
   'factory-method': 'Leave creating an object to the subclasses of a shared flow.',
+  'abstract-factory': 'Get objects that must fit together from a single place.',
+  prototype: 'Let an object make its own copy.',
   builder: 'Create objects with many options in named steps.',
   singleton: 'Keep a single instance, and the price of doing so.',
   adapter: 'Translate an interface into the one you need.',
