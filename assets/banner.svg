@@ -71,13 +71,27 @@
     <text x="142" y="139" text-anchor="middle" fill="#04140e" font-family="monospace" font-size="28" font-weight="700">{ }</text>
   </g>
 
-  <!-- wordmark + tagline, right side -->
+  <!-- wordmark, what it is, languages, right side -->
   <g transform="translate(490 0)">
-    <text x="0" y="300" font-family="'Share Tech Mono', Consolas, monospace" font-weight="700"
+    <text x="0" y="262" font-family="'Share Tech Mono', Consolas, monospace" font-weight="700"
           font-size="96" letter-spacing="2" fill="#e2f9ee">mor<tspan fill="#34d399">t</tspan>ise</text>
-    <text x="4" y="350" font-family="'Share Tech Mono', Consolas, monospace" font-size="22"
-          letter-spacing="1" fill="#7fb8a0">learn SOLID, design patterns and antipatterns</text>
-    <text x="4" y="385" font-family="'Share Tech Mono', Consolas, monospace" font-size="16"
-          letter-spacing="0.5" fill="#5a8a77">lessons &#183; samples in 6 languages &#183; quizzes &#183; code evaluation</text>
+    <text x="4" y="318" font-family="'Share Tech Mono', Consolas, monospace" font-size="25"
+          fill="#c4ead9">learn SOLID, design patterns &amp; antipatterns</text>
+    <text x="4" y="358" font-family="'Share Tech Mono', Consolas, monospace" font-size="20"
+          fill="#7fb8a0">desktop app &#183; lessons &#183; quizzes &#183; coding practice</text>
+    <g font-family="'Share Tech Mono', Consolas, monospace" font-size="20" font-weight="700" fill="#b9f5d8">
+      <rect x="4" y="398" width="78" height="40" rx="8" fill="#0b2a20" stroke="#34d399" stroke-width="1.5"/>
+      <text x="43" y="425" text-anchor="middle">Java</text>
+      <rect x="94" y="398" width="54" height="40" rx="8" fill="#0b2a20" stroke="#34d399" stroke-width="1.5"/>
+      <text x="121" y="425" text-anchor="middle">C#</text>
+      <rect x="160" y="398" width="151" height="40" rx="8" fill="#0b2a20" stroke="#34d399" stroke-width="1.5"/>
+      <text x="235.5" y="425" text-anchor="middle">TypeScript</text>
+      <rect x="323" y="398" width="103" height="40" rx="8" fill="#0b2a20" stroke="#34d399" stroke-width="1.5"/>
+      <text x="374.5" y="425" text-anchor="middle">Python</text>
+      <rect x="438" y="398" width="54" height="40" rx="8" fill="#0b2a20" stroke="#34d399" stroke-width="1.5"/>
+      <text x="465" y="425" text-anchor="middle">Go</text>
+      <rect x="504" y="398" width="66" height="40" rx="8" fill="#0b2a20" stroke="#34d399" stroke-width="1.5"/>
+      <text x="537" y="425" text-anchor="middle">C++</text>
+    </g>
   </g>
 </svg>
