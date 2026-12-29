@@ -1,0 +1,22 @@
+class FlightSearch {
+    final String from, to;
+    final int adults, children;
+    final boolean directOnly, refundable;
+    final Integer maxPrice;
+
+    FlightSearch(String from, String to, int adults, int children,
+                 boolean directOnly, boolean refundable, Integer maxPrice) {
+        this.from = from;
+        this.to = to;
+        this.adults = adults;
+        this.children = children;
+        this.directOnly = directOnly;
+        this.refundable = refundable;
+        this.maxPrice = maxPrice;
+    }
+}
+
+class Demo {
+    // Hangi true neyi açıyor?
+    FlightSearch search = new FlightSearch("IST", "BER", 2, 0, true, false, null);
+}

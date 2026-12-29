@@ -1,0 +1,47 @@
+#include <memory>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using Rows = std::vector<std::string>;
+
+struct Parser {
+    virtual ~Parser() = default;
+    virtual Rows parse(const std::string& text) const = 0;
+};
+
+Rows split(const std::string& text, char separator) {
+    Rows rows;
+    std::istringstream in(text);
+    for (std::string row; std::getline(in, row, separator);) rows.push_back(row);
+    return rows;
+}
+
+struct CsvParser : Parser {
+    Rows parse(const std::string& text) const override { return split(text, ','); }
+};
+
+struct LineParser : Parser {
+    Rows parse(const std::string& text) const override { return split(text, '\n'); }
+};
+
+class Importer {
+    std::string format;
+
+public:
+    explicit Importer(std::string f) : format(std::move(f)) {}
+
+    Rows run(const std::string& text) const {
+        // Ortak akış, hangi sınıfın kurulacağını da biliyor
+        std::unique_ptr<Parser> parser;
+        if (format == "csv") parser = std::make_unique<CsvParser>();
+        else if (format == "lines") parser = std::make_unique<LineParser>();
+        else throw std::logic_error("Bilinmeyen biçim");
+
+        Rows rows;
+        for (auto& row : parser->parse(text))
+            if (!row.empty()) rows.push_back(row);
+        return rows;
+    }
+};

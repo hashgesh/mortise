@@ -1,0 +1,27 @@
+import java.util.List;
+
+interface Parser { List<String> parse(String text); }
+
+class CsvParser implements Parser {
+    public List<String> parse(String text) { return List.of(text.split(",")); }
+}
+
+class LineParser implements Parser {
+    public List<String> parse(String text) { return List.of(text.split("\n")); }
+}
+
+class Importer {
+    private final String format;
+
+    Importer(String format) { this.format = format; }
+
+    List<String> run(String text) {
+        // Ortak akış, hangi sınıfın kurulacağını da biliyor
+        Parser parser;
+        if (format.equals("csv")) parser = new CsvParser();
+        else if (format.equals("lines")) parser = new LineParser();
+        else throw new IllegalStateException("Bilinmeyen biçim");
+
+        return parser.parse(text).stream().map(String::trim).filter(row -> !row.isEmpty()).toList();
+    }
+}

@@ -179,12 +179,126 @@ export const godObject: Lesson = {
   ],
 };
 
+export const factoryMethod: Lesson = {
+  problem: 'You have a flow that imports files: split the text, drop the blanks, save. The flow never changes; only the class that splits the text depends on the format. Because that choice sits in the middle of the flow, every new format reopens working code.',
+  idea: [
+    'Factory Method keeps the shared flow in a superclass and leaves creating the object it needs to a separate method. Subclasses write only that method.',
+    'The flow knows the Parser contract but not which Parser it gets. A new format means a new subclass.',
+    'An ordinary function with a switch that returns objects is often called a “factory” too. It is useful, but it is not this pattern: here a subclass makes the choice, not a condition. Go has no inheritance, so the same job is done by passing in the function that creates the object.',
+  ],
+  bad: 'The flow and the choice of object are tangled. Every new format changes the run method.',
+  good: 'The flow is written once. Each subclass says which Parser to create.',
+  avoidWhen: [
+    'There is only one class to create. Calling new directly is the clearest way.',
+    'Only the object varies and there is no shared flow. Passing the object as a parameter is simpler than adding subclasses.',
+  ],
+  quiz: [
+    { question: 'In Factory Method, who decides which class is created?', options: ['A switch in the flow', 'The subclass that writes the method', 'The created object itself'], answer: 1, why: 'The superclass only says “give me a Parser”. The subclass answers.' },
+    { question: 'JSON files must be imported too. What do you do in the improved code?', options: ['Write a new subclass called JsonImporter', 'Add another if to run', 'Add a format field to Importer'], answer: 0, why: 'The flow has not changed, so run does not need to be touched.' },
+    { question: 'When is Factory Method unnecessary?', options: ['Three subclasses share the same flow', 'Other teams will add new formats', 'There is no shared flow and the object can be passed as a parameter'], answer: 2, why: 'The benefit comes from protecting the shared flow. Without one, inheritance is only a burden.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Factory Method', url: 'https://refactoring.guru/design-patterns/factory-method' }],
+};
+
+export const builder: Lesson = {
+  problem: 'A flight search takes seven parameters: from, to, adults, children, direct, refundable, maximum price. In the calling code, true, false and 0 stand side by side, and you open the constructor every time to see what they mean. If two of them are swapped, the compiler says nothing.',
+  idea: [
+    'Builder creates an object in small, named steps. Required information is asked for first; the rest is written only when needed.',
+    'Checks are gathered in the build step. An object that is incomplete or breaks the rules never exists, and a finished one does not change afterwards.',
+    'Some languages do not need a separate class for this. Keyword arguments in Python, required and init in C#, an object parameter in TypeScript and functional options in Go are enough in most cases. The Java and C++ examples show the classic builder.',
+  ],
+  bad: 'Only the position tells what a value means. The wrong order compiles and silently runs the wrong search.',
+  good: 'Every value is written with its name, missing ones get a sensible default, and the rules are checked in one place.',
+  avoidWhen: [
+    'There are two or three required fields. A constructor is shorter and clearer.',
+    'Your language has named arguments. Try those first.',
+  ],
+  quiz: [
+    { question: 'Which problem does Builder solve?', options: ['Creating an object with many options is unreadable and error-prone', 'Creating an object is slow', 'There must be only one instance of an object'], answer: 0, why: 'You gain calling code that can be read, and invalid objects that never exist.' },
+    { question: 'Where should the rule “at least one adult” be checked?', options: ['Everywhere the search is used', 'When the object is completed, inside build', 'Nowhere, users enter correct values'], answer: 1, why: 'If the rule is checked during creation, the rest of the code can trust that the object is valid.' },
+    { question: 'You are writing a Python class with six optional fields. What should you try first?', options: ['A Builder class with a method per field', 'Six separate subclasses', 'Keyword arguments with defaults'], answer: 2, why: 'When the language can already pass values by name, a separate builder does the same job with more code.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Builder', url: 'https://refactoring.guru/design-patterns/builder' }],
+};
+
+export const singleton: Lesson = {
+  problem: 'The tax rate must be the same across the whole application, so you put the settings in a single object that can be reached from anywhere. Now, when one test sets the rate to zero, unrelated tests fail too, and you only learn that a class depends on the settings by reading its body.',
+  idea: [
+    'Singleton does two things at once: it ensures there is only one instance, and it gives access to it from everywhere. Usually you only need the first.',
+    'The second is where most trouble starts. An object that is reachable from everywhere and can change behaves like a global variable: dependencies are hidden and tests affect each other.',
+    'A sturdier way is to create the object once when the application starts and hand it to whoever needs it. There is still one instance, but the code that creates it ensures that, not the class.',
+    'If you really need the classic form, do not write lazy creation by hand. Use the safe tool of your language: an enum in Java, Lazy<T> in C#, sync.OnceValue in Go, a function-local static in C++.',
+  ],
+  bad: 'Invoice reaches for the settings in secret. In many languages, this lazy creation can also produce two instances when called concurrently.',
+  good: 'The single object is created at startup and passed as a parameter. A test simply passes its own settings.',
+  avoidWhen: [
+    'The only reason is that access from everywhere would be convenient.',
+    'The code holds no state. You do not even need an object; a function is enough.',
+    'You may need a second one some day, such as a second database or customer. Writing “only one” into the class makes that hard to undo.',
+  ],
+  quiz: [
+    { question: 'What makes Singleton hard on tests?', options: ['It uses little memory', 'State reachable from everywhere is shared between tests', 'Its name is bad'], answer: 1, why: 'State changed by one test carries over to the next, so results depend on the order in which tests run.' },
+    { question: 'You want a single settings object but visible dependencies. What do you do?', options: ['Create it once at startup and pass it to whoever needs it', 'Call getInstance in every class', 'Create new settings in every class'], answer: 0, why: 'There is still one instance, and the signature shows who needs what.' },
+    { question: 'What is the risk of lazy creation with “if (instance == null)” in Java?', options: ['The object is never created', 'Compilation slows down', 'Two threads entering at once may create two instances'], answer: 2, why: 'Another thread can step in between the check and the assignment. An enum or a static field lets the language solve this.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Singleton', url: 'https://refactoring.guru/design-patterns/singleton' }],
+};
+
+export const adapter: Lesson = {
+  problem: 'The routing library you use returns distances in miles and wants the stops as a list. Your application works in kilometers. The conversion is repeated in the fuel calculation, the travel time and the report; forget it in one place and the result is silently wrong.',
+  idea: [
+    'Adapter translates the interface of the class you have into the interface you need. The application sees a contract written in its own terms, and the adapter does the translation.',
+    'First write the contract for what the application needs: “how many kilometers between two points?” Then add a small class that makes the library fit that contract.',
+    'If the library changes or is replaced, only the adapter changes. In tests, you can supply a fixed distance instead of the real library.',
+  ],
+  bad: 'The conversion from miles and the library’s list format are repeated in every method.',
+  good: 'The translation lives in one class. Trip does not know that miles exist.',
+  avoidWhen: [
+    'You own the code on both sides. Fix one of the interfaces instead of putting a translator between them.',
+    'The library’s interface already fits. Do not add a layer that only forwards calls.',
+  ],
+  quiz: [
+    { question: 'What is the job of an Adapter?', options: ['Adding new behavior to an object', 'Putting a complex subsystem behind a single door', 'Translating an existing interface into the expected one'], answer: 2, why: 'The first option describes Decorator, the second Facade.' },
+    { question: 'What should decide the name and unit of the method in the Distances contract?', options: ['The library’s method', 'What the application needs', 'Alphabetical order'], answer: 1, why: 'If the contract resembles the library, the application has to change whenever the library does.' },
+    { question: 'You switch to a new map provider. What changes in the improved code?', options: ['A new adapter is written and passed in during setup', 'Every calculation in Trip', 'The Distances contract'], answer: 0, why: 'Trip only knows the contract, so it never notices that the provider changed.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Adapter', url: 'https://refactoring.guru/design-patterns/adapter' }],
+};
+
+export const decorator: Lesson = {
+  problem: 'Your price list first gained a cache, then logging. Each added a flag to the constructor and a few branches to the price method. Now retries and timing are requested, and the one line that finds the price is lost among code that has nothing to do with it.',
+  idea: [
+    'Decorator wraps an object in another object that fulfills the same contract. The wrapper leaves the work to the one inside and does its own job before or after.',
+    'Because the contract stays the same, wrappers can be stacked and the caller sees no difference. The code that creates the object decides which features are on.',
+    'Order changes the result. With logging on the outside every request is logged; with the cache on the outside only the ones missing from the cache are.',
+    'Languages that can wrap functions do not need classes. Python’s @ syntax does exactly this.',
+  ],
+  bad: 'Three separate jobs in one method. Every new feature means a flag and more branches.',
+  good: 'Each feature lives in its own wrapper. Attach the ones you want, in the order you want.',
+  avoidWhen: [
+    'The extra behavior is always needed and never changes. Writing it directly in the method is clearer.',
+    'The wrappers have to know each other’s details. Then the separation is not real.',
+    'Five or six layers would pile up. That makes debugging hard, so keep the number of layers small.',
+  ],
+  quiz: [
+    { question: 'Why does it matter that a decorator fulfills the same contract as the object it wraps?', options: ['So the caller works the same with or without the wrapper', 'So it uses less memory', 'So nobody can write a subclass'], answer: 0, why: 'The shared contract is also what lets wrappers be stacked.' },
+    { question: 'With LoggedPrices(CachedPrices(PriceList)), the same product is requested twice. How many log lines are written?', options: ['One, because the second comes from the cache', 'Two, because logging is outermost', 'None'], answer: 1, why: 'Every request meets the logger first. To log only real lookups, put logging inside the cache.' },
+    { question: 'What is the main difference between Decorator and Adapter?', options: ['Decorator only exists in Python', 'There is no difference', 'Decorator keeps the interface and adds behavior, Adapter changes the interface'], answer: 2, why: 'Both wrap an object, but for different purposes.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Decorator', url: 'https://refactoring.guru/design-patterns/decorator' }],
+};
+
 export const summaries: Record<string, string> = {
   srp: 'A module has a single reason to change.',
   ocp: 'Add new behavior without reopening working code.',
   lsp: 'A subtype keeps the promises of its supertype.',
   isp: 'Don’t depend on methods you don’t use.',
   dip: 'Separate business rules from technical details.',
+  'factory-method': 'Leave creating an object to the subclasses of a shared flow.',
+  builder: 'Create objects with many options in named steps.',
+  singleton: 'Keep a single instance, and the price of doing so.',
+  adapter: 'Translate an interface into the one you need.',
+  decorator: 'Add behavior by wrapping, without changing the object.',
   strategy: 'Make rules interchangeable.',
   observer: 'Announce an event without knowing who listens.',
   'god-object': 'One class that knows and does everything.',

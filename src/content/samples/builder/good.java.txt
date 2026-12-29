@@ -1,0 +1,35 @@
+class FlightSearch {
+    final String from, to;
+    final int adults;
+    final boolean directOnly;
+
+    private FlightSearch(Builder b) {
+        from = b.from;
+        to = b.to;
+        adults = b.adults;
+        directOnly = b.directOnly;
+    }
+
+    static Builder between(String from, String to) { return new Builder(from, to); }
+
+    static class Builder {
+        private final String from, to;
+        private int adults = 1;
+        private boolean directOnly;
+
+        private Builder(String from, String to) { this.from = from; this.to = to; }
+
+        Builder adults(int count) { adults = count; return this; }
+        Builder directOnly() { directOnly = true; return this; }
+
+        FlightSearch build() {
+            // Kurallar tek yerde, yarım nesne dışarı çıkmaz
+            if (adults < 1) throw new IllegalStateException("En az bir yetişkin gerekli");
+            return new FlightSearch(this);
+        }
+    }
+}
+
+class Demo {
+    FlightSearch search = FlightSearch.between("IST", "BER").adults(2).directOnly().build();
+}

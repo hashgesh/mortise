@@ -1,0 +1,25 @@
+package trip
+
+// Dış kütüphane, değiştiremiyoruz
+type MileRouter struct{}
+
+func (MileRouter) RouteMiles(stops []string) float64 { return 62 }
+
+// Uygulamanın kendi diliyle yazılmış sözleşme
+type Distances interface {
+	Km(from, to string) float64
+}
+
+// Adapter: çeviri yalnızca burada
+type MileAdapter struct{ Router MileRouter }
+
+func (a MileAdapter) Km(from, to string) float64 {
+	return a.Router.RouteMiles([]string{from, to}) * 1.609
+}
+
+type Trip struct{ Distances Distances }
+
+func (t Trip) FuelLiters(from, to string) float64 { return t.Distances.Km(from, to) * 0.07 }
+func (t Trip) Hours(from, to string) float64      { return t.Distances.Km(from, to) / 90 }
+
+var trip = Trip{Distances: MileAdapter{}}

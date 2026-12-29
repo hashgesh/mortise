@@ -1,0 +1,15 @@
+class FlightSearch(string from, string to, int adults, int children,
+    bool directOnly, bool refundable, int? maxPrice)
+{
+    public string Route => $"{from}-{to}";
+    public int Seats => adults + children;
+    public bool DirectOnly => directOnly;
+    public bool Refundable => refundable;
+    public int? MaxPrice => maxPrice;
+}
+
+class Demo
+{
+    // Hangi true neyi açıyor?
+    FlightSearch search = new("IST", "BER", 2, 0, true, false, null);
+}

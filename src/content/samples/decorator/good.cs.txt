@@ -1,0 +1,33 @@
+interface IPrices { double Price(string sku); }
+
+class PriceList : IPrices
+{
+    public double Price(string sku) => sku.Length * 10; // yavaş sorgunun yerine
+}
+
+// Aynı sözleşmeyi sağlar ve içindekini sarar
+class CachedPrices(IPrices inner) : IPrices
+{
+    private readonly Dictionary<string, double> cache = new();
+
+    public double Price(string sku)
+    {
+        if (!cache.TryGetValue(sku, out var price)) cache[sku] = price = inner.Price(sku);
+        return price;
+    }
+}
+
+class LoggedPrices(IPrices inner) : IPrices
+{
+    public double Price(string sku)
+    {
+        Console.WriteLine($"price {sku}");
+        return inner.Price(sku);
+    }
+}
+
+class Demo
+{
+    // Sıra önemli: burada önbellekten gelenler de kaydedilir
+    IPrices prices = new LoggedPrices(new CachedPrices(new PriceList()));
+}

@@ -1,0 +1,34 @@
+from abc import ABC, abstractmethod
+
+
+class CsvParser:
+    def parse(self, text: str) -> list[str]:
+        return text.split(",")
+
+
+class LineParser:
+    def parse(self, text: str) -> list[str]:
+        return text.splitlines()
+
+
+class Importer(ABC):
+    # Factory method: hangi Parser'ın kurulacağına alt sınıf karar verir
+    @abstractmethod
+    def create_parser(self): ...
+
+    # Ortak akış tek yerde
+    def run(self, text: str) -> list[str]:
+        return [row.strip() for row in self.create_parser().parse(text) if row.strip()]
+
+
+class CsvImporter(Importer):
+    def create_parser(self):
+        return CsvParser()
+
+
+class LineImporter(Importer):
+    def create_parser(self):
+        return LineParser()
+
+
+assert CsvImporter().run("Ada, Deniz, ") == ["Ada", "Deniz"]

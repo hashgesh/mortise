@@ -1,0 +1,18 @@
+class Settings {
+    static inline Settings* instance = nullptr;
+    Settings() = default;
+
+public:
+    double taxRate = 0.20;
+
+    // İki thread aynı anda gelirse iki nesne oluşabilir
+    static Settings& get() {
+        if (!instance) instance = new Settings();
+        return *instance;
+    }
+};
+
+struct Invoice {
+    // Bağımlılık imzada görünmüyor
+    double total(double net) const { return net * (1 + Settings::get().taxRate); }
+};

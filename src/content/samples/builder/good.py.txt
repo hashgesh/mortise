@@ -1,0 +1,18 @@
+from dataclasses import dataclass
+
+
+# Python'da adlandırılmış argümanlar çoğu builder'ın yerini tutar
+@dataclass(frozen=True, kw_only=True)
+class FlightSearch:
+    origin: str
+    destination: str
+    adults: int = 1
+    direct_only: bool = False
+
+    def __post_init__(self):
+        # Kurallar tek yerde, yarım nesne dışarı çıkmaz
+        if self.adults < 1:
+            raise ValueError("En az bir yetişkin gerekli")
+
+
+search = FlightSearch(origin="IST", destination="BER", adults=2, direct_only=True)

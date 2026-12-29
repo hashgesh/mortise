@@ -1,0 +1,17 @@
+// Dış kütüphane, değiştiremiyoruz
+class MileRouter {
+    double routeMiles(String[] stops) { return 62.0; }
+}
+
+class Trip {
+    private final MileRouter router = new MileRouter();
+
+    // Mil bilgisi ve dizi biçimi iş koduna sızıyor
+    double fuelLiters(String from, String to) {
+        return router.routeMiles(new String[] {from, to}) * 1.609 * 0.07;
+    }
+
+    double hours(String from, String to) {
+        return router.routeMiles(new String[] {from, to}) * 1.609 / 90;
+    }
+}

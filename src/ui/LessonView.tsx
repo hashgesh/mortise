@@ -7,6 +7,7 @@ export function LessonView({ topic }: { topic: Topic }) {
   const { locale } = useStore();
   const t = useMessages();
   const antipattern = tracks[locale].find((x) => x.id === 'antipatterns')!.topics.includes(topic);
+  const group = tracks[locale].flatMap((x) => x.groups ?? []).find((g) => g.topics.includes(topic));
   return (
     <>
       <article tabIndex={0}>
@@ -19,6 +20,7 @@ export function LessonView({ topic }: { topic: Topic }) {
       <aside>
         <h2>{t.problem}</h2>
         <p>{lesson.problem}</p>
+        {group && <><h2>{t.category}</h2><p><b>{group.name}.</b> {group.summary}</p></>}
         {lesson.further.length > 0 && <h2>{t.further}</h2>}
         <ul>{lesson.further.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer">{f.label}</a></li>)}</ul>
       </aside>

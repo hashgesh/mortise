@@ -1,0 +1,14 @@
+class PriceList {
+  private cache = new Map<string, number>();
+  constructor(private useCache: boolean, private useLog: boolean) {}
+
+  // Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
+  price(sku: string) {
+    if (this.useLog) console.log('price', sku);
+    const known = this.cache.get(sku);
+    if (this.useCache && known !== undefined) return known;
+    const price = sku.length * 10; // yavaş sorgunun yerine
+    if (this.useCache) this.cache.set(sku, price);
+    return price;
+  }
+}

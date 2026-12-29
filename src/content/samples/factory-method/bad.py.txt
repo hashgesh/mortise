@@ -1,0 +1,24 @@
+class CsvParser:
+    def parse(self, text: str) -> list[str]:
+        return text.split(",")
+
+
+class LineParser:
+    def parse(self, text: str) -> list[str]:
+        return text.splitlines()
+
+
+class Importer:
+    def __init__(self, format: str):
+        self.format = format
+
+    def run(self, text: str) -> list[str]:
+        # Ortak akış, hangi sınıfın kurulacağını da biliyor
+        if self.format == "csv":
+            parser = CsvParser()
+        elif self.format == "lines":
+            parser = LineParser()
+        else:
+            raise ValueError("Bilinmeyen biçim")
+
+        return [row.strip() for row in parser.parse(text) if row.strip()]

@@ -1,0 +1,11 @@
+class FlightSearch {
+  constructor(
+    readonly from: string, readonly to: string,
+    readonly adults: number, readonly children: number,
+    readonly directOnly: boolean, readonly refundable: boolean,
+    readonly maxPrice?: number,
+  ) {}
+}
+
+// Hangi true neyi açıyor?
+const search = new FlightSearch('IST', 'BER', 2, 0, true, false);

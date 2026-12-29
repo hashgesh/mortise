@@ -1,0 +1,18 @@
+record Settings(double TaxRate);
+
+// Bağımlılık açıkça isteniyor, test kendi ayarını verebilir
+class Invoice(Settings settings)
+{
+    public double Total(double net) => net * (1 + settings.TaxRate);
+}
+
+static class App
+{
+    // Tek nesne: uygulama başlarken bir kez kurulur
+    public static void Start()
+    {
+        var settings = new Settings(0.20);
+        var invoice = new Invoice(settings);
+        Console.WriteLine(invoice.Total(100));
+    }
+}

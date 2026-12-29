@@ -48,6 +48,10 @@ button:disabled { opacity: .6 }
 .tree button small { color: var(--ok); font-size: 12px }
 .tree [aria-current], .tree [aria-current]:hover { background: var(--blue); color: var(--on-blue) }
 .tree [aria-current] small { color: var(--on-blue) }
+.group > summary { padding-left: 26px; font-weight: 500 }
+.group > button { padding-left: 44px }
+.group .upcoming summary { padding-left: 44px }
+.group .upcoming span { padding-left: 62px }
 .upcoming { color: var(--soft) }
 .upcoming summary { padding-left: 28px; font-weight: 400 }
 .upcoming span { display: block; padding: 2px 12px 2px 46px }

@@ -1,0 +1,39 @@
+package importer
+
+import (
+	"errors"
+	"strings"
+)
+
+type Parser interface{ Parse(text string) []string }
+
+type CSVParser struct{}
+
+func (CSVParser) Parse(text string) []string { return strings.Split(text, ",") }
+
+type LineParser struct{}
+
+func (LineParser) Parse(text string) []string { return strings.Split(text, "\n") }
+
+type Importer struct{ Format string }
+
+func (i Importer) Run(text string) ([]string, error) {
+	// Ortak akış, hangi tipin kurulacağını da biliyor
+	var parser Parser
+	switch i.Format {
+	case "csv":
+		parser = CSVParser{}
+	case "lines":
+		parser = LineParser{}
+	default:
+		return nil, errors.New("bilinmeyen biçim")
+	}
+
+	var rows []string
+	for _, row := range parser.Parse(text) {
+		if row = strings.TrimSpace(row); row != "" {
+			rows = append(rows, row)
+		}
+	}
+	return rows, nil
+}

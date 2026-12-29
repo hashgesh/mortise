@@ -1,0 +1,22 @@
+#include <iostream>
+
+struct Settings {
+    double taxRate;
+};
+
+class Invoice {
+    const Settings& settings;
+
+public:
+    // Bağımlılık açıkça isteniyor, test kendi ayarını verebilir
+    explicit Invoice(const Settings& s) : settings(s) {}
+
+    double total(double net) const { return net * (1 + settings.taxRate); }
+};
+
+// Tek nesne: uygulama başlarken bir kez kurulur
+int main() {
+    const Settings settings{0.20};
+    const Invoice invoice(settings);
+    std::cout << invoice.total(100) << "\n";
+}

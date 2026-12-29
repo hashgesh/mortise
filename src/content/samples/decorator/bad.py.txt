@@ -1,0 +1,16 @@
+class PriceList:
+    def __init__(self, use_cache: bool, use_log: bool):
+        self.use_cache = use_cache
+        self.use_log = use_log
+        self.cache: dict[str, float] = {}
+
+    # Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
+    def price(self, sku: str) -> float:
+        if self.use_log:
+            print("price", sku)
+        if self.use_cache and sku in self.cache:
+            return self.cache[sku]
+        price = len(sku) * 10  # yavaş sorgunun yerine
+        if self.use_cache:
+            self.cache[sku] = price
+        return price

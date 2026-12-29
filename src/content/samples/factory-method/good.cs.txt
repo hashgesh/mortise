@@ -1,0 +1,31 @@
+interface IParser { string[] Parse(string text); }
+
+class CsvParser : IParser
+{
+    public string[] Parse(string text) => text.Split(',');
+}
+
+class LineParser : IParser
+{
+    public string[] Parse(string text) => text.Split('\n');
+}
+
+abstract class Importer
+{
+    // Factory method: hangi Parser'ın kurulacağına alt sınıf karar verir
+    protected abstract IParser CreateParser();
+
+    // Ortak akış tek yerde
+    public List<string> Run(string text) =>
+        CreateParser().Parse(text).Select(row => row.Trim()).Where(row => row != "").ToList();
+}
+
+class CsvImporter : Importer
+{
+    protected override IParser CreateParser() => new CsvParser();
+}
+
+class LineImporter : Importer
+{
+    protected override IParser CreateParser() => new LineParser();
+}

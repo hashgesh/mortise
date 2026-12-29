@@ -1,0 +1,37 @@
+#include <string>
+#include <vector>
+
+// Dış kütüphane, değiştiremiyoruz
+struct MileRouter {
+    double routeMiles(const std::vector<std::string>&) const { return 62; }
+};
+
+// Uygulamanın kendi diliyle yazılmış sözleşme
+struct Distances {
+    virtual ~Distances() = default;
+    virtual double km(const std::string& from, const std::string& to) const = 0;
+};
+
+// Adapter: çeviri yalnızca burada
+class MileRouterAdapter : public Distances {
+    MileRouter router;
+
+public:
+    double km(const std::string& from, const std::string& to) const override {
+        return router.routeMiles({from, to}) * 1.609;
+    }
+};
+
+class Trip {
+    const Distances& distances;
+
+public:
+    explicit Trip(const Distances& d) : distances(d) {}
+
+    double fuelLiters(const std::string& from, const std::string& to) const {
+        return distances.km(from, to) * 0.07;
+    }
+    double hours(const std::string& from, const std::string& to) const {
+        return distances.km(from, to) / 90;
+    }
+};

@@ -1,0 +1,14 @@
+interface Settings { readonly taxRate: number }
+
+class Invoice {
+  // Bağımlılık açıkça isteniyor, test kendi ayarını verebilir
+  constructor(private settings: Settings) {}
+
+  total(net: number) {
+    return net * (1 + this.settings.taxRate);
+  }
+}
+
+// Tek nesne: uygulama başlarken bir kez kurulur
+const settings: Settings = { taxRate: 0.2 };
+const invoice = new Invoice(settings);

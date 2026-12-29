@@ -6,7 +6,10 @@ A desktop app for learning, practising and testing your knowledge of SOLID princ
 
 ## Features
 
-- **Lessons** on the five SOLID principles, Strategy, Observer and the God Object antipattern. More topics are planned.
+- **Lessons** on the five SOLID principles, seven design patterns and the God Object antipattern. More topics are planned.
+  - Creational: Factory Method, Builder, Singleton
+  - Structural: Adapter, Decorator
+  - Behavioral: Strategy, Observer
 - **Code samples** for every lesson, before and after, in Java, C#, TypeScript, Python, Go and C++.
 - **Quizzes** for each lesson.
 - **Hands-on exercises** in TypeScript for the Open/Closed Principle, Strategy and Observer: refactor the code, then handle a new feature request. Your code is compiled, tested and checked for structure inside the app.

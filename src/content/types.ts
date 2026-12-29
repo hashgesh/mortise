@@ -65,10 +65,22 @@ export interface Topic {
   exercise?: Exercise;
 }
 
-export interface Track {
+/** A family within a track, such as creational patterns. */
+export interface Group {
   id: string;
   name: string;
   summary: string;
   topics: Topic[];
   upcoming: string[];
+}
+
+export interface Track {
+  id: string;
+  name: string;
+  summary: string;
+  /** All topics in order, including those in groups. */
+  topics: Topic[];
+  /** Planned topics that belong to no group. */
+  upcoming: string[];
+  groups?: Group[];
 }

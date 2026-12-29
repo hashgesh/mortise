@@ -1,0 +1,34 @@
+import java.util.HashMap;
+import java.util.Map;
+
+interface Prices { double price(String sku); }
+
+class PriceList implements Prices {
+    public double price(String sku) { return sku.length() * 10; } // yavaş sorgunun yerine
+}
+
+// Aynı sözleşmeyi sağlar ve içindekini sarar
+class CachedPrices implements Prices {
+    private final Prices inner;
+    private final Map<String, Double> cache = new HashMap<>();
+
+    CachedPrices(Prices inner) { this.inner = inner; }
+
+    public double price(String sku) { return cache.computeIfAbsent(sku, inner::price); }
+}
+
+class LoggedPrices implements Prices {
+    private final Prices inner;
+
+    LoggedPrices(Prices inner) { this.inner = inner; }
+
+    public double price(String sku) {
+        System.out.println("price " + sku);
+        return inner.price(sku);
+    }
+}
+
+class Demo {
+    // Sıra önemli: burada önbellekten gelenler de kaydedilir
+    Prices prices = new LoggedPrices(new CachedPrices(new PriceList()));
+}

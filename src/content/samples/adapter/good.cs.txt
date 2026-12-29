@@ -1,0 +1,23 @@
+// Dış kütüphane, değiştiremiyoruz
+class MileRouter
+{
+    public double RouteMiles(string[] stops) => 62.0;
+}
+
+// Uygulamanın kendi diliyle yazılmış sözleşme
+interface IDistances
+{
+    double Km(string from, string to);
+}
+
+// Adapter: çeviri yalnızca burada
+class MileRouterAdapter(MileRouter router) : IDistances
+{
+    public double Km(string from, string to) => router.RouteMiles(new[] { from, to }) * 1.609;
+}
+
+class Trip(IDistances distances)
+{
+    public double FuelLiters(string from, string to) => distances.Km(from, to) * 0.07;
+    public double Hours(string from, string to) => distances.Km(from, to) / 90;
+}

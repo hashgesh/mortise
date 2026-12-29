@@ -1,0 +1,30 @@
+package prices
+
+import "log"
+
+type Price func(sku string) float64
+
+func ListPrice(sku string) float64 { return float64(len(sku) * 10) } // yavaş sorgunun yerine
+
+// Aynı sözleşmeyi sağlar ve içindekini sarar
+func Cached(inner Price) Price {
+	cache := map[string]float64{}
+	return func(sku string) float64 {
+		price, ok := cache[sku]
+		if !ok {
+			price = inner(sku)
+			cache[sku] = price
+		}
+		return price
+	}
+}
+
+func Logged(inner Price) Price {
+	return func(sku string) float64 {
+		log.Println("price", sku)
+		return inner(sku)
+	}
+}
+
+// Sıra önemli: burada önbellekten gelenler de kaydedilir
+var price = Logged(Cached(ListPrice))

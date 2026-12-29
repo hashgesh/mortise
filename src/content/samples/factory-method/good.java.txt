@@ -1,0 +1,21 @@
+import java.util.List;
+
+interface Parser { List<String> parse(String text); }
+
+abstract class Importer {
+    // Factory method: hangi Parser'ın kurulacağına alt sınıf karar verir
+    protected abstract Parser createParser();
+
+    // Ortak akış tek yerde
+    final List<String> run(String text) {
+        return createParser().parse(text).stream().map(String::trim).filter(row -> !row.isEmpty()).toList();
+    }
+}
+
+class CsvImporter extends Importer {
+    protected Parser createParser() { return text -> List.of(text.split(",")); }
+}
+
+class LineImporter extends Importer {
+    protected Parser createParser() { return text -> List.of(text.split("\n")); }
+}

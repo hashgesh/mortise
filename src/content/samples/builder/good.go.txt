@@ -1,0 +1,29 @@
+package flights
+
+import "errors"
+
+type Search struct {
+	from, to   string
+	adults     int
+	directOnly bool
+}
+
+// Go'da builder yerine genellikle functional options kullanılır
+type Option func(*Search)
+
+func Adults(count int) Option { return func(s *Search) { s.adults = count } }
+func DirectOnly() Option      { return func(s *Search) { s.directOnly = true } }
+
+func NewSearch(from, to string, options ...Option) (Search, error) {
+	s := Search{from: from, to: to, adults: 1}
+	for _, option := range options {
+		option(&s)
+	}
+	// Kurallar tek yerde, yarım nesne dışarı çıkmaz
+	if s.adults < 1 {
+		return Search{}, errors.New("en az bir yetişkin gerekli")
+	}
+	return s, nil
+}
+
+var search, err = NewSearch("IST", "BER", Adults(2), DirectOnly())

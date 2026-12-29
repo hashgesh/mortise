@@ -1,0 +1,15 @@
+package billing
+
+type Settings struct{ TaxRate float64 }
+
+// Bağımlılık açıkça isteniyor, test kendi ayarını verebilir
+type Invoicer struct{ Settings Settings }
+
+func (i Invoicer) Total(net float64) float64 { return net * (1 + i.Settings.TaxRate) }
+
+// Tek nesne: uygulama başlarken bir kez kurulur.
+// Gerçekten geç kurulması gerekiyorsa sync.OnceValue kullan.
+func Start() Invoicer {
+	settings := Settings{TaxRate: 0.20}
+	return Invoicer{Settings: settings}
+}

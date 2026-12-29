@@ -1,0 +1,17 @@
+interface FlightSearch {
+  readonly from: string;
+  readonly to: string;
+  readonly adults: number;
+  readonly directOnly: boolean;
+}
+
+// TypeScript'te adlandırılmış alanlar çoğu builder'ın yerini tutar
+type Options = Pick<FlightSearch, 'from' | 'to'> & Partial<FlightSearch>;
+
+function flightSearch({ from, to, adults = 1, directOnly = false }: Options): FlightSearch {
+  // Kurallar tek yerde, yarım nesne dışarı çıkmaz
+  if (adults < 1) throw new Error('En az bir yetişkin gerekli');
+  return { from, to, adults, directOnly };
+}
+
+const search = flightSearch({ from: 'IST', to: 'BER', adults: 2, directOnly: true });

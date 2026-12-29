@@ -1,0 +1,18 @@
+class Settings:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance.tax_rate = 0.20
+        return cls._instance
+
+
+class Invoice:
+    # Bağımlılık imzada görünmüyor
+    def total(self, net: float) -> float:
+        return net * (1 + Settings().tax_rate)
+
+
+# Bir test bunu yaparsa sonraki bütün testler etkilenir
+Settings().tax_rate = 0

@@ -1,0 +1,13 @@
+class FlightSearch:
+    def __init__(self, origin, destination, adults, children, direct_only, refundable, max_price):
+        self.origin = origin
+        self.destination = destination
+        self.adults = adults
+        self.children = children
+        self.direct_only = direct_only
+        self.refundable = refundable
+        self.max_price = max_price
+
+
+# Hangi True neyi açıyor?
+search = FlightSearch("IST", "BER", 2, 0, True, False, None)

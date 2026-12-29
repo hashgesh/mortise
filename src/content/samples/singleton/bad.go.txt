@@ -1,0 +1,16 @@
+package billing
+
+type settings struct{ TaxRate float64 }
+
+var instance *settings
+
+// İki goroutine aynı anda gelirse iki nesne oluşabilir
+func Settings() *settings {
+	if instance == nil {
+		instance = &settings{TaxRate: 0.20}
+	}
+	return instance
+}
+
+// Bağımlılık imzada görünmüyor
+func Total(net float64) float64 { return net * (1 + Settings().TaxRate) }

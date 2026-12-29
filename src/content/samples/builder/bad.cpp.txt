@@ -1,0 +1,16 @@
+#include <string>
+
+struct FlightSearch {
+    std::string from, to;
+    int adults, children;
+    bool directOnly, refundable;
+    int maxPrice;
+
+    FlightSearch(std::string from, std::string to, int adults, int children,
+                 bool directOnly, bool refundable, int maxPrice)
+        : from(std::move(from)), to(std::move(to)), adults(adults), children(children),
+          directOnly(directOnly), refundable(refundable), maxPrice(maxPrice) {}
+};
+
+// Hangi true neyi açıyor?
+const FlightSearch search("IST", "BER", 2, 0, true, false, 0);

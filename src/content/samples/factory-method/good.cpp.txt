@@ -1,0 +1,47 @@
+#include <memory>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using Rows = std::vector<std::string>;
+
+struct Parser {
+    virtual ~Parser() = default;
+    virtual Rows parse(const std::string& text) const = 0;
+};
+
+struct SplitParser : Parser {
+    char separator;
+    explicit SplitParser(char s) : separator(s) {}
+
+    Rows parse(const std::string& text) const override {
+        Rows rows;
+        std::istringstream in(text);
+        for (std::string row; std::getline(in, row, separator);) rows.push_back(row);
+        return rows;
+    }
+};
+
+class Importer {
+    // Factory method: hangi Parser'ın kurulacağına alt sınıf karar verir
+    virtual std::unique_ptr<Parser> createParser() const = 0;
+
+public:
+    virtual ~Importer() = default;
+
+    // Ortak akış tek yerde
+    Rows run(const std::string& text) const {
+        Rows rows;
+        for (auto& row : createParser()->parse(text))
+            if (!row.empty()) rows.push_back(row);
+        return rows;
+    }
+};
+
+class CsvImporter : public Importer {
+    std::unique_ptr<Parser> createParser() const override { return std::make_unique<SplitParser>(','); }
+};
+
+class LineImporter : public Importer {
+    std::unique_ptr<Parser> createParser() const override { return std::make_unique<SplitParser>('\n'); }
+};

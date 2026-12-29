@@ -1,0 +1,17 @@
+package trip
+
+// Dış kütüphane, değiştiremiyoruz
+type MileRouter struct{}
+
+func (MileRouter) RouteMiles(stops []string) float64 { return 62 }
+
+type Trip struct{ Router MileRouter }
+
+// Mil bilgisi ve slice biçimi iş koduna sızıyor
+func (t Trip) FuelLiters(from, to string) float64 {
+	return t.Router.RouteMiles([]string{from, to}) * 1.609 * 0.07
+}
+
+func (t Trip) Hours(from, to string) float64 {
+	return t.Router.RouteMiles([]string{from, to}) * 1.609 / 90
+}

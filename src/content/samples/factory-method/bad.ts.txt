@@ -1,0 +1,23 @@
+interface Parser { parse(text: string): string[] }
+
+class CsvParser implements Parser {
+  parse(text: string) { return text.split(','); }
+}
+
+class LineParser implements Parser {
+  parse(text: string) { return text.split('\n'); }
+}
+
+class Importer {
+  constructor(private format: string) {}
+
+  run(text: string) {
+    // Ortak akış, hangi sınıfın kurulacağını da biliyor
+    let parser: Parser;
+    if (this.format === 'csv') parser = new CsvParser();
+    else if (this.format === 'lines') parser = new LineParser();
+    else throw new Error('Bilinmeyen biçim');
+
+    return parser.parse(text).map((row) => row.trim()).filter(Boolean);
+  }
+}

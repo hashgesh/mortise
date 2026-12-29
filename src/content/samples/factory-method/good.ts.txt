@@ -1,0 +1,21 @@
+interface Parser { parse(text: string): string[] }
+
+abstract class Importer {
+  // Factory method: hangi Parser'ın kurulacağına alt sınıf karar verir
+  protected abstract createParser(): Parser;
+
+  // Ortak akış tek yerde
+  run(text: string) {
+    return this.createParser().parse(text).map((row) => row.trim()).filter(Boolean);
+  }
+}
+
+class CsvImporter extends Importer {
+  protected createParser() { return { parse: (text: string) => text.split(',') }; }
+}
+
+class LineImporter extends Importer {
+  protected createParser() { return { parse: (text: string) => text.split('\n') }; }
+}
+
+const rows = new CsvImporter().run('Ada, Deniz, ');

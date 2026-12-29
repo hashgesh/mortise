@@ -1,0 +1,19 @@
+// C#'ta required ve init çoğu builder'ın yerini tutar
+record FlightSearch
+{
+    public required string From { get; init; }
+    public required string To { get; init; }
+    public bool DirectOnly { get; init; }
+
+    private readonly int adults = 1;
+    public int Adults
+    {
+        get => adults;
+        init => adults = value >= 1 ? value : throw new ArgumentException("En az bir yetişkin gerekli");
+    }
+}
+
+class Demo
+{
+    FlightSearch search = new() { From = "IST", To = "BER", Adults = 2, DirectOnly = true };
+}

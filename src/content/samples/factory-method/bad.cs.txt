@@ -1,0 +1,26 @@
+interface IParser { string[] Parse(string text); }
+
+class CsvParser : IParser
+{
+    public string[] Parse(string text) => text.Split(',');
+}
+
+class LineParser : IParser
+{
+    public string[] Parse(string text) => text.Split('\n');
+}
+
+class Importer(string format)
+{
+    public List<string> Run(string text)
+    {
+        // Ortak akış, hangi sınıfın kurulacağını da biliyor
+        IParser parser = format switch
+        {
+            "csv" => new CsvParser(),
+            "lines" => new LineParser(),
+            _ => throw new InvalidOperationException("Bilinmeyen biçim"),
+        };
+        return parser.Parse(text).Select(row => row.Trim()).Where(row => row != "").ToList();
+    }
+}

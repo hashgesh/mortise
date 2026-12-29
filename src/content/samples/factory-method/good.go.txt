@@ -1,0 +1,30 @@
+package importer
+
+import "strings"
+
+type Parser interface{ Parse(text string) []string }
+
+type CSVParser struct{}
+
+func (CSVParser) Parse(text string) []string { return strings.Split(text, ",") }
+
+type LineParser struct{}
+
+func (LineParser) Parse(text string) []string { return strings.Split(text, "\n") }
+
+// Go'da kalıtım yok: factory method yerine kuran fonksiyon verilir
+type Importer struct{ NewParser func() Parser }
+
+// Ortak akış tek yerde
+func (i Importer) Run(text string) []string {
+	var rows []string
+	for _, row := range i.NewParser().Parse(text) {
+		if row = strings.TrimSpace(row); row != "" {
+			rows = append(rows, row)
+		}
+	}
+	return rows
+}
+
+var CSV = Importer{NewParser: func() Parser { return CSVParser{} }}
+var Lines = Importer{NewParser: func() Parser { return LineParser{} }}

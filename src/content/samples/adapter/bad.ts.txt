@@ -1,0 +1,17 @@
+// Dış kütüphane, değiştiremiyoruz
+class MileRouter {
+  routeMiles(stops: string[]) { return 62; }
+}
+
+class Trip {
+  private router = new MileRouter();
+
+  // Mil bilgisi ve dizi biçimi iş koduna sızıyor
+  fuelLiters(from: string, to: string) {
+    return this.router.routeMiles([from, to]) * 1.609 * 0.07;
+  }
+
+  hours(from: string, to: string) {
+    return (this.router.routeMiles([from, to]) * 1.609) / 90;
+  }
+}

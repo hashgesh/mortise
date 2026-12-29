@@ -151,3 +151,112 @@ export const godObject: Lesson = {
     { label: 'Refactoring Guru: Extract Class', url: 'https://refactoring.guru/extract-class' },
   ],
 };
+
+export const factoryMethod: Lesson = {
+  problem: 'Dosya içe aktaran bir akışın var: metni parçala, boşları at, kaydet. Akış hep aynı, yalnızca parçalayan sınıf biçime göre değişiyor. Bu seçim akışın ortasında yapıldığı için her yeni biçim, çalışan akışı yeniden açtırıyor.',
+  idea: [
+    'Factory Method, ortak akışı bir üst sınıfta tutar ve akışın ihtiyaç duyduğu nesneyi kurma işini ayrı bir metoda bırakır. Alt sınıflar yalnızca o metodu yazar.',
+    'Akış, Parser sözleşmesini bilir ama hangi Parser’ın geldiğini bilmez. Yeni biçim, yeni bir alt sınıf demektir.',
+    'İçinde switch olan ve nesne döndüren sıradan bir fonksiyona da sık sık “factory” denir. O da işe yarar ama bu pattern değildir: burada seçimi koşul değil, alt sınıf yapar. Go’da kalıtım olmadığı için aynı iş, kuran fonksiyonu dışarıdan vererek yapılır.',
+  ],
+  bad: 'Akış ile nesne seçimi iç içe. Her yeni biçim run metodunu değiştirir.',
+  good: 'Akış bir kez yazılır. Hangi Parser’ın kurulacağını her alt sınıf kendisi söyler.',
+  avoidWhen: [
+    'Kurulacak tek bir sınıf varsa onu doğrudan new ile kurmak en açık yoldur.',
+    'Değişen yalnızca nesneyse ve ortak bir akış yoksa, nesneyi parametre olarak vermek alt sınıf açmaktan daha sadedir.',
+  ],
+  quiz: [
+    { question: 'Factory Method’da hangi sınıfın kurulacağına kim karar verir?', options: ['Akıştaki bir switch', 'Metodu yazan alt sınıf', 'Kurulan nesnenin kendisi'], answer: 1, why: 'Üst sınıf yalnızca “bana bir Parser ver” der. Cevabı alt sınıf verir.' },
+    { question: 'JSON dosyaları da içe aktarılacak. Düzeltilmiş kodda ne yaparsın?', options: ['JsonImporter adında yeni bir alt sınıf yazarım', 'run içine bir if daha eklerim', 'Importer’a format alanı eklerim'], answer: 0, why: 'Akış değişmediği için run’a dokunmaya gerek yok.' },
+    { question: 'Hangi durumda Factory Method gereksizdir?', options: ['Üç alt sınıf aynı akışı paylaşıyorsa', 'Yeni biçimleri başka ekipler ekleyecekse', 'Paylaşılan bir akış yoksa ve nesne parametreyle verilebiliyorsa'], answer: 2, why: 'Pattern’in kazancı ortak akışı korumaktan gelir. Akış yoksa kalıtım yalnızca yük olur.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Factory Method', url: 'https://refactoring.guru/design-patterns/factory-method' }],
+};
+
+export const builder: Lesson = {
+  problem: 'Uçuş araması yedi parametre alıyor: nereden, nereye, yetişkin, çocuk, aktarmasız, iade edilebilir, en yüksek fiyat. Çağıran kodda yan yana duran true, false ve 0 değerlerinin ne demek olduğunu anlamak için her seferinde constructor’ı açıyorsun. İkisinin yeri karışsa derleyici uyarmıyor.',
+  idea: [
+    'Builder, bir nesneyi adı belli küçük adımlarla kurar. Zorunlu bilgiler başta istenir, geri kalanı yalnızca gerekiyorsa yazılır.',
+    'Kontroller build adımında toplanır. Kurallara uymayan veya yarım kalmış bir nesne hiç oluşmaz, oluşan nesne de sonradan değişmez.',
+    'Bazı dillerde bunun için ayrı bir sınıf gerekmez. Python’da adlandırılmış argümanlar, C#’ta required ve init, TypeScript’te nesne parametresi, Go’da functional options çoğu durumda yeter. Java ve C++ örneklerinde klasik builder’ı görüyorsun.',
+  ],
+  bad: 'Değerlerin anlamı yalnızca sıralarından belli. Yanlış sıra derlenir ve sessizce yanlış arama yapar.',
+  good: 'Her değer adıyla yazılır, verilmeyenler makul bir varsayılan alır, kurallar tek yerde denetlenir.',
+  avoidWhen: [
+    'İki üç zorunlu alan varsa constructor daha kısa ve daha açıktır.',
+    'Dilin adlandırılmış argümanları varsa önce onları dene.',
+  ],
+  quiz: [
+    { question: 'Builder hangi sorunu çözer?', options: ['Birçok seçeneği olan nesnenin okunaksız ve hataya açık kurulması', 'Nesnenin yavaş kurulması', 'Aynı nesneden yalnızca bir tane olması gerekliliği'], answer: 0, why: 'Kazanç, çağıran kodun okunabilmesi ve hatalı nesnenin hiç oluşmamasıdır.' },
+    { question: '“En az bir yetişkin olmalı” kuralı nerede denetlenmeli?', options: ['Aramayı kullanan her yerde', 'Nesne tamamlanırken, build içinde', 'Hiçbir yerde, kullanıcı doğru girer'], answer: 1, why: 'Kural kurulurken denetlenirse geri kalan kod nesnenin geçerli olduğuna güvenebilir.' },
+    { question: 'Python’da altı isteğe bağlı alanı olan bir sınıf yazıyorsun. İlk tercihin ne olmalı?', options: ['Her alan için metodu olan bir Builder sınıfı', 'Altı ayrı alt sınıf', 'Varsayılanı olan adlandırılmış argümanlar'], answer: 2, why: 'Dil zaten adla değer verebiliyorsa ayrı bir builder aynı işi daha uzun yazar.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Builder', url: 'https://refactoring.guru/design-patterns/builder' }],
+};
+
+export const singleton: Lesson = {
+  problem: 'Vergi oranı bütün uygulamada aynı olmalı, bu yüzden ayarları her yerden erişilen tek bir nesneye koydun. Şimdi bir test oranı sıfırlayınca ilgisiz testler de kalıyor, bir sınıfın ayarlara bağlı olduğunu ise ancak içini okuyunca anlıyorsun.',
+  idea: [
+    'Singleton iki şeyi birden yapar: nesneden yalnızca bir tane olmasını sağlar ve ona her yerden erişim verir. İhtiyaç çoğunlukla yalnızca birincisidir.',
+    'Sorunun kaynağı genellikle ikincisidir. Her yerden erişilen ve değişebilen nesne, global değişken gibi davranır: bağımlılıklar gizlenir, testler birbirini etkiler.',
+    'Daha sağlam yol, nesneyi uygulama başlarken bir kez kurup ihtiyacı olana vermektir. Nesne yine tektir ama bunu sınıfın kendisi değil, kuran kod sağlar.',
+    'Klasik biçimi gerçekten gerekiyorsa tembel kurulumu elle yazma, dilin güvenli aracını kullan: Java’da enum, C#’ta Lazy<T>, Go’da sync.OnceValue, C++’ta fonksiyon içi static.',
+  ],
+  bad: 'Invoice ayarlara gizlice erişiyor. Birçok dilde bu tembel kurulum, eş zamanlı çağrıda iki nesne de üretebilir.',
+  good: 'Tek nesne başlangıçta kurulur ve parametreyle verilir. Test, kendi ayarını verip geçer.',
+  avoidWhen: [
+    'Nesneyi yalnızca “her yerden erişmek kolay olsun” diye singleton yapma.',
+    'Durum tutmayan yardımcı kod için nesneye bile gerek yoktur, fonksiyon yeterlidir.',
+    'Bir gün ikincisi gerekebilecekse (ikinci veritabanı, ikinci müşteri), tekliği sınıfın içine yazmak geri dönüşü zorlaştırır.',
+  ],
+  quiz: [
+    { question: 'Singleton’ın testleri zorlaştıran yanı hangisi?', options: ['Bellekte az yer kaplaması', 'Her yerden erişilen durumun testler arasında paylaşılması', 'Adının kötü olması'], answer: 1, why: 'Bir testin değiştirdiği durum sonrakine taşınır, testler çalışma sırasına bağlı hâle gelir.' },
+    { question: 'Tek bir ayar nesnesi istiyorsun ama bağımlılıklar da görünür kalsın. Ne yaparsın?', options: ['Başlangıçta bir kez kurup ihtiyacı olana parametreyle veririm', 'getInstance metodunu her sınıfta çağırırım', 'Her sınıfta yeni bir ayar nesnesi kurarım'], answer: 0, why: 'Teklik korunur, kimin neye ihtiyaç duyduğu da imzadan okunur.' },
+    { question: 'Java’da “if (instance == null)” ile yapılan tembel kurulumun riski nedir?', options: ['Nesne hiç kurulmaz', 'Derleme yavaşlar', 'İki thread aynı anda girerse iki nesne oluşabilir'], answer: 2, why: 'Kontrol ile atama arasında başka bir thread araya girebilir. enum veya static alan bu sorunu dilin kendisine çözdürür.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Singleton', url: 'https://refactoring.guru/design-patterns/singleton' }],
+};
+
+export const adapter: Lesson = {
+  problem: 'Yol hesabı için aldığın kütüphane mesafeyi mil olarak veriyor ve durakları liste olarak istiyor. Uygulaman ise kilometreyle çalışıyor. Çevirme işlemi yakıt hesabında, süre hesabında ve raporda tekrar ediyor; birinde unutulursa sonuç sessizce yanlış çıkıyor.',
+  idea: [
+    'Adapter, elindeki sınıfın arayüzünü ihtiyacın olan arayüze çevirir. Uygulama kendi diliyle yazılmış sözleşmeyi görür, çeviriyi adapter yapar.',
+    'Önce sözleşmeyi uygulamanın ihtiyacına göre yaz: “iki nokta arası kaç kilometre?” Sonra kütüphaneyi bu sözleşmeye uyduran küçük bir sınıf ekle.',
+    'Kütüphane değişirse veya yenisi gelirse yalnızca adapter değişir. Testte de gerçek kütüphane yerine sabit bir mesafe verebilirsin.',
+  ],
+  bad: 'Milden kilometreye çeviri ve kütüphanenin liste biçimi her metotta tekrar ediyor.',
+  good: 'Çeviri tek sınıfta. Trip, mil diye bir şey olduğunu bilmiyor.',
+  avoidWhen: [
+    'İki tarafın kodu da sendeyse araya çevirmen koymak yerine arayüzlerden birini düzelt.',
+    'Kütüphanenin arayüzü ihtiyacına zaten uyuyorsa, yalnızca aktaran bir katman ekleme.',
+  ],
+  quiz: [
+    { question: 'Adapter’ın işi nedir?', options: ['Nesneye yeni davranış eklemek', 'Karmaşık bir alt sistemi tek kapının arkasına almak', 'Var olan bir arayüzü beklenen arayüze çevirmek'], answer: 2, why: 'İlk seçenek Decorator’ı, ikincisi Facade’ı anlatır.' },
+    { question: 'Distances sözleşmesindeki metodun adı ve birimi neye göre seçilmeli?', options: ['Kütüphanenin metoduna göre', 'Uygulamanın ihtiyacına göre', 'Alfabetik sıraya göre'], answer: 1, why: 'Sözleşme kütüphaneye benzerse, kütüphane değiştiğinde uygulama da değişmek zorunda kalır.' },
+    { question: 'Yeni bir harita sağlayıcısına geçiyorsun. Düzeltilmiş kodda ne değişir?', options: ['Yeni bir adapter yazılır ve kurulumda o verilir', 'Trip içindeki bütün hesaplar', 'Distances sözleşmesi'], answer: 0, why: 'Trip yalnızca sözleşmeyi bildiği için sağlayıcının değiştiğinden haberi olmaz.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Adapter', url: 'https://refactoring.guru/design-patterns/adapter' }],
+};
+
+export const decorator: Lesson = {
+  problem: 'Fiyat listen önce önbellek, sonra kayıt özelliği kazandı. Her biri constructor’a bir bayrak, price metoduna birkaç dal ekledi. Şimdi yeniden deneme ve süre ölçümü isteniyor; fiyatı bulan tek satır, kendisiyle ilgisi olmayan kodun içinde kayboldu.',
+  idea: [
+    'Decorator, bir nesneyi aynı sözleşmeyi sağlayan başka bir nesneyle sarar. Saran nesne işi içeridekine bırakır, öncesinde veya sonrasında kendi işini yapar.',
+    'Sözleşme aynı kaldığı için sarmalar üst üste konabilir ve kullanan taraf farkı görmez. Hangi özelliklerin açık olduğuna nesneyi kuran kod karar verir.',
+    'Sıra sonucu değiştirir. Kayıt dıştaysa her istek yazılır, önbellek dıştaysa yalnızca önbellekte bulunmayanlar yazılır.',
+    'Fonksiyonları sarabilen dillerde sınıf gerekmez. Python’un @ yazımı da tam olarak bunu yapar.',
+  ],
+  bad: 'Üç ayrı iş tek metotta. Her yeni özellik bir bayrak ve yeni dallar demek.',
+  good: 'Her özellik kendi sarmalayıcısında. İstediğini, istediğin sırayla takarsın.',
+  avoidWhen: [
+    'Ek davranış her zaman gerekiyorsa ve hiç değişmiyorsa doğrudan metodun içine yazmak daha açıktır.',
+    'Sarmalar birbirinin ayrıntısını bilmek zorunda kalıyorsa ayrılık gerçek değildir.',
+    'Beş altı kat sarma hata ayıklamayı zorlaştırır. Katman sayısını az tut.',
+  ],
+  quiz: [
+    { question: 'Decorator’ın sardığı nesneyle aynı sözleşmeyi sağlaması neden önemli?', options: ['Kullanan kod sarılı olanla olmayanı ayırt etmeden çalışabilsin diye', 'Daha az bellek kullansın diye', 'Alt sınıf yazılamasın diye'], answer: 0, why: 'Sarmaların üst üste konabilmesi de aynı sözleşmeden gelir.' },
+    { question: 'LoggedPrices(CachedPrices(PriceList)) sırasında aynı ürün iki kez soruluyor. Kaç kayıt yazılır?', options: ['Bir, çünkü ikincisi önbellekten gelir', 'İki, çünkü kayıt en dışta', 'Hiç'], answer: 1, why: 'Her istek önce kaydı görür. Yalnızca gerçek sorguları kaydetmek istersen kaydı önbelleğin içine al.' },
+    { question: 'Decorator ile Adapter arasındaki temel fark nedir?', options: ['Decorator yalnızca Python’da vardır', 'Fark yoktur', 'Decorator arayüzü korur ve davranış ekler, Adapter arayüzü değiştirir'], answer: 2, why: 'İkisi de bir nesneyi sarar ama amaçları farklıdır.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Decorator', url: 'https://refactoring.guru/design-patterns/decorator' }],
+};

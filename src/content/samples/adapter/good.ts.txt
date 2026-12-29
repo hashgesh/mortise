@@ -1,0 +1,21 @@
+// Dış kütüphane, değiştiremiyoruz
+class MileRouter {
+  routeMiles(stops: string[]) { return 62; }
+}
+
+// Uygulamanın kendi diliyle yazılmış sözleşme
+interface Distances { km(from: string, to: string): number }
+
+// Adapter: çeviri yalnızca burada
+const fromMiles = (router: MileRouter): Distances => ({
+  km: (from, to) => router.routeMiles([from, to]) * 1.609,
+});
+
+class Trip {
+  constructor(private distances: Distances) {}
+
+  fuelLiters(from: string, to: string) { return this.distances.km(from, to) * 0.07; }
+  hours(from: string, to: string) { return this.distances.km(from, to) / 90; }
+}
+
+const trip = new Trip(fromMiles(new MileRouter()));

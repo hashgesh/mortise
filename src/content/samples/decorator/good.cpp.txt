@@ -1,0 +1,43 @@
+#include <iostream>
+#include <map>
+#include <memory>
+#include <string>
+
+struct Prices {
+    virtual ~Prices() = default;
+    virtual double price(const std::string& sku) = 0;
+};
+
+struct PriceList : Prices {
+    double price(const std::string& sku) override { return sku.size() * 10.0; } // yavaş sorgunun yerine
+};
+
+// Aynı sözleşmeyi sağlar ve içindekini sarar
+class CachedPrices : public Prices {
+    std::unique_ptr<Prices> inner;
+    std::map<std::string, double> cache;
+
+public:
+    explicit CachedPrices(std::unique_ptr<Prices> p) : inner(std::move(p)) {}
+
+    double price(const std::string& sku) override {
+        const auto known = cache.find(sku);
+        return known != cache.end() ? known->second : cache[sku] = inner->price(sku);
+    }
+};
+
+class LoggedPrices : public Prices {
+    std::unique_ptr<Prices> inner;
+
+public:
+    explicit LoggedPrices(std::unique_ptr<Prices> p) : inner(std::move(p)) {}
+
+    double price(const std::string& sku) override {
+        std::cout << "price " << sku << "\n";
+        return inner->price(sku);
+    }
+};
+
+// Sıra önemli: burada önbellekten gelenler de kaydedilir
+auto prices = std::make_unique<LoggedPrices>(
+    std::make_unique<CachedPrices>(std::make_unique<PriceList>()));

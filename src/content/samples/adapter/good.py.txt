@@ -1,0 +1,35 @@
+from typing import Protocol
+
+
+# Dış kütüphane, değiştiremiyoruz
+class MileRouter:
+    def route_miles(self, stops: list[str]) -> float:
+        return 62.0
+
+
+# Uygulamanın kendi diliyle yazılmış sözleşme
+class Distances(Protocol):
+    def km(self, start: str, end: str) -> float: ...
+
+
+# Adapter: çeviri yalnızca burada
+class MileRouterAdapter:
+    def __init__(self, router: MileRouter):
+        self.router = router
+
+    def km(self, start: str, end: str) -> float:
+        return self.router.route_miles([start, end]) * 1.609
+
+
+class Trip:
+    def __init__(self, distances: Distances):
+        self.distances = distances
+
+    def fuel_liters(self, start: str, end: str) -> float:
+        return self.distances.km(start, end) * 0.07
+
+    def hours(self, start: str, end: str) -> float:
+        return self.distances.km(start, end) / 90
+
+
+trip = Trip(MileRouterAdapter(MileRouter()))

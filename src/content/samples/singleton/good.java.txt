@@ -1,0 +1,19 @@
+record Settings(double taxRate) {}
+
+class Invoice {
+    private final Settings settings;
+
+    // Bağımlılık açıkça isteniyor, test kendi ayarını verebilir
+    Invoice(Settings settings) { this.settings = settings; }
+
+    double total(double net) { return net * (1 + settings.taxRate()); }
+}
+
+class App {
+    // Tek nesne: uygulama başlarken bir kez kurulur
+    public static void main(String[] args) {
+        Settings settings = new Settings(0.20);
+        Invoice invoice = new Invoice(settings);
+        System.out.println(invoice.total(100));
+    }
+}

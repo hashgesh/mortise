@@ -1,0 +1,31 @@
+#include <stdexcept>
+#include <string>
+
+class FlightSearch {
+    std::string from, to;
+    int adults = 1;
+    bool directOnly = false;
+
+    FlightSearch(std::string f, std::string t) : from(std::move(f)), to(std::move(t)) {}
+
+public:
+    class Builder;
+};
+
+class FlightSearch::Builder {
+    FlightSearch search;
+
+public:
+    Builder(std::string from, std::string to) : search(std::move(from), std::move(to)) {}
+
+    Builder& adults(int count) { search.adults = count; return *this; }
+    Builder& directOnly() { search.directOnly = true; return *this; }
+
+    FlightSearch build() const {
+        // Kurallar tek yerde, yarım nesne dışarı çıkmaz
+        if (search.adults < 1) throw std::logic_error("En az bir yetişkin gerekli");
+        return search;
+    }
+};
+
+const FlightSearch search = FlightSearch::Builder("IST", "BER").adults(2).directOnly().build();

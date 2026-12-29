@@ -1,0 +1,16 @@
+package flights
+
+type Search struct {
+	From, To         string
+	Adults, Children int
+	DirectOnly       bool
+	Refundable       bool
+	MaxPrice         int
+}
+
+func NewSearch(from, to string, adults, children int, directOnly, refundable bool, maxPrice int) Search {
+	return Search{from, to, adults, children, directOnly, refundable, maxPrice}
+}
+
+// Hangi true neyi açıyor?
+var search = NewSearch("IST", "BER", 2, 0, true, false, 0)

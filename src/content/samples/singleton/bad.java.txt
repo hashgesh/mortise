@@ -1,0 +1,17 @@
+class Settings {
+    private static Settings instance;
+    double taxRate = 0.20;
+
+    private Settings() {}
+
+    // İki thread aynı anda gelirse iki nesne oluşabilir
+    static Settings getInstance() {
+        if (instance == null) instance = new Settings();
+        return instance;
+    }
+}
+
+class Invoice {
+    // Bağımlılık imzada görünmüyor
+    double total(double net) { return net * (1 + Settings.getInstance().taxRate); }
+}

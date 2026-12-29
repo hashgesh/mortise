@@ -1,0 +1,16 @@
+class Settings
+{
+    private static Settings? instance;
+    public double TaxRate { get; set; } = 0.20;
+
+    private Settings() { }
+
+    // İki thread aynı anda gelirse iki nesne oluşabilir
+    public static Settings Instance => instance ??= new Settings();
+}
+
+class Invoice
+{
+    // Bağımlılık imzada görünmüyor
+    public double Total(double net) => net * (1 + Settings.Instance.TaxRate);
+}

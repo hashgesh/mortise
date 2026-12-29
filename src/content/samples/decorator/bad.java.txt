@@ -1,0 +1,21 @@
+import java.util.HashMap;
+import java.util.Map;
+
+class PriceList {
+    private final boolean useCache, useLog;
+    private final Map<String, Double> cache = new HashMap<>();
+
+    PriceList(boolean useCache, boolean useLog) {
+        this.useCache = useCache;
+        this.useLog = useLog;
+    }
+
+    // Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
+    double price(String sku) {
+        if (useLog) System.out.println("price " + sku);
+        if (useCache && cache.containsKey(sku)) return cache.get(sku);
+        double price = sku.length() * 10; // yavaş sorgunun yerine
+        if (useCache) cache.put(sku, price);
+        return price;
+    }
+}

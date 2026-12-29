@@ -1,0 +1,16 @@
+# Dış kütüphane, değiştiremiyoruz
+class MileRouter:
+    def route_miles(self, stops: list[str]) -> float:
+        return 62.0
+
+
+class Trip:
+    def __init__(self):
+        self.router = MileRouter()
+
+    # Mil bilgisi ve liste biçimi iş koduna sızıyor
+    def fuel_liters(self, start: str, end: str) -> float:
+        return self.router.route_miles([start, end]) * 1.609 * 0.07
+
+    def hours(self, start: str, end: str) -> float:
+        return self.router.route_miles([start, end]) * 1.609 / 90

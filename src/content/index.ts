@@ -4,10 +4,44 @@ import { observerExercise, strategyExercise } from './exercises';
 import * as lessons from './lessons';
 import * as english from './lessons.en';
 import { ocp } from './ocp';
-import type { Topic, Track } from './types';
+import type { Group, Topic, Track } from './types';
 
 const topic = (id: string, short: string, name: string, summary: string, lesson?: Topic['lesson'], exercise?: Topic['exercise']): Topic =>
   ({ id, short, name, summary, lesson, exercise });
+
+const patternGroups: Group[] = [
+  {
+    id: 'creational',
+    name: 'Creational',
+    summary: 'Nesnelerin nasıl oluşturulduğuyla ilgilenir.',
+    topics: [
+      topic('factory-method', 'Factory Method', 'Factory Method', 'Nesne kurmayı ortak akışın alt sınıflarına bırakmak.', lessons.factoryMethod),
+      topic('builder', 'Builder', 'Builder', 'Çok seçenekli nesneleri adlandırılmış adımlarla kurmak.', lessons.builder),
+      topic('singleton', 'Singleton', 'Singleton', 'Tek nesne tutmak ve bunun bedeli.', lessons.singleton),
+    ],
+    upcoming: ['Abstract Factory', 'Prototype'],
+  },
+  {
+    id: 'structural',
+    name: 'Structural',
+    summary: 'Sınıf ve nesnelerin nasıl bir araya getirildiğiyle ilgilenir.',
+    topics: [
+      topic('adapter', 'Adapter', 'Adapter', 'Bir arayüzü ihtiyacın olana çevirmek.', lessons.adapter),
+      topic('decorator', 'Decorator', 'Decorator', 'Nesneyi değiştirmeden, sararak davranış eklemek.', lessons.decorator),
+    ],
+    upcoming: ['Bridge', 'Composite', 'Facade', 'Flyweight', 'Proxy'],
+  },
+  {
+    id: 'behavioral',
+    name: 'Behavioral',
+    summary: 'Nesnelerin nasıl haberleştiği ve işi nasıl paylaştığıyla ilgilenir.',
+    topics: [
+      topic('strategy', 'Strategy', 'Strategy', 'Kuralları birbirinin yerine takılabilir yapmak.', lessons.strategy, strategyExercise),
+      topic('observer', 'Observer', 'Observer', 'Bir olayı, dinleyenleri tanımadan duyurmak.', lessons.observer, observerExercise),
+    ],
+    upcoming: ['Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'State', 'Template Method', 'Visitor'],
+  },
+];
 
 const turkish: Track[] = [
   {
@@ -27,15 +61,9 @@ const turkish: Track[] = [
     id: 'patterns',
     name: 'Design patternler',
     summary: 'Tekrar eden tasarım sorunlarının bilinen çözümleri.',
-    topics: [
-      topic('strategy', 'Strategy', 'Strategy', 'Kuralları birbirinin yerine takılabilir yapmak.', lessons.strategy, strategyExercise),
-      topic('observer', 'Observer', 'Observer', 'Bir olayı, dinleyenleri tanımadan duyurmak.', lessons.observer, observerExercise),
-    ],
-    upcoming: [
-      'Factory Method', 'Abstract Factory', 'Builder', 'Prototype', 'Singleton', 'Adapter', 'Bridge', 'Composite', 'Decorator',
-      'Facade', 'Flyweight', 'Proxy', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento',
-      'State', 'Template Method', 'Visitor',
-    ],
+    topics: patternGroups.flatMap((g) => g.topics),
+    upcoming: [],
+    groups: patternGroups,
   },
   {
     id: 'antipatterns',
@@ -57,23 +85,28 @@ const englishTracks: Record<string, Partial<Track>> = {
     upcoming: ['Spaghetti Code', 'Golden Hammer', 'Lava Flow', 'Copy-Paste Programming', 'Singleton addiction', 'Premature Optimization', 'Anemic Domain Model', 'Magic Numbers'],
   },
 };
+const englishGroups: Record<string, string> = {
+  creational: 'Deals with how objects are created.',
+  structural: 'Deals with how classes and objects are put together.',
+  behavioral: 'Deals with how objects communicate and share work.',
+};
 const englishLessons: Record<string, Topic['lesson']> = {
   srp: english.srp, ocp: english.ocp, lsp: english.lsp, isp: english.isp, dip: english.dip,
+  'factory-method': english.factoryMethod, builder: english.builder, singleton: english.singleton,
+  adapter: english.adapter, decorator: english.decorator,
   strategy: english.strategy, observer: english.observer, 'god-object': english.godObject,
 };
 
+const toEnglishTopic = (t: Topic): Topic => ({
+  ...t, summary: english.summaries[t.id], lesson: englishLessons[t.id], exercise: englishExercises[t.id],
+});
+
 export const tracks: Record<Locale, Track[]> = {
   tr: turkish,
-  en: turkish.map((track) => ({
-    ...track,
-    ...englishTracks[track.id],
-    topics: track.topics.map((t) => ({
-      ...t,
-      summary: english.summaries[t.id],
-      lesson: englishLessons[t.id],
-      exercise: englishExercises[t.id],
-    })),
-  })),
+  en: turkish.map((track) => {
+    const groups = track.groups?.map((g) => ({ ...g, summary: englishGroups[g.id], topics: g.topics.map(toEnglishTopic) }));
+    return { ...track, ...englishTracks[track.id], groups, topics: groups?.flatMap((g) => g.topics) ?? track.topics.map(toEnglishTopic) };
+  }),
 };
 
 export const topicById = (id: string, locale: Locale) => tracks[locale].flatMap((t) => t.topics).find((t) => t.id === id);

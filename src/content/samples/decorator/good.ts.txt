@@ -1,0 +1,21 @@
+type Price = (sku: string) => number;
+
+const listPrice: Price = (sku) => sku.length * 10; // yavaş sorgunun yerine
+
+// Aynı sözleşmeyi sağlar ve içindekini sarar
+const cached = (inner: Price): Price => {
+  const cache = new Map<string, number>();
+  return (sku) => {
+    const price = cache.get(sku) ?? inner(sku);
+    cache.set(sku, price);
+    return price;
+  };
+};
+
+const logged = (inner: Price): Price => (sku) => {
+  console.log('price', sku);
+  return inner(sku);
+};
+
+// Sıra önemli: burada önbellekten gelenler de kaydedilir
+const price = logged(cached(listPrice));

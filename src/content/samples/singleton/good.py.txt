@@ -1,0 +1,20 @@
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Settings:
+    tax_rate: float
+
+
+class Invoice:
+    # Bağımlılık açıkça isteniyor, test kendi ayarını verebilir
+    def __init__(self, settings: Settings):
+        self.settings = settings
+
+    def total(self, net: float) -> float:
+        return net * (1 + self.settings.tax_rate)
+
+
+# Tek nesne: uygulama başlarken bir kez kurulur
+settings = Settings(tax_rate=0.20)
+invoice = Invoice(settings)

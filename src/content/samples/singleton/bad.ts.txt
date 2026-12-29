@@ -1,0 +1,20 @@
+class Settings {
+  private static instance?: Settings;
+  taxRate = 0.2;
+
+  private constructor() {}
+
+  static getInstance() {
+    return (Settings.instance ??= new Settings());
+  }
+}
+
+class Invoice {
+  // Bağımlılık imzada görünmüyor
+  total(net: number) {
+    return net * (1 + Settings.getInstance().taxRate);
+  }
+}
+
+// Bir test bunu yaparsa sonraki bütün testler etkilenir
+Settings.getInstance().taxRate = 0;

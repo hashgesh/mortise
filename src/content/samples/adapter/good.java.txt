@@ -1,0 +1,29 @@
+// Dış kütüphane, değiştiremiyoruz
+class MileRouter {
+    double routeMiles(String[] stops) { return 62.0; }
+}
+
+// Uygulamanın kendi diliyle yazılmış sözleşme
+interface Distances {
+    double km(String from, String to);
+}
+
+// Adapter: çeviri yalnızca burada
+class MileRouterAdapter implements Distances {
+    private final MileRouter router;
+
+    MileRouterAdapter(MileRouter router) { this.router = router; }
+
+    public double km(String from, String to) {
+        return router.routeMiles(new String[] {from, to}) * 1.609;
+    }
+}
+
+class Trip {
+    private final Distances distances;
+
+    Trip(Distances distances) { this.distances = distances; }
+
+    double fuelLiters(String from, String to) { return distances.km(from, to) * 0.07; }
+    double hours(String from, String to) { return distances.km(from, to) / 90; }
+}

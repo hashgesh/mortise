@@ -1,0 +1,14 @@
+class PriceList(bool useCache, bool useLog)
+{
+    private readonly Dictionary<string, double> cache = new();
+
+    // Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
+    public double Price(string sku)
+    {
+        if (useLog) Console.WriteLine($"price {sku}");
+        if (useCache && cache.TryGetValue(sku, out var known)) return known;
+        double price = sku.Length * 10; // yavaş sorgunun yerine
+        if (useCache) cache[sku] = price;
+        return price;
+    }
+}
