@@ -1,0 +1,13 @@
+class Report(string format)
+{
+    // Biçim iki ayrı yerde seçiliyor, biri unutulursa parçalar karışır
+    string Heading(string text) =>
+        format == "html" ? $"<h1>{text}</h1>\n" : $"# {text}\n";
+
+    string Bullets(string[] items) =>
+        format == "html"
+            ? "<ul>" + string.Concat(items.Select(i => $"<li>{i}</li>")) + "</ul>"
+            : string.Join("\n", items.Select(i => $"- {i}"));
+
+    public string Render(string title, string[] items) => Heading(title) + Bullets(items);
+}

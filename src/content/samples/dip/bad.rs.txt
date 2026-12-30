@@ -1,0 +1,19 @@
+struct CityMap;
+
+impl CityMap {
+    fn minutes(&self, _from: &str, _to: &str) -> u32 {
+        /* Harita servisine bağlanır */
+        3
+    }
+}
+
+struct TaxiApp {
+    // Ana iş tek bir haritaya bağlı: servis çökerse uygulama da durur
+    map: CityMap,
+}
+
+impl TaxiApp {
+    fn call(&self, from: &str, to: &str) -> String {
+        format!("Taksi yolda, {} dakika", self.map.minutes(from, to))
+    }
+}

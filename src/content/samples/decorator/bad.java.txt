@@ -1,21 +1,32 @@
-import java.util.HashMap;
-import java.util.Map;
+class Photo {
+    String draw() { return "fotoğraf"; }
+}
 
-class PriceList {
-    private final boolean useCache, useLog;
-    private final Map<String, Double> cache = new HashMap<>();
+class GrayPhoto extends Photo {
+    String draw() { return super.draw() + " + siyah beyaz"; }
+}
 
-    PriceList(boolean useCache, boolean useLog) {
-        this.useCache = useCache;
-        this.useLog = useLog;
-    }
+class FramedPhoto extends Photo {
+    String draw() { return super.draw() + " + çerçeve"; }
+}
 
-    // Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
-    double price(String sku) {
-        if (useLog) System.out.println("price " + sku);
-        if (useCache && cache.containsKey(sku)) return cache.get(sku);
-        double price = sku.length() * 10; // yavaş sorgunun yerine
-        if (useCache) cache.put(sku, price);
-        return price;
-    }
+class DatedPhoto extends Photo {
+    String draw() { return super.draw() + " + tarih"; }
+}
+
+// Her birleşim için ayrı bir sınıf gerekiyor
+class GrayFramed extends GrayPhoto {
+    String draw() { return super.draw() + " + çerçeve"; }
+}
+
+class GrayDated extends GrayPhoto {
+    String draw() { return super.draw() + " + tarih"; }
+}
+
+class FramedDated extends FramedPhoto {
+    String draw() { return super.draw() + " + tarih"; }
+}
+
+class GrayFramedDated extends GrayFramed {
+    String draw() { return super.draw() + " + tarih"; }
 }

@@ -1,0 +1,24 @@
+struct Report {
+    format: String,
+}
+
+impl Report {
+    // Biçim iki ayrı yerde seçiliyor, biri unutulursa parçalar karışır
+    fn heading(&self, text: &str) -> String {
+        if self.format == "html" {
+            return format!("<h1>{text}</h1>\n");
+        }
+        format!("# {text}\n")
+    }
+
+    fn bullets(&self, items: &[&str]) -> String {
+        if self.format == "html" {
+            return format!("<ul><li>{}</li></ul>", items.join("</li><li>"));
+        }
+        format!("- {}", items.join("\n- "))
+    }
+
+    fn render(&self, title: &str, items: &[&str]) -> String {
+        self.heading(title) + &self.bullets(items)
+    }
+}

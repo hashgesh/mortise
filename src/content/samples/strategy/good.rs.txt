@@ -1,0 +1,27 @@
+// Tek metotluk strategy için bir fonksiyon tipi yeterli
+type Tariff = Box<dyn Fn(u32) -> f64>;
+
+fn hourly(hours: u32) -> f64 {
+    f64::from(hours) * 50.0
+}
+
+fn daily(hours: u32) -> f64 {
+    (f64::from(hours) / 24.0).ceil() * 300.0
+}
+
+// Kural çalışma anında değişebilir
+struct ParkingLot {
+    tariff: Tariff,
+}
+
+impl ParkingLot {
+    fn fee(&self, hours: u32) -> f64 {
+        (self.tariff)(hours)
+    }
+}
+
+fn demo() -> f64 {
+    let mut lot = ParkingLot { tariff: Box::new(hourly) };
+    lot.tariff = Box::new(daily);
+    lot.fee(30)
+}

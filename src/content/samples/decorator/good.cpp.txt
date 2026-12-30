@@ -1,43 +1,40 @@
-#include <iostream>
-#include <map>
 #include <memory>
 #include <string>
 
-struct Prices {
-    virtual ~Prices() = default;
-    virtual double price(const std::string& sku) = 0;
+struct Picture {
+    virtual ~Picture() = default;
+    virtual std::string draw() const = 0;
 };
 
-struct PriceList : Prices {
-    double price(const std::string& sku) override { return sku.size() * 10.0; } // yavaş sorgunun yerine
+struct Photo : Picture {
+    std::string draw() const override { return "fotoğraf"; }
 };
 
 // Aynı sözleşmeyi sağlar ve içindekini sarar
-class CachedPrices : public Prices {
-    std::unique_ptr<Prices> inner;
-    std::map<std::string, double> cache;
+class Gray : public Picture {
+    std::unique_ptr<Picture> inner;
 
 public:
-    explicit CachedPrices(std::unique_ptr<Prices> p) : inner(std::move(p)) {}
-
-    double price(const std::string& sku) override {
-        const auto known = cache.find(sku);
-        return known != cache.end() ? known->second : cache[sku] = inner->price(sku);
-    }
+    explicit Gray(std::unique_ptr<Picture> p) : inner(std::move(p)) {}
+    std::string draw() const override { return inner->draw() + " + siyah beyaz"; }
 };
 
-class LoggedPrices : public Prices {
-    std::unique_ptr<Prices> inner;
+class Framed : public Picture {
+    std::unique_ptr<Picture> inner;
 
 public:
-    explicit LoggedPrices(std::unique_ptr<Prices> p) : inner(std::move(p)) {}
-
-    double price(const std::string& sku) override {
-        std::cout << "price " << sku << "\n";
-        return inner->price(sku);
-    }
+    explicit Framed(std::unique_ptr<Picture> p) : inner(std::move(p)) {}
+    std::string draw() const override { return inner->draw() + " + çerçeve"; }
 };
 
-// Sıra önemli: burada önbellekten gelenler de kaydedilir
-auto prices = std::make_unique<LoggedPrices>(
-    std::make_unique<CachedPrices>(std::make_unique<PriceList>()));
+class Dated : public Picture {
+    std::unique_ptr<Picture> inner;
+
+public:
+    explicit Dated(std::unique_ptr<Picture> p) : inner(std::move(p)) {}
+    std::string draw() const override { return inner->draw() + " + tarih"; }
+};
+
+// Sıra önemli: Gray en dışta olsaydı çerçeve de grileşirdi
+std::unique_ptr<Picture> picture = std::make_unique<Dated>(
+    std::make_unique<Framed>(std::make_unique<Gray>(std::make_unique<Photo>())));

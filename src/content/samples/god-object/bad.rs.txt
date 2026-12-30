@@ -1,0 +1,32 @@
+use std::collections::HashMap;
+
+struct Manager {
+    users: HashMap<String, String>,
+    cart: HashMap<String, f64>,
+    current_user: String,
+}
+
+impl Manager {
+    fn login(&mut self, name: &str) -> Result<(), String> {
+        if !self.users.contains_key(name) {
+            return Err("kullanıcı yok".into());
+        }
+        self.current_user = name.into();
+        Ok(())
+    }
+
+    fn add_to_cart(&mut self, item: &str, price: f64) {
+        self.cart.insert(item.into(), price);
+    }
+
+    fn total(&self) -> f64 {
+        self.cart.values().sum()
+    }
+
+    fn checkout(&mut self) {
+        println!("{:?} {}", self.users.get(&self.current_user), self.total());
+        self.cart.clear();
+    }
+
+    // ... stok, kupon, rapor, ayarlar
+}

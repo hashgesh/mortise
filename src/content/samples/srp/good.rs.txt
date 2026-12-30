@@ -1,0 +1,23 @@
+trait Card {
+    fn charge(&mut self, amount: f64);
+}
+
+// Hesap: fişin diline bakmaz
+struct Bill {
+    prices: Vec<f64>,
+}
+
+impl Bill {
+    fn total(&self) -> f64 {
+        self.prices.iter().sum()
+    }
+}
+
+// Görünüm: fişin dili burada değişir, para değişmez
+fn print(bill: &Bill) -> Vec<String> {
+    bill.prices.iter().map(|price| format!("{price:.2}")).collect()
+}
+
+fn pay(bill: &Bill, card: &mut dyn Card) {
+    card.charge(bill.total());
+}

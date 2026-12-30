@@ -1,0 +1,14 @@
+struct ParkingLot {
+    tariff: String,
+}
+
+impl ParkingLot {
+    fn fee(&self, hours: u32) -> Result<f64, String> {
+        match self.tariff.as_str() {
+            "saatlik" => Ok(f64::from(hours) * 50.0),
+            "gunluk" => Ok((f64::from(hours) / 24.0).ceil() * 300.0),
+            "abone" => Ok(0.0),
+            _ => Err("bilinmeyen tarife".into()),
+        }
+    }
+}

@@ -1,0 +1,33 @@
+class TextSlide:
+    def __init__(self, title: str, lines: list[str]):
+        self.title = title
+        self.lines = lines
+
+
+class ImageSlide:
+    def __init__(self, title: str, file: str, zoom: int = 100):
+        self.title = title
+        self.file = file
+        self.zoom = zoom
+
+
+class Deck:
+    def __init__(self):
+        self.slides = []
+
+    def duplicate(self, index: int) -> None:
+        source = self.slides[index]
+        # Her yeni slayt türü buraya bir dal daha ekler
+        if isinstance(source, TextSlide):
+            # Liste paylaşılıyor: kopyayı düzenlemek aslını da değiştirir
+            copy = TextSlide(source.title, source.lines)
+        else:
+            copy = ImageSlide(source.title, source.file, source.zoom)
+        self.slides.insert(index + 1, copy)
+
+
+deck = Deck()
+deck.slides.append(TextSlide("Agenda", ["Intro"]))
+deck.duplicate(0)
+deck.slides[1].lines.append("Demo")
+assert deck.slides[0].lines == ["Intro", "Demo"]

@@ -4,9 +4,10 @@ import csharp from 'highlight.js/lib/languages/csharp';
 import go from 'highlight.js/lib/languages/go';
 import java from 'highlight.js/lib/languages/java';
 import python from 'highlight.js/lib/languages/python';
+import rust from 'highlight.js/lib/languages/rust';
 import typescript from 'highlight.js/lib/languages/typescript';
 
-Object.entries({ cpp, csharp, go, java, python, typescript }).forEach(([name, language]) => hljs.registerLanguage(name, language));
+Object.entries({ cpp, csharp, go, java, python, rust, typescript }).forEach(([name, language]) => hljs.registerLanguage(name, language));
 
 /** Highlights the code and splits it into lines. Tags still open at the end of a line are reopened on the next one. */
 export function highlightLines(code: string, language: string): string[] {

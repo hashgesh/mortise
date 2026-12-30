@@ -1,0 +1,28 @@
+package deck
+
+import "slices"
+
+type TextSlide struct {
+	Title string
+	Lines []string
+}
+
+type ImageSlide struct {
+	Title, File string
+	Zoom        int
+}
+
+type Deck struct{ Slides []any }
+
+func (d *Deck) Duplicate(index int) {
+	var duplicate any
+	// Her yeni slayt türü buraya bir dal daha ekler
+	switch s := d.Slides[index].(type) {
+	case *TextSlide:
+		// Liste paylaşılıyor: kopyayı düzenlemek aslını da değiştirir
+		duplicate = &TextSlide{Title: s.Title, Lines: s.Lines}
+	case *ImageSlide:
+		duplicate = &ImageSlide{Title: s.Title, File: s.File, Zoom: s.Zoom}
+	}
+	d.Slides = slices.Insert(d.Slides, index+1, duplicate)
+}

@@ -1,0 +1,33 @@
+// Arayüz, taksi uygulamasının ihtiyacına göre yazılır
+trait Maps {
+    fn minutes(&self, from: &str, to: &str) -> u32;
+}
+
+struct TaxiApp {
+    map: Box<dyn Maps>,
+}
+
+impl TaxiApp {
+    fn call(&self, from: &str, to: &str) -> String {
+        format!("Taksi yolda, {} dakika", self.map.minutes(from, to))
+    }
+}
+
+struct CityMap;
+
+impl Maps for CityMap {
+    fn minutes(&self, _from: &str, _to: &str) -> u32 {
+        /* Harita servisine bağlanır */
+        3
+    }
+}
+
+// CityMap çökerse TaxiApp'e bu verilir, TaxiApp değişmez
+struct BackupMap;
+
+impl Maps for BackupMap {
+    fn minutes(&self, _from: &str, _to: &str) -> u32 {
+        /* Yedek servise bağlanır */
+        3
+    }
+}

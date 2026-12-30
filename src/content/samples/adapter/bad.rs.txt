@@ -1,0 +1,21 @@
+// Dış kütüphane, değiştiremiyoruz
+struct MileRouter;
+
+impl MileRouter {
+    fn route_miles(&self, _stops: &[&str]) -> f64 { 62.0 }
+}
+
+struct Trip {
+    router: MileRouter,
+}
+
+// Mil bilgisi ve slice biçimi iş koduna sızıyor
+impl Trip {
+    fn fuel_liters(&self, from: &str, to: &str) -> f64 {
+        self.router.route_miles(&[from, to]) * 1.609 * 0.07
+    }
+
+    fn hours(&self, from: &str, to: &str) -> f64 {
+        self.router.route_miles(&[from, to]) * 1.609 / 90.0
+    }
+}

@@ -1,0 +1,21 @@
+abstract class Slide { public string Title = ""; }
+class TextSlide : Slide { public List<string> Lines = []; }
+class ImageSlide : Slide { public string File = ""; public int Zoom = 100; }
+
+class Deck
+{
+    public List<Slide> Slides { get; } = [];
+
+    public void Duplicate(int index)
+    {
+        // Her yeni slayt türü buraya bir dal daha ekler
+        Slide copy = Slides[index] switch
+        {
+            // Liste paylaşılıyor: kopyayı düzenlemek aslını da değiştirir
+            TextSlide t => new TextSlide { Title = t.Title, Lines = t.Lines },
+            ImageSlide i => new ImageSlide { Title = i.Title, File = i.File, Zoom = i.Zoom },
+            _ => throw new NotSupportedException(),
+        };
+        Slides.Insert(index + 1, copy);
+    }
+}

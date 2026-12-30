@@ -1,0 +1,40 @@
+struct FlightSearch {
+    from: String,
+    to: String,
+    adults: u32,
+    direct_only: bool,
+}
+
+impl FlightSearch {
+    fn between(from: &str, to: &str) -> Builder {
+        Builder { search: Self { from: from.into(), to: to.into(), adults: 1, direct_only: false } }
+    }
+}
+
+struct Builder {
+    search: FlightSearch,
+}
+
+impl Builder {
+    fn adults(mut self, count: u32) -> Self {
+        self.search.adults = count;
+        self
+    }
+
+    fn direct_only(mut self) -> Self {
+        self.search.direct_only = true;
+        self
+    }
+
+    // Kurallar tek yerde, yarım nesne dışarı çıkmaz
+    fn build(self) -> Result<FlightSearch, String> {
+        if self.search.adults < 1 {
+            return Err("en az bir yetişkin gerekli".into());
+        }
+        Ok(self.search)
+    }
+}
+
+fn demo() -> Result<FlightSearch, String> {
+    FlightSearch::between("IST", "BER").adults(2).direct_only().build()
+}

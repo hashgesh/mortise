@@ -1,0 +1,42 @@
+interface IHeading { string Render(string text); }
+interface IBullets { string Render(string[] items); }
+
+// Abstract factory: birbirine uyan parçaları birlikte verir
+interface IParts
+{
+    IHeading CreateHeading();
+    IBullets CreateBullets();
+}
+
+class HtmlHeading : IHeading { public string Render(string text) => $"<h1>{text}</h1>\n"; }
+class HtmlBullets : IBullets
+{
+    public string Render(string[] items) => "<ul>" + string.Concat(items.Select(i => $"<li>{i}</li>")) + "</ul>";
+}
+
+class MarkdownHeading : IHeading { public string Render(string text) => $"# {text}\n"; }
+class MarkdownBullets : IBullets
+{
+    public string Render(string[] items) => string.Join("\n", items.Select(i => $"- {i}"));
+}
+
+class HtmlParts : IParts
+{
+    public IHeading CreateHeading() => new HtmlHeading();
+    public IBullets CreateBullets() => new HtmlBullets();
+}
+
+class MarkdownParts : IParts
+{
+    public IHeading CreateHeading() => new MarkdownHeading();
+    public IBullets CreateBullets() => new MarkdownBullets();
+}
+
+// Report hangi biçimle çalıştığını bilmiyor
+class Report(IParts parts)
+{
+    readonly IHeading heading = parts.CreateHeading();
+    readonly IBullets bullets = parts.CreateBullets();
+
+    public string Render(string title, string[] items) => heading.Render(title) + bullets.Render(items);
+}

@@ -1,0 +1,10 @@
+// Her yeni yöntemde bu fonksiyon açılır, kart ve havale de risk alır
+fn pay(method: &str, amount: f64) -> Result<(), String> {
+    match method {
+        "card" => println!("Kart: {amount} TL"),
+        "transfer" => println!("Havale: {amount} TL"),
+        "qr" => println!("QR kod: {amount} TL"),
+        _ => return Err("bilinmeyen ödeme yöntemi".into()),
+    }
+    Ok(())
+}

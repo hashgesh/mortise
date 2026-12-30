@@ -1,0 +1,29 @@
+trait Picture {
+    fn draw(&self) -> String;
+}
+
+struct Photo;
+impl Picture for Photo {
+    fn draw(&self) -> String { "fotoğraf".into() }
+}
+
+// Aynı sözleşmeyi sağlar ve içindekini sarar
+struct Gray<P: Picture>(P);
+impl<P: Picture> Picture for Gray<P> {
+    fn draw(&self) -> String { self.0.draw() + " + siyah beyaz" }
+}
+
+struct Framed<P: Picture>(P);
+impl<P: Picture> Picture for Framed<P> {
+    fn draw(&self) -> String { self.0.draw() + " + çerçeve" }
+}
+
+struct Dated<P: Picture>(P);
+impl<P: Picture> Picture for Dated<P> {
+    fn draw(&self) -> String { self.0.draw() + " + tarih" }
+}
+
+fn demo() -> impl Picture {
+    // Sıra önemli: Gray en dışta olsaydı çerçeve de grileşirdi
+    Dated(Framed(Gray(Photo)))
+}

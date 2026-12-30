@@ -1,0 +1,34 @@
+package deck
+
+import "slices"
+
+// Prototype: her slayt kendi kopyasını çıkarır
+type Slide interface{ Copy() Slide }
+
+type TextSlide struct {
+	Title string
+	Lines []string
+}
+
+func (s *TextSlide) Copy() Slide {
+	c := *s
+	c.Lines = slices.Clone(s.Lines) // Liste de kopyalanır
+	return &c
+}
+
+type ImageSlide struct {
+	Title, File string
+	zoom        int
+}
+
+func (s *ImageSlide) Copy() Slide {
+	c := *s
+	return &c
+}
+
+type Deck struct{ Slides []Slide }
+
+// Deck slaytın türünü bilmiyor
+func (d *Deck) Duplicate(index int) {
+	d.Slides = slices.Insert(d.Slides, index+1, d.Slides[index].Copy())
+}

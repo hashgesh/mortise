@@ -1,0 +1,38 @@
+// Prototype: her slayt kendi kopyasını çıkarır
+trait Slide {
+    fn copy(&self) -> Box<dyn Slide>;
+}
+
+// Clone, Rust'ın hazır prototype'ıdır. Vec'in içini de kopyalar
+#[derive(Clone)]
+struct TextSlide {
+    title: String,
+    lines: Vec<String>,
+}
+
+impl Slide for TextSlide {
+    fn copy(&self) -> Box<dyn Slide> { Box::new(self.clone()) }
+}
+
+#[derive(Clone)]
+struct ImageSlide {
+    title: String,
+    file: String,
+    zoom: u32,
+}
+
+impl Slide for ImageSlide {
+    fn copy(&self) -> Box<dyn Slide> { Box::new(self.clone()) }
+}
+
+struct Deck {
+    slides: Vec<Box<dyn Slide>>,
+}
+
+impl Deck {
+    // Deck slaytın türünü bilmiyor
+    fn duplicate(&mut self, index: usize) {
+        let copy = self.slides[index].copy();
+        self.slides.insert(index + 1, copy);
+    }
+}

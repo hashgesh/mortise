@@ -1,0 +1,27 @@
+import java.util.ArrayList;
+import java.util.List;
+
+abstract class Slide { String title = ""; }
+class TextSlide extends Slide { List<String> lines = new ArrayList<>(); }
+class ImageSlide extends Slide { String file = ""; int zoom = 100; }
+
+class Deck {
+    final List<Slide> slides = new ArrayList<>();
+
+    void duplicate(int index) {
+        Slide source = slides.get(index);
+        // Her yeni slayt türü buraya bir dal daha ekler
+        if (source instanceof TextSlide text) {
+            TextSlide copy = new TextSlide();
+            copy.title = text.title;
+            copy.lines = text.lines; // Liste paylaşılıyor: kopyayı düzenlemek aslını da değiştirir
+            slides.add(index + 1, copy);
+        } else if (source instanceof ImageSlide image) {
+            ImageSlide copy = new ImageSlide();
+            copy.title = image.title;
+            copy.file = image.file;
+            copy.zoom = image.zoom;
+            slides.add(index + 1, copy);
+        }
+    }
+}

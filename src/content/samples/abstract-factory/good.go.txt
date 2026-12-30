@@ -1,0 +1,57 @@
+package report
+
+import "strings"
+
+type Heading interface{ Render(text string) string }
+type Bullets interface{ Render(items []string) string }
+
+// Abstract factory: birbirine uyan parçaları birlikte verir
+type Parts interface {
+	NewHeading() Heading
+	NewBullets() Bullets
+}
+
+type htmlHeading struct{}
+
+func (htmlHeading) Render(text string) string { return "<h1>" + text + "</h1>\n" }
+
+type htmlBullets struct{}
+
+func (htmlBullets) Render(items []string) string {
+	return "<ul><li>" + strings.Join(items, "</li><li>") + "</li></ul>"
+}
+
+type markdownHeading struct{}
+
+func (markdownHeading) Render(text string) string { return "# " + text + "\n" }
+
+type markdownBullets struct{}
+
+func (markdownBullets) Render(items []string) string { return "- " + strings.Join(items, "\n- ") }
+
+type HTML struct{}
+
+func (HTML) NewHeading() Heading { return htmlHeading{} }
+func (HTML) NewBullets() Bullets { return htmlBullets{} }
+
+type Markdown struct{}
+
+func (Markdown) NewHeading() Heading { return markdownHeading{} }
+func (Markdown) NewBullets() Bullets { return markdownBullets{} }
+
+// Report hangi biçimle çalıştığını bilmiyor
+type Report struct {
+	heading Heading
+	bullets Bullets
+}
+
+func NewReport(parts Parts) Report {
+	return Report{parts.NewHeading(), parts.NewBullets()}
+}
+
+func (r Report) Render(title string, items []string) string {
+	return r.heading.Render(title) + r.bullets.Render(items)
+}
+
+var Page = NewReport(HTML{})
+var Note = NewReport(Markdown{})

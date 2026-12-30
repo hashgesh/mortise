@@ -1,0 +1,31 @@
+trait Playable {
+    fn play(&self);
+}
+
+trait Skippable: Playable {
+    fn skip(&mut self, seconds: u32);
+}
+
+struct Video {
+    second: u32,
+}
+
+impl Playable for Video {
+    fn play(&self) { println!("Oynatılıyor"); }
+}
+
+impl Skippable for Video {
+    fn skip(&mut self, seconds: u32) { self.second += seconds; }
+}
+
+// İleri sarma sözü vermiyor, o yüzden bozamıyor
+struct Live;
+
+impl Playable for Live {
+    fn play(&self) { println!("Oynatılıyor"); }
+}
+
+// +10 düğmesi yalnızca ileri sarılabilen videolar için
+fn press_plus_10(video: &mut dyn Skippable) {
+    video.skip(10);
+}

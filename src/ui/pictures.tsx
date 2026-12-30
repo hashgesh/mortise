@@ -18,3 +18,19 @@ export const Mark = ({ x, y, ok, r = 11 }: { x: number; y: number; ok: boolean; 
     <path d={ok ? 'M-5 0l4 4 7-8' : 'M-4-4l8 8M4-4l-8 8'} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
   </g>
 );
+
+/** A plain background for pictures that are not a screen. */
+export const Scene = ({ label, children }: { label: string; children: ReactNode }) => (
+  <svg viewBox="0 0 360 210" role="img" aria-label={label}>
+    <rect width="360" height="210" fill="#dfe7f5" />
+    {children}
+  </svg>
+);
+
+/** A labelled box. Broken ones are red. */
+export const Box = ({ x, y, w, h = 34, text, fill, bad, size = 13 }: { x: number; y: number; w: number; h?: number; text: string; fill?: string; bad?: boolean; size?: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect width={w} height={h} rx="6" fill={bad ? '#ffe3e3' : fill ?? '#fff'} stroke={bad ? red : ink} strokeWidth="2" />
+    <text x={w / 2} y={h / 2 + size * 0.36} textAnchor="middle" fontSize={size} fontWeight="600" fill={bad ? red : ink}>{text}</text>
+  </g>
+);

@@ -1,0 +1,33 @@
+trait Power {
+    fn turn_on(&self);
+}
+
+trait Light {
+    fn dim(&self, percent: u8);
+}
+
+trait Tv {
+    fn change_channel(&self, channel: u32);
+    fn set_volume(&self, level: u8);
+}
+
+struct Lamp;
+
+impl Power for Lamp {
+    fn turn_on(&self) { println!("Lamba açık"); }
+}
+
+impl Light for Lamp {
+    fn dim(&self, percent: u8) { println!("Parlaklık: %{percent}"); }
+}
+
+struct Television;
+
+impl Power for Television {
+    fn turn_on(&self) { println!("Televizyon açık"); }
+}
+
+impl Tv for Television {
+    fn change_channel(&self, channel: u32) { println!("Kanal: {channel}"); }
+    fn set_volume(&self, level: u8) { println!("Ses: {level}"); }
+}

@@ -1,26 +1,34 @@
-package prices
+package photo
 
-import "log"
+type Photo struct{}
 
-type List struct {
-	UseCache, UseLog bool
-	cache            map[string]float64
-}
+func (Photo) Draw() string { return "fotoğraf" }
 
-// Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
-func (l *List) Price(sku string) float64 {
-	if l.UseLog {
-		log.Println("price", sku)
-	}
-	if known, ok := l.cache[sku]; l.UseCache && ok {
-		return known
-	}
-	price := float64(len(sku) * 10) // yavaş sorgunun yerine
-	if l.UseCache {
-		if l.cache == nil {
-			l.cache = map[string]float64{}
-		}
-		l.cache[sku] = price
-	}
-	return price
-}
+type GrayPhoto struct{}
+
+func (GrayPhoto) Draw() string { return Photo{}.Draw() + " + siyah beyaz" }
+
+type FramedPhoto struct{}
+
+func (FramedPhoto) Draw() string { return Photo{}.Draw() + " + çerçeve" }
+
+type DatedPhoto struct{}
+
+func (DatedPhoto) Draw() string { return Photo{}.Draw() + " + tarih" }
+
+// Her birleşim için ayrı bir tip gerekiyor
+type GrayFramed struct{}
+
+func (GrayFramed) Draw() string { return GrayPhoto{}.Draw() + " + çerçeve" }
+
+type GrayDated struct{}
+
+func (GrayDated) Draw() string { return GrayPhoto{}.Draw() + " + tarih" }
+
+type FramedDated struct{}
+
+func (FramedDated) Draw() string { return FramedPhoto{}.Draw() + " + tarih" }
+
+type GrayFramedDated struct{}
+
+func (GrayFramedDated) Draw() string { return GrayFramed{}.Draw() + " + tarih" }

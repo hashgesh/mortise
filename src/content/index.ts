@@ -18,10 +18,12 @@ const patternGroups: Group[] = [
     summary: 'Nesnelerin nasıl oluşturulduğuyla ilgilenir.',
     topics: [
       topic('factory-method', 'Factory Method', 'Factory Method', 'Nesne kurmayı ortak akışın alt sınıflarına bırakmak.', lessons.factoryMethod, factoryMethodExercise),
+      topic('abstract-factory', 'Abstract Factory', 'Abstract Factory', 'Birbirine uyması gereken nesneleri tek yerden almak.', lessons.abstractFactory),
       topic('builder', 'Builder', 'Builder', 'Çok seçenekli nesneleri adlandırılmış adımlarla kurmak.', lessons.builder, builderExercise),
+      topic('prototype', 'Prototype', 'Prototype', 'Nesnenin kendi kopyasını çıkarması.', lessons.prototype),
       topic('singleton', 'Singleton', 'Singleton', 'Tek nesne tutmak ve bunun bedeli.', lessons.singleton, singletonExercise),
     ],
-    upcoming: ['Abstract Factory', 'Prototype'],
+    upcoming: [],
   },
   {
     id: 'structural',
@@ -94,7 +96,7 @@ const englishGroups: Record<string, string> = {
 };
 const englishLessons: Record<string, Topic['lesson']> = {
   srp: english.srp, ocp: english.ocp, lsp: english.lsp, isp: english.isp, dip: english.dip,
-  'factory-method': english.factoryMethod, builder: english.builder, singleton: english.singleton,
+  'factory-method': english.factoryMethod, 'abstract-factory': english.abstractFactory, prototype: english.prototype, builder: english.builder, singleton: english.singleton,
   adapter: english.adapter, decorator: english.decorator,
   strategy: english.strategy, observer: english.observer, 'god-object': english.godObject,
 };

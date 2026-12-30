@@ -1,20 +1,35 @@
-#include <iostream>
-#include <map>
 #include <string>
 
-class PriceList {
-    bool useCache, useLog;
-    std::map<std::string, double> cache;
+struct Photo {
+    virtual ~Photo() = default;
+    virtual std::string draw() const { return "fotoğraf"; }
+};
 
-public:
-    PriceList(bool cacheOn, bool logOn) : useCache(cacheOn), useLog(logOn) {}
+struct GrayPhoto : Photo {
+    std::string draw() const override { return Photo::draw() + " + siyah beyaz"; }
+};
 
-    // Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
-    double price(const std::string& sku) {
-        if (useLog) std::cout << "price " << sku << "\n";
-        if (useCache && cache.count(sku)) return cache[sku];
-        const double price = sku.size() * 10.0; // yavaş sorgunun yerine
-        if (useCache) cache[sku] = price;
-        return price;
-    }
+struct FramedPhoto : Photo {
+    std::string draw() const override { return Photo::draw() + " + çerçeve"; }
+};
+
+struct DatedPhoto : Photo {
+    std::string draw() const override { return Photo::draw() + " + tarih"; }
+};
+
+// Her birleşim için ayrı bir sınıf gerekiyor
+struct GrayFramed : GrayPhoto {
+    std::string draw() const override { return GrayPhoto::draw() + " + çerçeve"; }
+};
+
+struct GrayDated : GrayPhoto {
+    std::string draw() const override { return GrayPhoto::draw() + " + tarih"; }
+};
+
+struct FramedDated : FramedPhoto {
+    std::string draw() const override { return FramedPhoto::draw() + " + tarih"; }
+};
+
+struct GrayFramedDated : GrayFramed {
+    std::string draw() const override { return GrayFramed::draw() + " + tarih"; }
 };

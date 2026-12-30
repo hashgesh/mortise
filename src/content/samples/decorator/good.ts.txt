@@ -1,21 +1,26 @@
-type Price = (sku: string) => number;
+interface Picture {
+  draw(): string;
+}
 
-const listPrice: Price = (sku) => sku.length * 10; // yavaş sorgunun yerine
+class Photo implements Picture {
+  draw() { return 'fotoğraf'; }
+}
 
 // Aynı sözleşmeyi sağlar ve içindekini sarar
-const cached = (inner: Price): Price => {
-  const cache = new Map<string, number>();
-  return (sku) => {
-    const price = cache.get(sku) ?? inner(sku);
-    cache.set(sku, price);
-    return price;
-  };
-};
+class Gray implements Picture {
+  constructor(private inner: Picture) {}
+  draw() { return this.inner.draw() + ' + siyah beyaz'; }
+}
 
-const logged = (inner: Price): Price => (sku) => {
-  console.log('price', sku);
-  return inner(sku);
-};
+class Framed implements Picture {
+  constructor(private inner: Picture) {}
+  draw() { return this.inner.draw() + ' + çerçeve'; }
+}
 
-// Sıra önemli: burada önbellekten gelenler de kaydedilir
-const price = logged(cached(listPrice));
+class Dated implements Picture {
+  constructor(private inner: Picture) {}
+  draw() { return this.inner.draw() + ' + tarih'; }
+}
+
+// Sıra önemli: Gray en dışta olsaydı çerçeve de grileşirdi
+const picture: Picture = new Dated(new Framed(new Gray(new Photo())));

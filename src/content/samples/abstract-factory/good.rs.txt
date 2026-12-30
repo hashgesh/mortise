@@ -1,0 +1,67 @@
+trait Heading {
+    fn render(&self, text: &str) -> String;
+}
+
+trait Bullets {
+    fn render(&self, items: &[&str]) -> String;
+}
+
+// Abstract factory: birbirine uyan parçaları birlikte verir
+trait Parts {
+    fn heading(&self) -> Box<dyn Heading>;
+    fn bullets(&self) -> Box<dyn Bullets>;
+}
+
+struct HtmlHeading;
+impl Heading for HtmlHeading {
+    fn render(&self, text: &str) -> String { format!("<h1>{text}</h1>\n") }
+}
+
+struct HtmlBullets;
+impl Bullets for HtmlBullets {
+    fn render(&self, items: &[&str]) -> String {
+        format!("<ul><li>{}</li></ul>", items.join("</li><li>"))
+    }
+}
+
+struct MarkdownHeading;
+impl Heading for MarkdownHeading {
+    fn render(&self, text: &str) -> String { format!("# {text}\n") }
+}
+
+struct MarkdownBullets;
+impl Bullets for MarkdownBullets {
+    fn render(&self, items: &[&str]) -> String { format!("- {}", items.join("\n- ")) }
+}
+
+struct Html;
+impl Parts for Html {
+    fn heading(&self) -> Box<dyn Heading> { Box::new(HtmlHeading) }
+    fn bullets(&self) -> Box<dyn Bullets> { Box::new(HtmlBullets) }
+}
+
+struct Markdown;
+impl Parts for Markdown {
+    fn heading(&self) -> Box<dyn Heading> { Box::new(MarkdownHeading) }
+    fn bullets(&self) -> Box<dyn Bullets> { Box::new(MarkdownBullets) }
+}
+
+// Report hangi biçimle çalıştığını bilmiyor
+struct Report {
+    heading: Box<dyn Heading>,
+    bullets: Box<dyn Bullets>,
+}
+
+impl Report {
+    fn new(parts: &dyn Parts) -> Self {
+        Self { heading: parts.heading(), bullets: parts.bullets() }
+    }
+
+    fn render(&self, title: &str, items: &[&str]) -> String {
+        self.heading.render(title) + &self.bullets.render(items)
+    }
+}
+
+fn demo() -> (Report, Report) {
+    (Report::new(&Html), Report::new(&Markdown))
+}

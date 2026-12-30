@@ -1,0 +1,30 @@
+// Prototype: her slayt kendi kopyasını çıkarır
+interface Slide {
+  title: string;
+  copy(): Slide;
+}
+
+class TextSlide implements Slide {
+  constructor(public title: string, public lines: string[]) {}
+
+  copy() { return new TextSlide(this.title, [...this.lines]); } // Liste de kopyalanır
+}
+
+class ImageSlide implements Slide {
+  constructor(public title: string, private file: string, private zoom = 100) {}
+
+  copy() { return new ImageSlide(this.title, this.file, this.zoom); }
+}
+
+class Deck {
+  slides: Slide[] = [];
+
+  // Deck slaytın türünü bilmiyor
+  duplicate(index: number) {
+    this.slides.splice(index + 1, 0, this.slides[index].copy());
+  }
+}
+
+const deck = new Deck();
+deck.slides.push(new TextSlide('Agenda', ['Intro']), new ImageSlide('Map', 'map.png'));
+deck.duplicate(0);

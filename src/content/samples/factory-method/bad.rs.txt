@@ -1,0 +1,31 @@
+trait Parser {
+    fn parse(&self, text: &str) -> Vec<String>;
+}
+
+struct CsvParser;
+impl Parser for CsvParser {
+    fn parse(&self, text: &str) -> Vec<String> { text.split(',').map(String::from).collect() }
+}
+
+struct LineParser;
+impl Parser for LineParser {
+    fn parse(&self, text: &str) -> Vec<String> { text.lines().map(String::from).collect() }
+}
+
+struct Importer {
+    format: String,
+}
+
+impl Importer {
+    fn run(&self, text: &str) -> Result<Vec<String>, String> {
+        // Ortak akış, hangi tipin kurulacağını da biliyor
+        let parser: Box<dyn Parser> = match self.format.as_str() {
+            "csv" => Box::new(CsvParser),
+            "lines" => Box::new(LineParser),
+            _ => return Err("bilinmeyen biçim".into()),
+        };
+
+        let rows = parser.parse(text);
+        Ok(rows.iter().map(|row| row.trim().to_string()).filter(|row| !row.is_empty()).collect())
+    }
+}
