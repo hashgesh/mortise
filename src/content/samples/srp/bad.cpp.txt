@@ -1,26 +1,41 @@
-#include <fstream>
-#include <numeric>
+#include <algorithm>
+#include <cstdio>
 #include <string>
 #include <vector>
 
-class Invoice {
-    std::vector<double> lines;
+struct Card {
+    virtual ~Card() = default;
+    virtual void charge(double amount) = 0;
+};
+
+class Receipt {
+    std::vector<double> prices;
 
 public:
-    explicit Invoice(std::vector<double> l) : lines(std::move(l)) {}
+    explicit Receipt(std::vector<double> p) : prices(std::move(p)) {}
 
-    // Muhasebe kuralı
+    // Görünüm: fiş İngilizce oldu, 40,50 yerine 40.50 yazıyor
+    std::vector<std::string> print() const {
+        std::vector<std::string> lines;
+        for (double price : prices) {
+            char text[32];
+            std::snprintf(text, sizeof text, "%.2f", price);
+            lines.push_back(text);
+        }
+        return lines;
+    }
+
+    // Hesap: fişi hâlâ Türkçe okuyor, 40.50 yerine 4050 buluyor
     double total() const {
-        return std::accumulate(lines.begin(), lines.end(), 0.0) * 1.20;
+        double sum = 0;
+        for (std::string text : print()) {
+            text.erase(std::remove(text.begin(), text.end(), '.'), text.end());
+            std::replace(text.begin(), text.end(), ',', '.');
+            sum += std::stod(text);
+        }
+        return sum;
     }
 
-    // Görünüm
-    std::string toHtml() const {
-        return "<b>" + std::to_string(total()) + "</b>";
-    }
-
-    // Depolama
-    void save(const std::string& path) const {
-        std::ofstream(path) << toHtml();
-    }
+    // Ödeme: yanlış toplamı çekiyor
+    void pay(Card& card) const { card.charge(total()); }
 };

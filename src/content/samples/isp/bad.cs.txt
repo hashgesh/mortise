@@ -1,15 +1,17 @@
-interface ISmartDevice
+interface IDevice
 {
     void TurnOn();
-    void SetTemperature(int celsius);
-    void Play(string song);
+    void Dim(int percent);
+    void ChangeChannel(int channel);
+    void SetVolume(int level);
 }
 
-class Lamp : ISmartDevice
+class Lamp : IDevice
 {
     public void TurnOn() => Console.WriteLine("Lamba açık");
+    public void Dim(int percent) => Console.WriteLine($"Parlaklık: %{percent}");
 
     // Lambanın bunlarla işi yok
-    public void SetTemperature(int celsius) { }
-    public void Play(string song) { }
+    public void ChangeChannel(int channel) { }
+    public void SetVolume(int level) { }
 }

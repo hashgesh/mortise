@@ -1,14 +1,20 @@
-class Storage
+class Video
 {
-    protected readonly Dictionary<string, string> data = new();
+    protected int second;
 
-    public string? Read(string key) => data.GetValueOrDefault(key);
-    public virtual void Write(string key, string value) => data[key] = value;
+    public void Play() => Console.WriteLine("Oynatılıyor");
+    public virtual void Skip(int seconds) => second += seconds;
 }
 
-class ReadOnlyStorage : Storage
+class Live : Video
 {
     // Üst sınıfın verdiği söz bozuluyor
-    public override void Write(string key, string value) =>
-        throw new NotSupportedException();
+    public override void Skip(int seconds) =>
+        throw new NotSupportedException("İleri sarılamıyor");
+}
+
+class Player
+{
+    // Live da bir Video sayılıyor: +10 düğmesi canlı yayında hata verir
+    public void PressPlus10(Video video) => video.Skip(10);
 }

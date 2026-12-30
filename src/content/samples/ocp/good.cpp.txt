@@ -1,26 +1,36 @@
+#include <iostream>
 #include <map>
 #include <memory>
 #include <string>
 
-struct Carrier {
-    virtual ~Carrier() = default;
-    virtual double cost(double kg) const = 0;
+struct PaymentMethod {
+    virtual ~PaymentMethod() = default;
+    virtual void pay(double amount) const = 0;
 };
 
-struct FastCarrier : Carrier {
-    double cost(double kg) const override { return 40 + kg * 6; }
+struct Card : PaymentMethod {
+    void pay(double amount) const override { std::cout << "Kart: " << amount << " TL\n"; }
 };
 
-class ShippingService {
-    std::map<std::string, std::unique_ptr<Carrier>> carriers;
+struct Transfer : PaymentMethod {
+    void pay(double amount) const override { std::cout << "Havale: " << amount << " TL\n"; }
+};
+
+// Yeni yöntem: yukarıdaki sınıflar da Checkout da değişmedi
+struct Qr : PaymentMethod {
+    void pay(double amount) const override { std::cout << "QR kod: " << amount << " TL\n"; }
+};
+
+class Checkout {
+    std::map<std::string, std::unique_ptr<PaymentMethod>> methods;
 
 public:
-    void add(std::string id, std::unique_ptr<Carrier> carrier) {
-        carriers[std::move(id)] = std::move(carrier);
+    void add(std::string id, std::unique_ptr<PaymentMethod> method) {
+        methods[std::move(id)] = std::move(method);
     }
 
-    // Bilinmeyen firmada at() std::out_of_range fırlatır
-    double cost(const std::string& id, double kg) const {
-        return carriers.at(id)->cost(kg);
+    // Bilinmeyen yöntemde at() std::out_of_range fırlatır
+    void pay(const std::string& id, double amount) const {
+        methods.at(id)->pay(amount);
     }
 };

@@ -1,17 +1,18 @@
-class DataStore {
-  protected data = new Map<string, string>();
+class Video {
+  protected second = 0;
 
-  read(key: string) {
-    return this.data.get(key);
-  }
-  write(key: string, value: string) {
-    this.data.set(key, value);
+  play() { console.log('Oynatılıyor'); }
+  skip(seconds: number) { this.second += seconds; }
+}
+
+class Live extends Video {
+  // Üst sınıfın verdiği söz bozuluyor
+  override skip(): void {
+    throw new Error('İleri sarılamıyor');
   }
 }
 
-class ReadOnlyStore extends DataStore {
-  // Üst sınıfın verdiği söz bozuluyor
-  override write(): void {
-    throw new Error('Desteklenmiyor');
-  }
+// Live da bir Video sayılıyor: +10 düğmesi canlı yayında hata verir
+function pressPlus10(video: Video) {
+  video.skip(10);
 }

@@ -1,35 +1,35 @@
 import type { Lesson } from './types';
 
 export const srp: Lesson = {
-  problem: 'Muhasebe KDV oranını değiştirmek istiyor, tasarım ekibi fatura şablonunu yeniliyor, altyapı ekibi dosyaları buluta taşıyor. Üç istek de aynı Invoice sınıfına çıkıyor. Şablonu düzelten kişi, farkında olmadan vergi hesabını bozabiliyor.',
+  problem: 'Fişi İngilizceye çeviren kişi yalnızca yazım biçimini değiştirdi: 40,50 yerine 40.50. Ama aynı sınıf toplamı da bu yazıdan okuyordu. Kimse hesaba dokunmadığı hâlde müşteriden 6.050 lira çekildi.',
   idea: [
-    'Single Responsibility Principle, bir modülün değişmek için tek bir nedeni olmasını ister. Buradaki neden çoğu zaman bir kişi veya ekiptir: bu kodun değişmesini kim ister?',
-    'Prensip “sınıf tek iş yapsın” ya da “tek metodu olsun” demek değildir. Invoice sınıfının beş metodu olabilir. Hepsi muhasebe kuralları için değişiyorsa sorumluluk hâlâ tektir.',
+    'Değişim nedeni çoğu zaman bir kişi veya ekiptir. Kendine sor: bu kodun değişmesini kim ister? Fişin görünümünü tasarımcı, toplamı muhasebe değiştirir. İki ayrı istek, iki ayrı sınıf.',
+    'Bu, “sınıfın tek metodu olsun” demek değildir. Bill sınıfının beş metodu olabilir. Hepsi hesap kuralları için değişiyorsa sorumluluk hâlâ tektir.',
     'Pratik test: son birkaç değişikliğe bak. Aynı dosya birbirinden bağımsız isteklerle tekrar tekrar açıldıysa, içinde birden fazla sorumluluk vardır.',
   ],
-  bad: 'Muhasebe, görünüm ve depolama aynı sınıfta. Üç ayrı ekibin isteği aynı dosyada çakışır.',
-  good: 'Her parça tek bir ekibin isteğiyle değişir. Vergi hesabı, dosya sistemi olmadan test edilebilir.',
+  bad: 'Görünüm, hesap ve ödeme aynı sınıfta. Fişin dili değişince çekilen para da değişiyor.',
+  good: 'Hesap, fişin nasıl göründüğünü bilmiyor. Fiş hangi dilde basılırsa basılsın çekilen para aynı.',
   avoidWhen: [
     'Parçalar hep birlikte değişiyorsa. Ayırmak tek değişikliği dört dosyaya yayar.',
     'Kod küçük ve kısa ömürlüyse. Tek seferlik bir betikte üç sınıf gereksizdir.',
   ],
   quiz: [
     { question: 'SRP’de “tek sorumluluk” en doğru nasıl anlaşılır?', options: ['Sınıfın tek bir public metodu olması', 'Sınıfın tek bir değişim nedeni olması', 'Sınıfın 100 satırı geçmemesi'], answer: 1, why: 'Ölçü metot veya satır sayısı değil, değişikliği isteyen nedenlerin sayısıdır.' },
-    { question: 'Hangisi SRP ihlaline en güçlü işarettir?', options: ['Aynı dosyanın hem vergi hem şablon isteklerinde değişmesi', 'Sınıfın altı metodu olması', 'Sınıfın başka bir sınıfı kullanması'], answer: 0, why: 'Bağımsız istekler aynı dosyada buluşuyorsa, biri diğerini bozabilir.' },
+    { question: 'Hangisi SRP ihlaline en güçlü işarettir?', options: ['Aynı dosyanın hem hesap hem fiş tasarımı isteklerinde değişmesi', 'Sınıfın altı metodu olması', 'Sınıfın başka bir sınıfı kullanması'], answer: 0, why: 'Bağımsız istekler aynı dosyada buluşuyorsa, biri diğerini bozabilir.' },
     { question: 'Her değişiklikte birlikte düzenlenen dört küçük sınıfın var. Ne düşünürsün?', options: ['SRP mükemmel uygulanmış', 'Daha da küçük parçalara bölünmeli', 'Sorumluluk fazla bölünmüş olabilir, birleştirmeyi değerlendiririm'], answer: 2, why: 'Birlikte değişen şeyler bir arada durmalıdır. SRP ayırmak kadar bir araya getirmekle de ilgilidir.' },
   ],
   further: [{ label: 'Refactoring Guru: Divergent Change', url: 'https://refactoring.guru/smells/divergent-change' }],
 };
 
 export const lsp: Lesson = {
-  problem: 'Storage bekleyen bir yedekleme kodun var ve aylardır çalışıyor. Bir gün ona ReadOnlyStorage veriliyor. Derleyici itiraz etmiyor, çünkü tür uygun. Kod gece yarısı, yazma anında çöküyor.',
+  problem: 'Oynatıcı, +10 düğmesini her Video için gösteriyor. Live da bir Video sayıldığı için kod sorunsuz derleniyor. Canlı maçta düğmeye basan ilk kişide yayın duruyor.',
   idea: [
-    'Liskov Substitution Principle, üst tür beklenen her yerde alt türün sorunsuz kullanılabilmesini ister. Çağıran kod, eline hangi alt türün geçtiğini bilmek zorunda kalmamalıdır.',
-    'Konu metot imzaları değil, verilen sözdür. Alt tür daha fazlasını şart koşamaz, daha azını teslim edemez ve üst türün koruduğu kuralları bozamaz.',
-    'Belirtileri tanıdıktır: “desteklenmiyor” hatası fırlatan metotlar, boş bırakılan override’lar ve çağıran tarafta alt türe göre yazılmış if’ler. Bunlar genellikle hiyerarşinin yanlış kurulduğunu gösterir.',
+    'Üst sınıfı kullanan kod, eline hangi alt sınıfın geçtiğini bilmek zorunda kalmamalı.',
+    'Konu metot adları değil, verilen sözdür. Alt sınıf daha fazlasını şart koşamaz, daha azını veremez ve üst sınıfın koruduğu kuralları bozamaz.',
+    'Belirtileri tanıdıktır: “desteklenmiyor” hatası fırlatan metotlar, boş bırakılan override’lar ve alt sınıfa göre yazılmış if’ler. Çözüm çoğu zaman hiyerarşiyi düzeltmektir: Live, Video’dan değil Playable’dan türer.',
   ],
-  bad: 'Salt okunur depo, yazılabilir deponun alt türü gibi davranıyor ama yazma sözünü tutamıyor.',
-  good: 'Okuma ve yazma ayrı sözler. Yazmaya ihtiyacı olan kod Writable ister, hatalı kullanım baştan engellenir.',
+  bad: 'Canlı yayın bir video gibi duruyor ama ileri sarma sözünü tutamıyor.',
+  good: 'İleri sarma sözünü yalnızca Video veriyor. Canlı yayın bu sözü vermediği için bozamıyor.',
   avoidWhen: [
     'Prensip kalıtım ve interface için geçerlidir. Alt tür ilişkisi yoksa zorlamaya gerek yok.',
     'Sözleşme en baştan “bu işlem desteklenmeyebilir” diyorsa hata fırlatmak ihlal değildir. Yine de çağıranı kontrol yapmaya zorladığı için son çare olmalıdır.',
@@ -43,14 +43,14 @@ export const lsp: Lesson = {
 };
 
 export const isp: Lesson = {
-  problem: 'Akıllı ev uygulamana bir lamba ekliyorsun. SmartDevice interface’i sıcaklık ayarı ve müzik çalma da istiyor, boş metotlar yazıp geçiyorsun. Sonra biri play metoduna ses seviyesi ekliyor ve müzikle ilgisi olmayan lamba sınıfı derlenmez oluyor.',
+  problem: 'Televizyon için yazılmış Device arayüzünü lambada da kullanıyorsun. Arayüz kanal ve ses de istediği için boş metotlar yazıp geçiyorsun. Uygulama her metoda bir düğme koyduğu için lambanın ekranında çalışmayan iki düğme çıkıyor.',
   idea: [
-    'Interface Segregation Principle, hiçbir kodun kullanmadığı metotlara bağımlı kalmamasını ister. Büyük bir sözleşme yerine, kullanan tarafın ihtiyacına göre küçük sözleşmeler tercih edilir.',
-    'Sınırı uygulayan sınıf değil, kullanan kod belirler. “Akşam modu” yalnızca açma düğmesine ihtiyaç duyuyorsa, tek isteği o olmalıdır.',
-    'LSP ile yakın akrabadır. Şişkin interface boş veya hata fırlatan metotlara yol açar, onlar da LSP’yi bozar.',
+    'Sınırı uygulayan sınıf değil, kullanan kod belirler. “Hepsini aç” düğmesi yalnızca turnOn metoduna ihtiyaç duyuyorsa, tek isteği o olmalıdır.',
+    'Bir cihaz birden fazla küçük arayüz sağlayabilir. Lamba açılır ve kısılır. Televizyon açılır, kanal ve ses değiştirir.',
+    'LSP ile yakın akrabadır. Şişkin arayüz boş veya hata fırlatan metotlara yol açar, onlar da LSP’yi bozar.',
   ],
   bad: 'Lamba, hiç kullanmayacağı iki metodu taşıyor ve onların her değişikliğinden etkileniyor.',
-  good: 'Her cihaz yalnızca yapabildiklerini söyler. Birden fazla yeteneği olan cihaz birden fazla sözleşme sağlar.',
+  good: 'Her cihaz yalnızca yapabildiklerini söylüyor. Lambada kanal ve ses diye bir şey yok.',
   avoidWhen: [
     'Metotlar her zaman birlikte kullanılıyorsa. Okuma ve kapatma gibi ayrılmaz parçaları bölmek yalnızca kalabalık yapar.',
     'Her metoda bir interface yazmaya başladıysan. Hedef en küçük değil, kullanan tarafa en uygun sözleşmedir.',
@@ -58,26 +58,27 @@ export const isp: Lesson = {
   quiz: [
     { question: 'Interface’in sınırını en iyi ne belirler?', options: ['Onu kullanan kodun ihtiyacı', 'Uygulayan sınıfın bütün metotları', 'Projedeki sınıf sayısı'], answer: 0, why: 'Sözleşme, kullanan tarafın ne istediğini anlatır.' },
     { question: 'Hangisi ISP ihlalinin tipik işaretidir?', options: ['Bir sınıfın iki interface sağlaması', 'Interface’i sağlamak için yazılmış boş metotlar', 'Interface’te üç metot olması'], answer: 1, why: 'Boş metot, sınıfın istemediği bir sözleşmeye zorlandığını gösterir.' },
-    { question: 'read ve close metotları her kullanımda birlikte çağrılıyor. Ayırmalı mısın?', options: ['Evet, interface tek metotlu olmalı', 'Evet, SRP bunu ister', 'Hayır, kullanan taraf ikisine de ihtiyaç duyuyor'], answer: 2, why: 'Hiçbir kullanan gereksiz metoda bağlı değilse, bölmenin faydası yoktur.' },
+    { question: 'changeChannel ve setVolume metotları her kullanımda birlikte çağrılıyor. Ayırmalı mısın?', options: ['Evet, interface tek metotlu olmalı', 'Evet, SRP bunu ister', 'Hayır, kullanan taraf ikisine de ihtiyaç duyuyor'], answer: 2, why: 'Hiçbir kullanan gereksiz metoda bağlı değilse, bölmenin faydası yoktur.' },
   ],
   further: [],
 };
 
 export const dip: Lesson = {
-  problem: 'Sipariş onayını test etmek istiyorsun ama test her çalıştığında gerçek e-posta gidiyor. Şirket e-posta yerine SMS’e geçince de sipariş kuralları hiç değişmediği hâlde OrderService sınıfını açman gerekiyor.',
+  problem: 'Taksi uygulaması haritayı kendi içinde oluşturuyor. Harita servisi çökünce yedeğe geçmek için çalışan uygulamanın kodunu açman gerekiyor. Test ederken de her seferinde gerçek harita servisine bağlanıyorsun.',
   idea: [
-    'Dependency Inversion Principle, iş kurallarının teknik detaylara değil, ikisinin de bir soyutlamaya bağlı olmasını ister. E-posta, veritabanı ve dosya sistemi birer detaydır.',
-    'Tersine dönen şey sözleşmenin sahibidir. Notifier interface’ini sipariş modülü kendi diliyle tanımlar, SMTP kodu ona uyar. Böylece detay iş kuralına bağlanır, iş kuralı detaya değil.',
+    'Taksi çağırmak ana iştir. Hangi harita servisinin kullanıldığı bir detaydır. Veritabanı ve e-posta servisi de öyle.',
+    'Tersine dönen şey arayüzün sahibidir. Maps arayüzünü taksi uygulaması kendi ihtiyacına göre yazar, harita servisleri ona uyar.',
+    'Arayüz yedeğe kendiliğinden geçmez, geçişi kolaylaştırır. Hangi haritanın verileceğine uygulamayı başlatan kod karar verir.',
     'Dependency injection bu prensibin kendisi değil, onu uygulamanın bir yoludur: nesne ihtiyacını kendisi üretmez, dışarıdan alır. Bunun için bir framework gerekmez, constructor yeterlidir.',
   ],
-  bad: 'OrderService, SMTP sınıfını kendisi üretiyor. Gerçek posta sunucusu olmadan test edilemez.',
-  good: 'Sipariş kuralı yalnızca “müşteriye haber ver” der. Testte sahte, canlıda SMTP bildirimi verilir.',
+  bad: 'TaxiApp haritayı kendisi oluşturuyor. Harita çökünce yerine başkasını veremezsin.',
+  good: 'TaxiApp yalnızca “kaç dakika?” diye soruyor. Canlıda CityMap, o çökünce BackupMap, testte sahte bir harita verilir.',
   avoidWhen: [
     'Bağımlılık kararlıysa. Dilin standart kütüphanesindeki metin veya liste sınıflarını soyutlamak bir şey kazandırmaz.',
     'Interface tek bir sınıfın birebir kopyasıysa ve ne test ne de değişim ihtiyacı varsa. Bu durumda yalnızca okuma zorlaşır.',
   ],
   quiz: [
-    { question: 'Notifier interface’i en doğru nerede tanımlanır?', options: ['SMTP kütüphanesinin yanında', 'Onu kullanan sipariş modülünün yanında', 'Bütün interface’lerin durduğu ortak pakette'], answer: 1, why: 'Sözleşmenin sahibi iş kuralıdır. Tersine çevrilen bağımlılık tam olarak budur.' },
+    { question: 'Maps arayüzü en doğru nerede tanımlanır?', options: ['Harita servisinin kütüphanesinin yanında', 'Onu kullanan taksi uygulamasının yanında', 'Bütün arayüzlerin durduğu ortak pakette'], answer: 1, why: 'Arayüzün sahibi ana iştir. Tersine çevrilen bağımlılık tam olarak budur.' },
     { question: 'Dependency injection ile DIP arasındaki ilişki nedir?', options: ['İkisi aynı şeydir', 'DIP yalnızca bir DI framework’ü ile uygulanır', 'DI, DIP’yi uygulamanın bir yoludur'], answer: 2, why: 'Somut bir sınıfı da dışarıdan verebilirsin. O zaman DI vardır ama bağımlılık hâlâ detayadır.' },
     { question: 'Hangisini soyutlamanın faydası en azdır?', options: ['Ödeme sağlayıcısı', 'Standart kütüphanedeki liste sınıfı', 'E-posta servisi'], answer: 1, why: 'Kararlı ve yan etkisi olmayan bir bağımlılığı saklamanın kazancı yoktur.' },
   ],

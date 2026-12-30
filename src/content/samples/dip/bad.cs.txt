@@ -1,13 +1,17 @@
-class SmtpMailer
+class CityMap
 {
-    public void SendMail(string to, string text) { /* SMTP bağlantısı */ }
+    public int Minutes(string from, string to)
+    {
+        /* Harita servisine bağlanır */
+        return 3;
+    }
 }
 
-class OrderService
+class TaxiApp
 {
-    // İş kuralı, teknik detayı kendisi seçiyor
-    private readonly SmtpMailer mailer = new();
+    // Ana iş haritayı kendisi seçiyor: servis çökerse uygulama da durur
+    private readonly CityMap map = new();
 
-    public void Confirm(string customer) =>
-        mailer.SendMail(customer, "Siparişin onaylandı");
+    public string Call(string from, string to) =>
+        $"Taksi yolda, {map.Minutes(from, to)} dakika";
 }

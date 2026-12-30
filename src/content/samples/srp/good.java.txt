@@ -1,25 +1,25 @@
-import java.io.IOException;
-import java.nio.file.*;
-import java.util.List;
+import java.util.*;
 
-class Invoice {
-    private final List<Double> lines;
+interface Card { void charge(double amount); }
 
-    Invoice(List<Double> lines) { this.lines = lines; }
+// Hesap: fişin diline bakmaz
+class Bill {
+    final List<Double> prices;
+
+    Bill(List<Double> prices) { this.prices = prices; }
 
     double total() {
-        return lines.stream().mapToDouble(x -> x).sum() * 1.20;
+        return prices.stream().mapToDouble(p -> p).sum();
     }
 }
 
-class InvoiceHtml {
-    String render(Invoice invoice) {
-        return "<b>" + invoice.total() + "</b>";
+// Görünüm: fişin dili burada değişir, para değişmez
+class ReceiptView {
+    List<String> print(Bill bill) {
+        return bill.prices.stream().map(p -> String.format(Locale.US, "%.2f", p)).toList();
     }
 }
 
-class InvoiceArchive {
-    void save(Path path, String content) throws IOException {
-        Files.writeString(path, content);
-    }
+class Payment {
+    void pay(Bill bill, Card card) { card.charge(bill.total()); }
 }

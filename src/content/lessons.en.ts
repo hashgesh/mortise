@@ -1,35 +1,35 @@
 import type { Lesson } from './types';
 
 export const srp: Lesson = {
-  problem: 'Accounting wants to change the VAT rate, design is refreshing the invoice template, and infrastructure is moving files to the cloud. All three requests land in the same Invoice class. Whoever fixes the template can break the tax calculation without noticing.',
+  problem: 'Whoever translated the receipt into English changed only how numbers are written: 40.50 instead of 40,50. But the same class also read the total from that text. Nobody touched the sum, yet the customer was charged 6,050 lira.',
   idea: [
-    'The Single Responsibility Principle asks that a module have only one reason to change. That reason is usually a person or a team: who would ask for this code to change?',
-    'It does not mean “a class does one thing” or “a class has one method”. Invoice may have five methods. If all of them change because of accounting rules, it still has a single responsibility.',
+    'A reason to change is usually a person or a team. Ask yourself: who would want this code to change? A designer changes the look of the receipt, accounting changes the total. Two separate requests, two separate classes.',
+    'This does not mean “a class has one method”. Bill may have five methods. If all of them change because of the rules for the sum, it still has a single responsibility.',
     'A practical test: look at the last few changes. If unrelated requests keep opening the same file, it holds more than one responsibility.',
   ],
-  bad: 'Accounting, presentation and storage share one class. Requests from three teams collide in the same file.',
-  good: 'Each part changes at the request of one team. The tax calculation can be tested without a file system.',
+  bad: 'Look, sum and payment share one class. When the language of the receipt changes, so does the amount charged.',
+  good: 'The sum does not know what the receipt looks like. Whatever the language, the amount charged is the same.',
   avoidWhen: [
     'The parts always change together. Splitting them spreads one change over four files.',
     'The code is small and short-lived. A one-off script does not need three classes.',
   ],
   quiz: [
     { question: 'What is the best reading of “single responsibility”?', options: ['The class has one public method', 'The class has one reason to change', 'The class stays under 100 lines'], answer: 1, why: 'The measure is the number of reasons for change, not the number of methods or lines.' },
-    { question: 'Which is the strongest sign of an SRP violation?', options: ['The same file changes for both tax and template requests', 'The class has six methods', 'The class uses another class'], answer: 0, why: 'When unrelated requests meet in one file, one can break the other.' },
+    { question: 'Which is the strongest sign of an SRP violation?', options: ['The same file changes for both sum and receipt design requests', 'The class has six methods', 'The class uses another class'], answer: 0, why: 'When unrelated requests meet in one file, one can break the other.' },
     { question: 'You have four small classes that are edited together in every change. What do you think?', options: ['SRP is applied perfectly', 'They should be split even further', 'The responsibility may be split too far, so I consider merging them'], answer: 2, why: 'Things that change together belong together. SRP is about gathering as much as separating.' },
   ],
   further: [{ label: 'Refactoring Guru: Divergent Change', url: 'https://refactoring.guru/smells/divergent-change' }],
 };
 
 export const ocp: Lesson = {
-  problem: 'You have a shipping module that works well with three carriers. When the fourth arrives, you open the same function and add another branch. With the fifth, someone accidentally breaks the second carrier’s calculation. The bug is not in the new code but in code that had worked for months.',
+  problem: 'Your payment method has worked with card and transfer for months. For the QR code you open the same method, add another branch and break the card branch without noticing. The bug is not in the new code but in the code that worked.',
   idea: [
-    'The Open/Closed Principle asks that a module be open to extension and closed to modification. New behavior is added by writing new code where possible, while working, tested code stays as it is.',
-    'You get there by finding the part that varies and putting it behind a contract (an interface). The main module knows the contract, not who fulfills it.',
-    '“Closed” does not mean “never touched”. You still open code to fix bugs. It is closed against one kind of change you anticipated; here, that is “a new carrier”. The startup code that wires objects together also changes to register the new part, and that is normal.',
+    'Find the part that varies and put it behind an interface. Here, that is the way to pay. Checkout knows only the PaymentMethod interface, not whether a card or a QR code is behind it.',
+    '“Without touching” does not mean “never open it”. You still open code to fix bugs. What you avoid is opening the same code again for every new way to pay.',
+    'The startup code that adds the new class to the list also changes, and that is normal.',
   ],
-  bad: 'All carriers share the same code. Adding one means testing all of them again.',
-  good: 'A new carrier is a new part that fulfills the shared contract. The shipping service does not change.',
+  bad: 'Every way to pay is in the same method. Adding the QR code means testing card and transfer again.',
+  good: 'The QR code arrived as a new class. Card, transfer and Checkout did not change.',
   avoidWhen: [
     'The options really are fixed. For a state with two values, a plain if is easier to read.',
     'You do not know the direction of change yet. An abstraction built on the first example often abstracts the wrong thing; waiting for the second or third is cheap.',
@@ -37,8 +37,8 @@ export const ocp: Lesson = {
   ],
   quiz: [
     { question: 'Which of these fits OCP best?', options: ['Adding an else if to ReportService for a new report format', 'Writing a new class for the format and registering it in the startup code', 'Copying ReportService into ReportService2'], answer: 1, why: 'The working service stays the same. The only existing place that changes is the code that wires the parts together.' },
-    { question: 'You found a calculation bug in ShippingService. What do you do under OCP?', options: ['The class is closed, so I fix it in a subclass', 'I open the class and fix the bug', 'I compensate for the bug in the calling code'], answer: 1, why: 'The principle does not forbid bug fixes. It aims to reduce the need to open old code when adding new behavior.' },
-    { question: 'You turned an if chain into a lookup table inside the same class ({ fast: ..., economy: ... }). What did you gain?', options: ['The class is now fully closed to new carriers', 'Nothing, the two are identical', 'Tidier code, but the class still changes for a new carrier'], answer: 2, why: 'The table is easier to read. To close the class, the contents of the table must come from outside.' },
+    { question: 'You found a calculation bug in Card. What do you do under OCP?', options: ['The class is closed, so I fix it in a subclass', 'I open the class and fix the bug', 'I compensate for the bug in the calling code'], answer: 1, why: 'The principle does not forbid bug fixes. It aims to reduce the need to open old code when adding new behavior.' },
+    { question: 'You turned an if chain into a lookup table inside the same class ({ card: ..., transfer: ... }). What did you gain?', options: ['The class is now fully closed to new ways to pay', 'Nothing, the two are identical', 'Tidier code, but the class still changes for a new way to pay'], answer: 2, why: 'The table is easier to read. To close the class, the contents of the table must come from outside.' },
     { question: 'When is it better to postpone an abstraction?', options: ['You have one notification channel and may never get a second', 'Three payment providers were added in the last three sprints', 'Other teams will write the plugins'], answer: 0, why: 'An abstraction built without evidence adds complexity and often sits in the wrong place.' },
   ],
   further: [
@@ -49,14 +49,14 @@ export const ocp: Lesson = {
 };
 
 export const lsp: Lesson = {
-  problem: 'Your backup code expects a Storage and has worked for months. One day it is given a ReadOnlyStorage. The compiler does not object, because the type fits. The code crashes in the middle of the night, at the moment it writes.',
+  problem: 'The player shows the +10 button for every Video. Live counts as a Video too, so the code compiles without complaint. The stream stops for the first person who presses the button during a live match.',
   idea: [
-    'The Liskov Substitution Principle asks that a subtype work wherever its supertype is expected. Calling code should not need to know which subtype it was handed.',
-    'It is about the promise made, not the method signatures. A subtype cannot demand more, deliver less, or break the rules its supertype protects.',
-    'The symptoms are familiar: methods that throw “not supported”, overrides left empty, and ifs in calling code that check for a subtype. They usually mean the hierarchy is wrong.',
+    'Code that uses the parent class should not need to know which subclass it was handed.',
+    'It is about the promise made, not the method names. A subclass cannot demand more, deliver less, or break the rules its parent protects.',
+    'The symptoms are familiar: methods that throw “not supported”, overrides left empty, and ifs that check for a subclass. The fix is usually a better hierarchy: Live extends Playable, not Video.',
   ],
-  bad: 'The read-only store poses as a subtype of a writable store but cannot keep the promise to write.',
-  good: 'Reading and writing are separate promises. Code that writes asks for Writable, so misuse is prevented up front.',
+  bad: 'The live stream poses as a video but cannot keep the promise to skip ahead.',
+  good: 'Only Video promises to skip ahead. The live stream never makes that promise, so it cannot break it.',
   avoidWhen: [
     'The principle applies to inheritance and interfaces. Where there is no subtype relationship, there is no need to force it.',
     'If the contract says from the start that an operation may be unsupported, throwing is not a violation. It should still be a last resort, because it forces callers to check.',
@@ -70,14 +70,14 @@ export const lsp: Lesson = {
 };
 
 export const isp: Lesson = {
-  problem: 'You are adding a lamp to your smart home app. The SmartDevice interface also requires temperature control and music playback, so you write empty methods and move on. Then someone adds a volume parameter to play, and the lamp class, which has nothing to do with music, no longer compiles.',
+  problem: 'You reuse the Device interface, written for a TV, for a lamp. The interface also asks for channel and volume, so you write empty methods and move on. The app draws a button for every method, and the lamp ends up with two buttons that do nothing.',
   idea: [
-    'The Interface Segregation Principle asks that no code depend on methods it does not use. Prefer small contracts shaped by what the user of the code needs over one large contract.',
-    'The boundary is set by the code that uses the interface, not by the class that implements it. If “evening mode” only needs an on switch, that is all it should ask for.',
+    'The boundary is set by the code that uses the interface, not by the class that implements it. If the “turn everything on” button only needs turnOn, that is all it should ask for.',
+    'A device can fulfill several small interfaces. A lamp turns on and dims. A TV turns on and changes channel and volume.',
     'It is a close relative of LSP. A bloated interface leads to empty or throwing methods, and those break LSP.',
   ],
   bad: 'The lamp carries two methods it will never use and is affected whenever they change.',
-  good: 'Each device states only what it can do. A device with several abilities fulfills several contracts.',
+  good: 'Each device states only what it can do. The lamp knows nothing about channel or volume.',
   avoidWhen: [
     'The methods are always used together. Splitting inseparable parts such as read and close only adds clutter.',
     'You have started writing one interface per method. The goal is the contract that fits its user best, not the smallest one.',
@@ -85,26 +85,27 @@ export const isp: Lesson = {
   quiz: [
     { question: 'What best determines the boundary of an interface?', options: ['The needs of the code that uses it', 'All the methods of the implementing class', 'The number of classes in the project'], answer: 0, why: 'A contract describes what its user wants.' },
     { question: 'Which is a typical sign of an ISP violation?', options: ['A class implements two interfaces', 'Empty methods written just to satisfy an interface', 'An interface has three methods'], answer: 1, why: 'An empty method shows that the class was forced into a contract it does not want.' },
-    { question: 'read and close are called together every time. Should you separate them?', options: ['Yes, an interface should have one method', 'Yes, SRP requires it', 'No, users need both'], answer: 2, why: 'If no user depends on a method it does not need, splitting brings no benefit.' },
+    { question: 'changeChannel and setVolume are called together every time. Should you separate them?', options: ['Yes, an interface should have one method', 'Yes, SRP requires it', 'No, users need both'], answer: 2, why: 'If no user depends on a method it does not need, splitting brings no benefit.' },
   ],
   further: [],
 };
 
 export const dip: Lesson = {
-  problem: 'You want to test order confirmation, but every test run sends a real email. When the company moves from email to text messages, you have to open OrderService even though the order rules have not changed at all.',
+  problem: 'The taxi app creates the map inside itself. When the map service goes down, you have to open the code of a working app to switch to a backup. Every test connects to the real map service too.',
   idea: [
-    'The Dependency Inversion Principle asks that business rules not depend on technical details; both should depend on an abstraction. Email, databases and file systems are details.',
-    'What gets inverted is who owns the contract. The order module defines Notifier in its own terms, and the SMTP code conforms to it. The detail depends on the business rule, not the other way round.',
+    'Calling a taxi is the main job. Which map service is used is a detail, and so are the database and the email service.',
+    'What gets inverted is who owns the interface. The taxi app writes Maps for its own needs, and the map services conform to it.',
+    'The interface does not switch to the backup by itself, it makes switching easy. The code that starts the app decides which map to pass in.',
     'Dependency injection is not the principle itself but one way to apply it: an object receives what it needs instead of creating it. You do not need a framework for this; a constructor is enough.',
   ],
-  bad: 'OrderService creates the SMTP class itself. It cannot be tested without a real mail server.',
-  good: 'The order rule only says “notify the customer”. Tests pass in a fake, production passes in SMTP.',
+  bad: 'TaxiApp creates the map itself. When the map goes down, you cannot pass in another one.',
+  good: 'TaxiApp only asks “how many minutes?”. Production passes in CityMap, BackupMap if that is down, and tests pass in a fake map.',
   avoidWhen: [
     'The dependency is stable. Abstracting the standard library’s string or list classes gains nothing.',
     'The interface is an exact copy of a single class, with no need for testing or change. Then it only makes the code harder to read.',
   ],
   quiz: [
-    { question: 'Where does the Notifier interface belong?', options: ['Next to the SMTP library', 'Next to the order module that uses it', 'In a shared package that holds all interfaces'], answer: 1, why: 'The business rule owns the contract. That is exactly the dependency being inverted.' },
+    { question: 'Where does the Maps interface belong?', options: ['Next to the library of the map service', 'Next to the taxi app that uses it', 'In a shared package that holds all interfaces'], answer: 1, why: 'The main job owns the interface. That is exactly the dependency being inverted.' },
     { question: 'How are dependency injection and DIP related?', options: ['They are the same thing', 'DIP can only be applied with a DI framework', 'DI is one way to apply DIP'], answer: 2, why: 'You can also inject a concrete class. Then you have DI, but you still depend on a detail.' },
     { question: 'Which of these gains the least from an abstraction?', options: ['A payment provider', 'The standard library’s list class', 'An email service'], answer: 1, why: 'Hiding a stable dependency without side effects brings no benefit.' },
   ],

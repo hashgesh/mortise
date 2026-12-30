@@ -1,12 +1,12 @@
-class SmtpMailer:
-    def send_mail(self, to: str, text: str) -> None:
-        ...  # SMTP bağlantısı
+class CityMap:
+    def minutes(self, start: str, end: str) -> int:
+        return 3  # Harita servisine bağlanır
 
 
-class OrderService:
+class TaxiApp:
     def __init__(self):
-        # İş kuralı, teknik detayı kendisi seçiyor
-        self.mailer = SmtpMailer()
+        # Ana iş haritayı kendisi seçiyor: servis çökerse uygulama da durur
+        self.map = CityMap()
 
-    def confirm(self, customer: str) -> None:
-        self.mailer.send_mail(customer, "Siparişin onaylandı")
+    def call(self, start: str, end: str) -> str:
+        return f"Taksi yolda, {self.map.minutes(start, end)} dakika"

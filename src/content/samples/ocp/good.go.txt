@@ -1,21 +1,32 @@
-package shipping
+package checkout
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
-type Carrier interface {
-	Cost(kg float64) float64
-}
+type PaymentMethod interface{ Pay(amount float64) }
 
-type FastCarrier struct{}
+type Card struct{}
 
-func (FastCarrier) Cost(kg float64) float64 { return 40 + kg*6 }
+func (Card) Pay(amount float64) { fmt.Println("Kart:", amount, "TL") }
 
-type Service struct{ Carriers map[string]Carrier }
+type Transfer struct{}
 
-func (s Service) Cost(id string, kg float64) (float64, error) {
-	carrier, ok := s.Carriers[id]
+func (Transfer) Pay(amount float64) { fmt.Println("Havale:", amount, "TL") }
+
+// Yeni yöntem: yukarıdaki tipler de Checkout da değişmedi
+type Qr struct{}
+
+func (Qr) Pay(amount float64) { fmt.Println("QR kod:", amount, "TL") }
+
+type Checkout struct{ Methods map[string]PaymentMethod }
+
+func (c Checkout) Pay(id string, amount float64) error {
+	method, ok := c.Methods[id]
 	if !ok {
-		return 0, errors.New("bilinmeyen firma")
+		return errors.New("bilinmeyen ödeme yöntemi")
 	}
-	return carrier.Cost(kg), nil
+	method.Pay(amount)
+	return nil
 }

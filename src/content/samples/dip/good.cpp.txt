@@ -1,24 +1,33 @@
 #include <string>
 
-// Sözleşme iş kuralının ihtiyacına göre yazılır
-struct Notifier {
-    virtual ~Notifier() = default;
-    virtual void notify(const std::string& customer, const std::string& text) = 0;
+// Arayüz, taksi uygulamasının ihtiyacına göre yazılır
+struct Maps {
+    virtual ~Maps() = default;
+    virtual int minutes(const std::string& from, const std::string& to) const = 0;
 };
 
-class OrderService {
-    Notifier& notifier;
+class TaxiApp {
+    const Maps& map;
 
 public:
-    explicit OrderService(Notifier& n) : notifier(n) {}
+    explicit TaxiApp(const Maps& m) : map(m) {}
 
-    void confirm(const std::string& customer) {
-        notifier.notify(customer, "Siparişin onaylandı");
+    std::string call(const std::string& from, const std::string& to) const {
+        return "Taksi yolda, " + std::to_string(map.minutes(from, to)) + " dakika";
     }
 };
 
-struct SmtpNotifier : Notifier {
-    void notify(const std::string& customer, const std::string& text) override {
-        /* SMTP bağlantısı */
+struct CityMap : Maps {
+    int minutes(const std::string& from, const std::string& to) const override {
+        /* Harita servisine bağlanır */
+        return 3;
+    }
+};
+
+// CityMap çökerse TaxiApp'e bu verilir, TaxiApp değişmez
+struct BackupMap : Maps {
+    int minutes(const std::string& from, const std::string& to) const override {
+        /* Yedek servise bağlanır */
+        return 3;
     }
 };

@@ -1,18 +1,17 @@
-interface Switchable { turnOn(): void }
-interface Heater { setTemperature(celsius: number): void }
-interface Player { play(song: string): void }
-
-class Lamp implements Switchable {
-  turnOn() {
-    console.log('Lamba açık');
-  }
+interface Power { turnOn(): void }
+interface Light { dim(percent: number): void }
+interface Tv {
+  changeChannel(channel: number): void;
+  setVolume(level: number): void;
 }
 
-class AirConditioner implements Switchable, Heater {
-  turnOn() {
-    console.log('Klima açık');
-  }
-  setTemperature(celsius: number) {
-    console.log(`Hedef: ${celsius}`);
-  }
+class Lamp implements Power, Light {
+  turnOn() { console.log('Lamba açık'); }
+  dim(percent: number) { console.log(`Parlaklık: %${percent}`); }
+}
+
+class Television implements Power, Tv {
+  turnOn() { console.log('Televizyon açık'); }
+  changeChannel(channel: number) { console.log(`Kanal: ${channel}`); }
+  setVolume(level: number) { console.log(`Ses: ${level}`); }
 }

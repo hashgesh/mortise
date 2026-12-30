@@ -1,16 +1,30 @@
-// Sözleşme iş kuralının ihtiyacına göre yazılır
-interface INotifier
+// Arayüz, taksi uygulamasının ihtiyacına göre yazılır
+interface IMaps
 {
-    void Notify(string customer, string text);
+    int Minutes(string from, string to);
 }
 
-class OrderService(INotifier notifier)
+class TaxiApp(IMaps map)
 {
-    public void Confirm(string customer) =>
-        notifier.Notify(customer, "Siparişin onaylandı");
+    public string Call(string from, string to) =>
+        $"Taksi yolda, {map.Minutes(from, to)} dakika";
 }
 
-class SmtpNotifier : INotifier
+class CityMap : IMaps
 {
-    public void Notify(string customer, string text) { /* SMTP bağlantısı */ }
+    public int Minutes(string from, string to)
+    {
+        /* Harita servisine bağlanır */
+        return 3;
+    }
+}
+
+// CityMap çökerse TaxiApp'e bu verilir, TaxiApp değişmez
+class BackupMap : IMaps
+{
+    public int Minutes(string from, string to)
+    {
+        /* Yedek servise bağlanır */
+        return 3;
+    }
 }

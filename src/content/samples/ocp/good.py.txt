@@ -1,20 +1,31 @@
 from typing import Protocol
 
 
-class Carrier(Protocol):
-    def cost(self, kg: float) -> float: ...
+class PaymentMethod(Protocol):
+    def pay(self, amount: float) -> None: ...
 
 
-class FastCarrier:
-    def cost(self, kg: float) -> float:
-        return 40 + kg * 6
+class Card:
+    def pay(self, amount: float) -> None:
+        print(f"Kart: {amount} TL")
 
 
-class ShippingService:
-    def __init__(self, carriers: dict[str, Carrier]):
-        self.carriers = carriers
+class Transfer:
+    def pay(self, amount: float) -> None:
+        print(f"Havale: {amount} TL")
 
-    def cost(self, carrier_id: str, kg: float) -> float:
-        if carrier_id not in self.carriers:
-            raise ValueError("Bilinmeyen firma")
-        return self.carriers[carrier_id].cost(kg)
+
+# Yeni yöntem: yukarıdaki sınıflar da Checkout da değişmedi
+class Qr:
+    def pay(self, amount: float) -> None:
+        print(f"QR kod: {amount} TL")
+
+
+class Checkout:
+    def __init__(self, methods: dict[str, PaymentMethod]):
+        self.methods = methods
+
+    def pay(self, method_id: str, amount: float) -> None:
+        if method_id not in self.methods:
+            raise ValueError("Bilinmeyen ödeme yöntemi")
+        self.methods[method_id].pay(amount)

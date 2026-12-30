@@ -1,18 +1,29 @@
-// Sözleşme iş kuralının ihtiyacına göre yazılır
-interface Notifier {
-    void notify(String customer, String text);
+// Arayüz, taksi uygulamasının ihtiyacına göre yazılır
+interface Maps {
+    int minutes(String from, String to);
 }
 
-class OrderService {
-    private final Notifier notifier;
+class TaxiApp {
+    private final Maps map;
 
-    OrderService(Notifier notifier) { this.notifier = notifier; }
+    TaxiApp(Maps map) { this.map = map; }
 
-    void confirm(String customer) {
-        notifier.notify(customer, "Siparişin onaylandı");
+    String call(String from, String to) {
+        return "Taksi yolda, " + map.minutes(from, to) + " dakika";
     }
 }
 
-class SmtpNotifier implements Notifier {
-    public void notify(String customer, String text) { /* SMTP bağlantısı */ }
+class CityMap implements Maps {
+    public int minutes(String from, String to) {
+        /* Harita servisine bağlanır */
+        return 3;
+    }
+}
+
+// CityMap çökerse TaxiApp'e bu verilir, TaxiApp değişmez
+class BackupMap implements Maps {
+    public int minutes(String from, String to) {
+        /* Yedek servise bağlanır */
+        return 3;
+    }
 }

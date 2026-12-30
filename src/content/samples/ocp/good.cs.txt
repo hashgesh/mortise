@@ -1,17 +1,30 @@
-interface ICarrier
+interface IPaymentMethod
 {
-    double Cost(double kg);
+    void Pay(decimal amount);
 }
 
-class FastCarrier : ICarrier
+class Card : IPaymentMethod
 {
-    public double Cost(double kg) => 40 + kg * 6;
+    public void Pay(decimal amount) => Console.WriteLine($"Kart: {amount} TL");
 }
 
-class ShippingService(IReadOnlyDictionary<string, ICarrier> carriers)
+class Transfer : IPaymentMethod
 {
-    public double Cost(string id, double kg) =>
-        carriers.TryGetValue(id, out var carrier)
-            ? carrier.Cost(kg)
-            : throw new ArgumentException("Bilinmeyen firma");
+    public void Pay(decimal amount) => Console.WriteLine($"Havale: {amount} TL");
+}
+
+// Yeni yöntem: yukarıdaki sınıflar da Checkout da değişmedi
+class Qr : IPaymentMethod
+{
+    public void Pay(decimal amount) => Console.WriteLine($"QR kod: {amount} TL");
+}
+
+class Checkout(IReadOnlyDictionary<string, IPaymentMethod> methods)
+{
+    public void Pay(string id, decimal amount)
+    {
+        if (!methods.TryGetValue(id, out var method))
+            throw new ArgumentException("Bilinmeyen ödeme yöntemi");
+        method.Pay(amount);
+    }
 }

@@ -36,8 +36,8 @@ export function IspVisual() {
       good={{
         picture: picture([t.power, t.dim], t.goodResult), result: t.goodResult,
         code: [
-          { text: 'interface Light { turnOn() dim() }' }, { text: 'interface Tv { changeChannel() setVolume() }' },
-          { text: 'class Lamp implements Light', note: t.enough, mood: 'good' },
+          { text: 'interface Power { turnOn() }' }, { text: 'interface Light { dim() }' },
+          { text: 'interface Tv { changeChannel() setVolume() }' }, { text: 'class Lamp implements Power, Light', note: t.enough, mood: 'good' },
         ],
       }}
     />

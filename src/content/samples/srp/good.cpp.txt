@@ -1,27 +1,35 @@
-#include <fstream>
+#include <cstdio>
 #include <numeric>
 #include <string>
 #include <vector>
 
-class Invoice {
-    std::vector<double> lines;
+struct Card {
+    virtual ~Card() = default;
+    virtual void charge(double amount) = 0;
+};
 
-public:
-    explicit Invoice(std::vector<double> l) : lines(std::move(l)) {}
+// Hesap: fişin diline bakmaz
+struct Bill {
+    std::vector<double> prices;
 
     double total() const {
-        return std::accumulate(lines.begin(), lines.end(), 0.0) * 1.20;
+        return std::accumulate(prices.begin(), prices.end(), 0.0);
     }
 };
 
-struct InvoiceHtml {
-    std::string render(const Invoice& invoice) const {
-        return "<b>" + std::to_string(invoice.total()) + "</b>";
+// Görünüm: fişin dili burada değişir, para değişmez
+struct ReceiptView {
+    std::vector<std::string> print(const Bill& bill) const {
+        std::vector<std::string> lines;
+        for (double price : bill.prices) {
+            char text[32];
+            std::snprintf(text, sizeof text, "%.2f", price);
+            lines.push_back(text);
+        }
+        return lines;
     }
 };
 
-struct InvoiceArchive {
-    void save(const std::string& path, const std::string& content) const {
-        std::ofstream(path) << content;
-    }
+struct Payment {
+    void pay(const Bill& bill, Card& card) const { card.charge(bill.total()); }
 };

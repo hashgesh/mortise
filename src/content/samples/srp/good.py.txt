@@ -1,19 +1,25 @@
-from pathlib import Path
+from typing import Protocol
 
 
-class Invoice:
-    def __init__(self, lines: list[float]):
-        self.lines = lines
+class Card(Protocol):
+    def charge(self, amount: float) -> None: ...
+
+
+# Hesap: fişin diline bakmaz
+class Bill:
+    def __init__(self, prices: list[float]):
+        self.prices = prices
 
     def total(self) -> float:
-        return sum(self.lines) * 1.20
+        return sum(self.prices)
 
 
-class InvoiceHtml:
-    def render(self, invoice: Invoice) -> str:
-        return f"<b>{invoice.total()}</b>"
+# Görünüm: fişin dili burada değişir, para değişmez
+class ReceiptView:
+    def print(self, bill: Bill) -> list[str]:
+        return [f"{price:.2f}" for price in bill.prices]
 
 
-class InvoiceArchive:
-    def save(self, path: Path, content: str) -> None:
-        path.write_text(content)
+class Payment:
+    def pay(self, bill: Bill, card: Card) -> None:
+        card.charge(bill.total())

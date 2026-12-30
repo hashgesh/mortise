@@ -1,14 +1,21 @@
-package shipping
+package checkout
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
-func Cost(carrier string, kg float64) (float64, error) {
-	switch carrier {
-	case "hizli":
-		return 40 + kg*6, nil
-	case "ekonomik":
-		return 25 + kg*4, nil
+// Her yeni yöntemde bu fonksiyon açılır, kart ve havale de risk alır
+func Pay(method string, amount float64) error {
+	switch method {
+	case "card":
+		fmt.Println("Kart:", amount, "TL")
+	case "transfer":
+		fmt.Println("Havale:", amount, "TL")
+	case "qr":
+		fmt.Println("QR kod:", amount, "TL")
+	default:
+		return errors.New("bilinmeyen ödeme yöntemi")
 	}
-	// Her yeni firma için bu fonksiyon açılır
-	return 0, errors.New("bilinmeyen firma")
+	return nil
 }

@@ -1,18 +1,31 @@
-package order
+package taxi
 
-// Sözleşme iş kuralının ihtiyacına göre yazılır
-type Notifier interface {
-	Notify(customer, text string)
+import "fmt"
+
+// Arayüz, taksi uygulamasının ihtiyacına göre yazılır
+type Maps interface {
+	Minutes(from, to string) int
 }
 
-type Service struct{ notifier Notifier }
+type App struct{ maps Maps }
 
-func NewService(n Notifier) Service { return Service{notifier: n} }
+func NewApp(maps Maps) App { return App{maps: maps} }
 
-func (s Service) Confirm(customer string) {
-	s.notifier.Notify(customer, "Siparişin onaylandı")
+func (a App) Call(from, to string) string {
+	return fmt.Sprintf("Taksi yolda, %d dakika", a.maps.Minutes(from, to))
 }
 
-type SMTPNotifier struct{}
+type CityMap struct{}
 
-func (SMTPNotifier) Notify(customer, text string) { /* SMTP bağlantısı */ }
+func (CityMap) Minutes(from, to string) int {
+	/* Harita servisine bağlanır */
+	return 3
+}
+
+// CityMap çökerse NewApp'e bu verilir, App değişmez
+type BackupMap struct{}
+
+func (BackupMap) Minutes(from, to string) int {
+	/* Yedek servise bağlanır */
+	return 3
+}

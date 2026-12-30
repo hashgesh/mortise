@@ -1,12 +1,15 @@
-class SmtpMailer {
-    void sendMail(String to, String text) { /* SMTP bağlantısı */ }
+class CityMap {
+    int minutes(String from, String to) {
+        /* Harita servisine bağlanır */
+        return 3;
+    }
 }
 
-class OrderService {
-    // İş kuralı, teknik detayı kendisi seçiyor
-    private final SmtpMailer mailer = new SmtpMailer();
+class TaxiApp {
+    // Ana iş haritayı kendisi seçiyor: servis çökerse uygulama da durur
+    private final CityMap map = new CityMap();
 
-    void confirm(String customer) {
-        mailer.sendMail(customer, "Siparişin onaylandı");
+    String call(String from, String to) {
+        return "Taksi yolda, " + map.minutes(from, to) + " dakika";
     }
 }

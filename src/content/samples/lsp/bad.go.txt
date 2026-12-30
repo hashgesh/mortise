@@ -1,17 +1,22 @@
-package storage
+package player
 
-type Storage interface {
-	Read(key string) string
-	Write(key, value string)
+import "fmt"
+
+type Video interface {
+	Play()
+	Skip(seconds int)
 }
 
-type ReadOnly struct{ data map[string]string }
+type Live struct{}
 
-func (r ReadOnly) Read(key string) string { return r.data[key] }
+func (Live) Play() { fmt.Println("Oynatılıyor") }
 
 // Go'da kalıtım yok, ama interface'in sözü yine bozulabilir
-func (r ReadOnly) Write(key, value string) {
-	panic("desteklenmiyor")
+func (Live) Skip(seconds int) {
+	panic("ileri sarılamıyor")
 }
 
-var _ Storage = ReadOnly{}
+// Live da bir Video sayılıyor: +10 düğmesi canlı yayında hata verir
+func PressPlus10(video Video) { video.Skip(10) }
+
+var _ Video = Live{}

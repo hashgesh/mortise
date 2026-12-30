@@ -1,15 +1,20 @@
-interface ISwitchable { void TurnOn(); }
-interface IHeater { void SetTemperature(int celsius); }
-interface IPlayer { void Play(string song); }
-
-class Lamp : ISwitchable
+interface IPower { void TurnOn(); }
+interface ILight { void Dim(int percent); }
+interface ITv
 {
-    public void TurnOn() => Console.WriteLine("Lamba açık");
+    void ChangeChannel(int channel);
+    void SetVolume(int level);
 }
 
-class AirConditioner : ISwitchable, IHeater
+class Lamp : IPower, ILight
 {
-    public void TurnOn() => Console.WriteLine("Klima açık");
-    public void SetTemperature(int celsius) =>
-        Console.WriteLine($"Hedef: {celsius}");
+    public void TurnOn() => Console.WriteLine("Lamba açık");
+    public void Dim(int percent) => Console.WriteLine($"Parlaklık: %{percent}");
+}
+
+class Television : IPower, ITv
+{
+    public void TurnOn() => Console.WriteLine("Televizyon açık");
+    public void ChangeChannel(int channel) => Console.WriteLine($"Kanal: {channel}");
+    public void SetVolume(int level) => Console.WriteLine($"Ses: {level}");
 }

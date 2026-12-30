@@ -1,32 +1,21 @@
-from typing import Protocol
+class Playable:
+    def play(self) -> None:
+        print("Oynatılıyor")
 
 
-class Readable(Protocol):
-    def read(self, key: str) -> str | None: ...
-
-
-class Writable(Readable, Protocol):
-    def write(self, key: str, value: str) -> None: ...
-
-
-class ArchiveStorage:
-    """Yalnızca Readable sözünü verir."""
-
-    def __init__(self, data: dict[str, str]):
-        self._data = dict(data)
-
-    def read(self, key: str) -> str | None:
-        return self._data.get(key)
-
-
-class MemoryStorage:
-    """Writable sözünü verir ve tutar."""
-
+class Video(Playable):
     def __init__(self):
-        self._data: dict[str, str] = {}
+        self.second = 0
 
-    def read(self, key: str) -> str | None:
-        return self._data.get(key)
+    def skip(self, seconds: int) -> None:
+        self.second += seconds
 
-    def write(self, key: str, value: str) -> None:
-        self._data[key] = value
+
+# İleri sarma sözü vermiyor, o yüzden bozamıyor
+class Live(Playable):
+    pass
+
+
+# +10 düğmesi yalnızca ileri sarılabilen videolar için
+def press_plus_10(video: Video) -> None:
+    video.skip(10)

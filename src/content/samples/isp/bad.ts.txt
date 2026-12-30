@@ -1,15 +1,15 @@
-interface SmartDevice {
+interface Device {
   turnOn(): void;
-  setTemperature(celsius: number): void;
-  play(song: string): void;
+  dim(percent: number): void;
+  changeChannel(channel: number): void;
+  setVolume(level: number): void;
 }
 
-class Lamp implements SmartDevice {
-  turnOn() {
-    console.log('Lamba açık');
-  }
+class Lamp implements Device {
+  turnOn() { console.log('Lamba açık'); }
+  dim(percent: number) { console.log(`Parlaklık: %${percent}`); }
 
   // Lambanın bunlarla işi yok
-  setTemperature() {}
-  play() {}
+  changeChannel() {}
+  setVolume() {}
 }

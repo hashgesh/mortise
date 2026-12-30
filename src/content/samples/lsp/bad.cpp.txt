@@ -1,23 +1,23 @@
-#include <map>
+#include <iostream>
 #include <stdexcept>
-#include <string>
 
-class Storage {
+class Video {
 protected:
-    std::map<std::string, std::string> data;
+    int second = 0;
 
 public:
-    virtual ~Storage() = default;
-    std::string read(const std::string& key) const { return data.at(key); }
-    virtual void write(const std::string& key, const std::string& value) {
-        data[key] = value;
-    }
+    virtual ~Video() = default;
+    void play() const { std::cout << "Oynatılıyor\n"; }
+    virtual void skip(int seconds) { second += seconds; }
 };
 
-class ReadOnlyStorage : public Storage {
+class Live : public Video {
 public:
     // Üst sınıfın verdiği söz bozuluyor
-    void write(const std::string&, const std::string&) override {
-        throw std::logic_error("Desteklenmiyor");
+    void skip(int) override {
+        throw std::logic_error("İleri sarılamıyor");
     }
 };
+
+// Live da bir Video sayılıyor: +10 düğmesi canlı yayında hata verir
+void pressPlus10(Video& video) { video.skip(10); }

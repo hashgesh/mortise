@@ -1,20 +1,22 @@
-import { writeFileSync } from 'node:fs';
+interface Card { charge(amount: number): void }
 
-class Invoice {
-  constructor(private lines: number[]) {}
+class Receipt {
+  constructor(private prices: number[]) {}
 
-  // Muhasebe kuralı
+  // Görünüm: fiş İngilizce oldu, 40,50 yerine 40.50 yazıyor
+  print() {
+    return this.prices.map((price) => price.toFixed(2));
+  }
+
+  // Hesap: fişi hâlâ Türkçe okuyor, 40.50 yerine 4050 buluyor
   total() {
-    return this.lines.reduce((sum, x) => sum + x, 0) * 1.2;
+    return this.print()
+      .map((text) => Number(text.replace('.', '').replace(',', '.')))
+      .reduce((sum, x) => sum + x, 0);
   }
 
-  // Görünüm
-  toHtml() {
-    return `<b>${this.total()}</b>`;
-  }
-
-  // Depolama
-  save(path: string) {
-    writeFileSync(path, this.toHtml());
+  // Ödeme: yanlış toplamı çekiyor
+  pay(card: Card) {
+    card.charge(this.total());
   }
 }

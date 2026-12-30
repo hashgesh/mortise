@@ -1,8 +1,9 @@
-class ShippingService {
-  cost(carrier: string, kg: number) {
-    if (carrier === 'hizli') return 40 + kg * 6;
-    if (carrier === 'ekonomik') return 25 + kg * 4;
-    // Her yeni firma için bu sınıf açılır
-    throw new Error('Bilinmeyen firma');
+class Checkout {
+  // Her yeni yöntemde bu metot açılır, kart ve havale de risk alır
+  pay(method: string, amount: number) {
+    if (method === 'card') console.log(`Kart: ${amount} TL`);
+    else if (method === 'transfer') console.log(`Havale: ${amount} TL`);
+    else if (method === 'qr') console.log(`QR kod: ${amount} TL`);
+    else throw new Error('Bilinmeyen ödeme yöntemi');
   }
 }

@@ -1,24 +1,26 @@
-package storage
+package player
 
-type Reader interface {
-	Read(key string) string
+import "fmt"
+
+type Playable interface{ Play() }
+
+type Skippable interface {
+	Playable
+	Skip(seconds int)
 }
 
-type Writer interface {
-	Reader
-	Write(key, value string)
-}
+type Video struct{ second int }
 
-type Archive struct{ data map[string]string }
+func (*Video) Play()              { fmt.Println("Oynatılıyor") }
+func (v *Video) Skip(seconds int) { v.second += seconds }
 
-func (a Archive) Read(key string) string { return a.data[key] }
+// İleri sarma sözü vermiyor, o yüzden bozamıyor
+type Live struct{}
 
-type Memory struct{ data map[string]string }
+func (Live) Play() { fmt.Println("Oynatılıyor") }
 
-func NewMemory() Memory { return Memory{data: map[string]string{}} }
+// +10 düğmesi yalnızca ileri sarılabilen videolar için
+func PressPlus10(video Skippable) { video.Skip(10) }
 
-func (m Memory) Read(key string) string  { return m.data[key] }
-func (m Memory) Write(key, value string) { m.data[key] = value }
-
-var _ Reader = Archive{}
-var _ Writer = Memory{}
+var _ Skippable = &Video{}
+var _ Playable = Live{}
