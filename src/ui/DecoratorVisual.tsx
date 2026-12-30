@@ -1,9 +1,8 @@
-import { Fragment, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useMessages } from '../store';
+import { Compare } from './Compare';
 
 type Layer = 'gray' | 'frame' | 'date';
-const layers: Layer[] = ['gray', 'frame', 'date'];
-const classes = { gray: 'Grayscale', frame: 'Framed', date: 'Dated' };
 
 /** Each one takes a picture and gives back a picture, just like the pattern does. */
 const add: Record<Layer, (inner: ReactNode) => ReactNode> = {
@@ -24,42 +23,32 @@ const photo = (
   </>
 );
 
-/** The code for a picture, one line for each object inside another. */
-const code = (order: Layer[]) => [...order].reverse().map((id, i) => `${'\t'.repeat(i)}new ${classes[id]}(`).concat(`${'\t'.repeat(order.length)}new Photo()${')'.repeat(order.length)}`);
+const Photo = ({ layers }: { layers: Layer[] }) => (
+  <svg viewBox="0 0 200 150" aria-hidden="true">{layers.reduce<ReactNode>((inner, id) => add[id](inner), photo)}</svg>
+);
+
+/** Every combination needs its own class. */
+const combinations: [string, Layer[]][] = [
+  ['Photo', []], ['GrayPhoto', ['gray']], ['FramedPhoto', ['frame']], ['DatedPhoto', ['date']],
+  ['GrayFramed', ['gray', 'frame']], ['GrayDated', ['gray', 'date']], ['FramedDated', ['frame', 'date']], ['GrayFramedDated', ['gray', 'frame', 'date']],
+];
+/** Each feature is one class that goes on top of the previous picture. */
+const stack: [string, Layer[]][] = [['Photo', []], ['+ Gray', ['gray']], ['+ Framed', ['gray', 'frame']], ['+ Dated', ['gray', 'frame', 'date']]];
+
+const Album = ({ photos, label }: { photos: [string, Layer[]][]; label: string }) => (
+  <div className="album" role="img" aria-label={label}>
+    {photos.map(([name, layers]) => <div key={name}><Photo layers={layers} /><code>{name.split(/(?=[A-Z])/).map((word, i) => <span key={i}>{word}<wbr /></span>)}</code></div>)}
+  </div>
+);
 
 export function DecoratorVisual() {
   const t = useMessages().photo;
-  const [order, setOrder] = useState<Layer[]>(layers);
-  const steps = order.map((_, i) => order.slice(0, i + 1));
   return (
-    <section className="visual" aria-label={t.title}>
-      <p className="lead">{t.lead}</p>
-      <div className="strip">
-        <Picture label={t.photo} order={[]} />
-        {steps.map((step, i) => (
-          <Fragment key={step.join()}>
-            <span className="plus"><b>+</b>{t[order[i]]}</span>
-            <Picture label={[t.photo, ...step.map((id) => t[id])].join(' + ')} order={step} />
-          </Fragment>
-        ))}
-      </div>
-      <div className="row">
-        {layers.map((id) => (
-          <button key={id} aria-pressed={order.includes(id)} onClick={() => setOrder(order.includes(id) ? order.filter((x) => x !== id) : [...order, id])}>
-            {order.includes(id) ? '✓' : '+'} {t[id]}
-          </button>
-        ))}
-        <span>{t.hint}</span>
-      </div>
-    </section>
-  );
-}
-
-function Picture({ label, order }: { label: string; order: Layer[] }) {
-  return (
-    <figure>
-      <svg viewBox="0 0 200 150" role="img" aria-label={label}>{order.reduce<ReactNode>((inner, id) => add[id](inner), photo)}</svg>
-      <pre>{code(order).map((line, i) => <Fragment key={i}>{i === 0 ? <b>{line}</b> : line}{'\n'}</Fragment>)}</pre>
-    </figure>
+    <Compare
+      lead={t.lead}
+      rule={t.rule}
+      bad={{ picture: <Album photos={combinations} label={t.badResult} />, result: t.badResult, code: [{ text: 'new GrayFramedDated()' }] }}
+      good={{ picture: <Album photos={stack} label={t.goodResult} />, result: t.goodResult, code: [{ text: 'new Dated(new Framed(new Gray(new Photo())))' }] }}
+    />
   );
 }
