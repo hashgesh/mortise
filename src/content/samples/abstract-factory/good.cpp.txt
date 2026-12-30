@@ -1,0 +1,69 @@
+#include <memory>
+#include <string>
+#include <vector>
+
+using Items = std::vector<std::string>;
+
+struct Heading {
+    virtual ~Heading() = default;
+    virtual std::string render(const std::string& text) const = 0;
+};
+
+struct Bullets {
+    virtual ~Bullets() = default;
+    virtual std::string render(const Items& items) const = 0;
+};
+
+// Abstract factory: birbirine uyan parçaları birlikte verir
+struct Parts {
+    virtual ~Parts() = default;
+    virtual std::unique_ptr<Heading> createHeading() const = 0;
+    virtual std::unique_ptr<Bullets> createBullets() const = 0;
+};
+
+struct HtmlHeading : Heading {
+    std::string render(const std::string& text) const override { return "<h1>" + text + "</h1>\n"; }
+};
+
+struct HtmlBullets : Bullets {
+    std::string render(const Items& items) const override {
+        std::string out;
+        for (const auto& item : items) out += "<li>" + item + "</li>";
+        return "<ul>" + out + "</ul>";
+    }
+};
+
+struct MarkdownHeading : Heading {
+    std::string render(const std::string& text) const override { return "# " + text + "\n"; }
+};
+
+struct MarkdownBullets : Bullets {
+    std::string render(const Items& items) const override {
+        std::string out;
+        for (const auto& item : items) out += "- " + item + "\n";
+        return out;
+    }
+};
+
+struct HtmlParts : Parts {
+    std::unique_ptr<Heading> createHeading() const override { return std::make_unique<HtmlHeading>(); }
+    std::unique_ptr<Bullets> createBullets() const override { return std::make_unique<HtmlBullets>(); }
+};
+
+struct MarkdownParts : Parts {
+    std::unique_ptr<Heading> createHeading() const override { return std::make_unique<MarkdownHeading>(); }
+    std::unique_ptr<Bullets> createBullets() const override { return std::make_unique<MarkdownBullets>(); }
+};
+
+// Report hangi biçimle çalıştığını bilmiyor
+class Report {
+    std::unique_ptr<Heading> heading;
+    std::unique_ptr<Bullets> bullets;
+
+public:
+    explicit Report(const Parts& parts) : heading(parts.createHeading()), bullets(parts.createBullets()) {}
+
+    std::string render(const std::string& title, const Items& items) const {
+        return heading->render(title) + bullets->render(items);
+    }
+};

@@ -1,0 +1,38 @@
+interface Heading { render(text: string): string }
+interface Bullets { render(items: string[]): string }
+
+// Abstract factory: birbirine uyan parçaları birlikte verir
+interface Parts {
+  createHeading(): Heading;
+  createBullets(): Bullets;
+}
+
+class HtmlParts implements Parts {
+  createHeading() { return { render: (text: string) => `<h1>${text}</h1>\n` }; }
+  createBullets() {
+    return { render: (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` };
+  }
+}
+
+class MarkdownParts implements Parts {
+  createHeading() { return { render: (text: string) => `# ${text}\n` }; }
+  createBullets() { return { render: (items: string[]) => items.map((i) => `- ${i}`).join('\n') }; }
+}
+
+// Report hangi biçimle çalıştığını bilmiyor
+class Report {
+  private heading: Heading;
+  private bullets: Bullets;
+
+  constructor(parts: Parts) {
+    this.heading = parts.createHeading();
+    this.bullets = parts.createBullets();
+  }
+
+  render(title: string, items: string[]) {
+    return this.heading.render(title) + this.bullets.render(items);
+  }
+}
+
+const page = new Report(new HtmlParts()).render('Menu', ['Tea', 'Soup']);
+const note = new Report(new MarkdownParts()).render('Menu', ['Tea', 'Soup']);

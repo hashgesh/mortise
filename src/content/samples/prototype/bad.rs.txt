@@ -1,0 +1,33 @@
+use std::cell::RefCell;
+use std::rc::Rc;
+
+// Rust listeyi kazara paylaştırmaz, Rc ile bilerek istemen gerekir
+type Lines = Rc<RefCell<Vec<String>>>;
+
+enum Slide {
+    Text { title: String, lines: Lines },
+    Image { title: String, file: String, zoom: u32 },
+}
+
+struct Deck {
+    slides: Vec<Slide>,
+}
+
+impl Deck {
+    fn duplicate(&mut self, index: usize) {
+        // Her yeni slayt türü buraya bir dal daha ekler
+        let copy = match &self.slides[index] {
+            Slide::Text { title, lines } => Slide::Text {
+                title: title.clone(),
+                // Liste paylaşılıyor: kopyayı düzenlemek aslını da değiştirir
+                lines: Rc::clone(lines),
+            },
+            Slide::Image { title, file, zoom } => Slide::Image {
+                title: title.clone(),
+                file: file.clone(),
+                zoom: *zoom,
+            },
+        };
+        self.slides.insert(index + 1, copy);
+    }
+}

@@ -1,0 +1,25 @@
+// Prototype: her slayt kendi kopyasını çıkarır
+interface ISlide { ISlide Copy(); }
+
+class TextSlide(string title, IEnumerable<string> lines) : ISlide
+{
+    public string Title { get; set; } = title;
+    public List<string> Lines { get; } = [.. lines]; // Liste de kopyalanır
+
+    public ISlide Copy() => new TextSlide(Title, Lines);
+}
+
+class ImageSlide(string title, string file, int zoom) : ISlide
+{
+    public string Title { get; set; } = title;
+
+    public ISlide Copy() => new ImageSlide(Title, file, zoom);
+}
+
+class Deck
+{
+    public List<ISlide> Slides { get; } = [];
+
+    // Deck slaytın türünü bilmiyor
+    public void Duplicate(int index) => Slides.Insert(index + 1, Slides[index].Copy());
+}

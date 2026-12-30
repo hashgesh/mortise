@@ -1,0 +1,20 @@
+class TextSlide {
+  constructor(public title: string, public lines: string[]) {}
+}
+
+class ImageSlide {
+  constructor(public title: string, public file: string, public zoom = 100) {}
+}
+
+class Deck {
+  slides: (TextSlide | ImageSlide)[] = [];
+
+  duplicate(index: number) {
+    const source = this.slides[index];
+    // Her yeni slayt türü buraya bir dal daha ekler
+    const copy = source instanceof TextSlide
+      ? new TextSlide(source.title, source.lines) // Liste paylaşılıyor: kopyayı düzenlemek aslını da değiştirir
+      : new ImageSlide(source.title, source.file, source.zoom);
+    this.slides.splice(index + 1, 0, copy);
+  }
+}

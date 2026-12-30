@@ -1,0 +1,33 @@
+#include <memory>
+#include <string>
+#include <vector>
+
+// Prototype: her slayt kendi kopyasını çıkarır
+struct Slide {
+    std::string title;
+    virtual ~Slide() = default;
+    virtual std::unique_ptr<Slide> copy() const = 0;
+};
+
+struct TextSlide : Slide {
+    std::vector<std::string> lines; // Liste de kopyalanır
+
+    std::unique_ptr<Slide> copy() const override { return std::make_unique<TextSlide>(*this); }
+};
+
+struct ImageSlide : Slide {
+    std::string file;
+    int zoom = 100;
+
+    std::unique_ptr<Slide> copy() const override { return std::make_unique<ImageSlide>(*this); }
+};
+
+struct Deck {
+    std::vector<std::unique_ptr<Slide>> slides;
+
+    // Deck slaytın türünü bilmiyor
+    void duplicate(std::size_t index) {
+        auto copy = slides[index]->copy();
+        slides.insert(slides.begin() + index + 1, std::move(copy));
+    }
+};

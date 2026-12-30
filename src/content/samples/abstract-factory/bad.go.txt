@@ -1,0 +1,24 @@
+package report
+
+import "strings"
+
+type Report struct{ Format string }
+
+// Biçim iki ayrı yerde seçiliyor, biri unutulursa parçalar karışır
+func (r Report) heading(text string) string {
+	if r.Format == "html" {
+		return "<h1>" + text + "</h1>\n"
+	}
+	return "# " + text + "\n"
+}
+
+func (r Report) bullets(items []string) string {
+	if r.Format == "html" {
+		return "<ul><li>" + strings.Join(items, "</li><li>") + "</li></ul>"
+	}
+	return "- " + strings.Join(items, "\n- ")
+}
+
+func (r Report) Render(title string, items []string) string {
+	return r.heading(title) + r.bullets(items)
+}

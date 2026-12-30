@@ -1,0 +1,31 @@
+#include <memory>
+#include <string>
+#include <vector>
+
+struct Slide {
+    std::string title;
+    virtual ~Slide() = default;
+};
+
+struct TextSlide : Slide {
+    // Liste paylaşılıyor: kopyayı düzenlemek aslını da değiştirir
+    std::shared_ptr<std::vector<std::string>> lines = std::make_shared<std::vector<std::string>>();
+};
+
+struct ImageSlide : Slide {
+    std::string file;
+    int zoom = 100;
+};
+
+struct Deck {
+    std::vector<std::unique_ptr<Slide>> slides;
+
+    void duplicate(std::size_t index) {
+        const Slide* source = slides[index].get();
+        std::unique_ptr<Slide> copy;
+        // Her yeni slayt türü buraya bir dal daha ekler
+        if (auto text = dynamic_cast<const TextSlide*>(source)) copy = std::make_unique<TextSlide>(*text);
+        else if (auto image = dynamic_cast<const ImageSlide*>(source)) copy = std::make_unique<ImageSlide>(*image);
+        slides.insert(slides.begin() + index + 1, std::move(copy));
+    }
+};

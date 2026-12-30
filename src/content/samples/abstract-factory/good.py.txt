@@ -1,0 +1,65 @@
+from typing import Protocol
+
+
+class Heading(Protocol):
+    def render(self, text: str) -> str: ...
+
+
+class Bullets(Protocol):
+    def render(self, items: list[str]) -> str: ...
+
+
+# Abstract factory: birbirine uyan parçaları birlikte verir
+class Parts(Protocol):
+    def create_heading(self) -> Heading: ...
+    def create_bullets(self) -> Bullets: ...
+
+
+class HtmlHeading:
+    def render(self, text: str) -> str:
+        return f"<h1>{text}</h1>\n"
+
+
+class HtmlBullets:
+    def render(self, items: list[str]) -> str:
+        return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
+class MarkdownHeading:
+    def render(self, text: str) -> str:
+        return f"# {text}\n"
+
+
+class MarkdownBullets:
+    def render(self, items: list[str]) -> str:
+        return "\n".join(f"- {i}" for i in items)
+
+
+class HtmlParts:
+    def create_heading(self) -> Heading:
+        return HtmlHeading()
+
+    def create_bullets(self) -> Bullets:
+        return HtmlBullets()
+
+
+class MarkdownParts:
+    def create_heading(self) -> Heading:
+        return MarkdownHeading()
+
+    def create_bullets(self) -> Bullets:
+        return MarkdownBullets()
+
+
+# Report hangi biçimle çalıştığını bilmiyor
+class Report:
+    def __init__(self, parts: Parts):
+        self.heading = parts.create_heading()
+        self.bullets = parts.create_bullets()
+
+    def render(self, title: str, items: list[str]) -> str:
+        return self.heading.render(title) + self.bullets.render(items)
+
+
+assert Report(MarkdownParts()).render("Menu", ["Tea", "Soup"]) == "# Menu\n- Tea\n- Soup"
+assert Report(HtmlParts()).render("Menu", ["Tea"]) == "<h1>Menu</h1>\n<ul><li>Tea</li></ul>"

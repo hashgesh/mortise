@@ -1,0 +1,17 @@
+class Report:
+    def __init__(self, format: str):
+        self.format = format
+
+    # Biçim iki ayrı yerde seçiliyor, biri unutulursa parçalar karışır
+    def heading(self, text: str) -> str:
+        if self.format == "html":
+            return f"<h1>{text}</h1>\n"
+        return f"# {text}\n"
+
+    def bullets(self, items: list[str]) -> str:
+        if self.format == "html":
+            return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+        return "\n".join(f"- {i}" for i in items)
+
+    def render(self, title: str, items: list[str]) -> str:
+        return self.heading(title) + self.bullets(items)

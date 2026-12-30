@@ -1,0 +1,38 @@
+import java.util.ArrayList;
+import java.util.List;
+
+// Prototype: her slayt kendi kopyasını çıkarır
+interface Slide { Slide copy(); }
+
+class TextSlide implements Slide {
+    String title;
+    final List<String> lines;
+
+    TextSlide(String title, List<String> lines) {
+        this.title = title;
+        this.lines = new ArrayList<>(lines); // Liste de kopyalanır
+    }
+
+    public TextSlide copy() { return new TextSlide(title, lines); }
+}
+
+class ImageSlide implements Slide {
+    String title;
+    final String file;
+    private final int zoom;
+
+    ImageSlide(String title, String file, int zoom) {
+        this.title = title;
+        this.file = file;
+        this.zoom = zoom;
+    }
+
+    public ImageSlide copy() { return new ImageSlide(title, file, zoom); }
+}
+
+class Deck {
+    final List<Slide> slides = new ArrayList<>();
+
+    // Deck slaytın türünü bilmiyor
+    void duplicate(int index) { slides.add(index + 1, slides.get(index).copy()); }
+}
