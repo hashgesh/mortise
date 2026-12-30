@@ -68,3 +68,7 @@ Change the version with `npm version <version> --no-git-tag-version` and push to
 - `desktop`: Electron window, menu, shortcuts and theme files.
 
 All lessons and code samples are original. External sources are only linked for further reading.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
