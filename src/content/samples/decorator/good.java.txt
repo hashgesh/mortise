@@ -1,34 +1,35 @@
-import java.util.HashMap;
-import java.util.Map;
+interface Picture { String draw(); }
 
-interface Prices { double price(String sku); }
-
-class PriceList implements Prices {
-    public double price(String sku) { return sku.length() * 10; } // yavaş sorgunun yerine
+class Photo implements Picture {
+    public String draw() { return "fotoğraf"; }
 }
 
 // Aynı sözleşmeyi sağlar ve içindekini sarar
-class CachedPrices implements Prices {
-    private final Prices inner;
-    private final Map<String, Double> cache = new HashMap<>();
+class Gray implements Picture {
+    private final Picture inner;
 
-    CachedPrices(Prices inner) { this.inner = inner; }
+    Gray(Picture inner) { this.inner = inner; }
 
-    public double price(String sku) { return cache.computeIfAbsent(sku, inner::price); }
+    public String draw() { return inner.draw() + " + siyah beyaz"; }
 }
 
-class LoggedPrices implements Prices {
-    private final Prices inner;
+class Framed implements Picture {
+    private final Picture inner;
 
-    LoggedPrices(Prices inner) { this.inner = inner; }
+    Framed(Picture inner) { this.inner = inner; }
 
-    public double price(String sku) {
-        System.out.println("price " + sku);
-        return inner.price(sku);
-    }
+    public String draw() { return inner.draw() + " + çerçeve"; }
+}
+
+class Dated implements Picture {
+    private final Picture inner;
+
+    Dated(Picture inner) { this.inner = inner; }
+
+    public String draw() { return inner.draw() + " + tarih"; }
 }
 
 class Demo {
-    // Sıra önemli: burada önbellekten gelenler de kaydedilir
-    Prices prices = new LoggedPrices(new CachedPrices(new PriceList()));
+    // Sıra önemli: Gray en dışta olsaydı çerçeve de grileşirdi
+    Picture picture = new Dated(new Framed(new Gray(new Photo())));
 }

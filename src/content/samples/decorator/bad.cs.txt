@@ -1,14 +1,40 @@
-class PriceList(bool useCache, bool useLog)
+class Photo
 {
-    private readonly Dictionary<string, double> cache = new();
+    public virtual string Draw() => "fotoğraf";
+}
 
-    // Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
-    public double Price(string sku)
-    {
-        if (useLog) Console.WriteLine($"price {sku}");
-        if (useCache && cache.TryGetValue(sku, out var known)) return known;
-        double price = sku.Length * 10; // yavaş sorgunun yerine
-        if (useCache) cache[sku] = price;
-        return price;
-    }
+class GrayPhoto : Photo
+{
+    public override string Draw() => base.Draw() + " + siyah beyaz";
+}
+
+class FramedPhoto : Photo
+{
+    public override string Draw() => base.Draw() + " + çerçeve";
+}
+
+class DatedPhoto : Photo
+{
+    public override string Draw() => base.Draw() + " + tarih";
+}
+
+// Her birleşim için ayrı bir sınıf gerekiyor
+class GrayFramed : GrayPhoto
+{
+    public override string Draw() => base.Draw() + " + çerçeve";
+}
+
+class GrayDated : GrayPhoto
+{
+    public override string Draw() => base.Draw() + " + tarih";
+}
+
+class FramedDated : FramedPhoto
+{
+    public override string Draw() => base.Draw() + " + tarih";
+}
+
+class GrayFramedDated : GrayFramed
+{
+    public override string Draw() => base.Draw() + " + tarih";
 }

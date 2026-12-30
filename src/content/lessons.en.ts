@@ -115,9 +115,9 @@ export const dip: Lesson = {
 export const strategy: Lesson = {
   problem: 'A parking lot has hourly, daily and subscriber rates, all inside one fee function. Now the city wants a night rate too, and the same lot must use one rule by day and another by night.',
   idea: [
-    'Strategy puts rules that do the same job in different ways into separate parts and makes them interchangeable. The parking lot knows it has a tariff, not how the tariff is calculated.',
+    'Each tariff lives in its own part, and all of them answer the same question: what do this many hours cost? That is why one can take the place of another.',
     'There are three roles: the shared contract (Tariff), the rules that fulfill it (hourly, daily) and the object that uses a rule (ParkingLot). Outside code decides which rule applies.',
-    'Languages that can pass functions as values do not need separate classes. In the TypeScript, Python, Go and C++ examples a tariff is just a function. The pattern is the same, in a lighter form.',
+    'Languages that can pass functions as values do not need separate classes. In the TypeScript, Python, Go, C++ and Rust examples a tariff is just a function. The pattern is the same, in a lighter form.',
   ],
   bad: 'Every tariff lives inside the parking lot. Both adding and switching tariffs make this class grow.',
   good: 'The tariff comes from outside and can change at runtime. Each rule is tested on its own.',
@@ -136,7 +136,7 @@ export const strategy: Lesson = {
 export const observer: Lesson = {
   problem: 'Your temperature sensor calls the display and the alarm directly. Once mobile notifications, logging and reports are added, the sensor has to know five modules that have nothing to do with measuring. Even turning off the alarm means changing the sensor.',
   idea: [
-    'Observer separates whoever publishes an event from those interested in it. The sensor only says “the temperature changed”. It does not know who is listening, how many there are, or what they will do.',
+    'The sensor only says “the temperature changed”. It does not know who is listening, how many there are, or what they will do.',
     'Listeners subscribe and unsubscribe while the program runs. Adding a new one does not touch the sensor.',
     'The most common mistake is forgetting to unsubscribe. As long as the sensor holds a listener, the object stays in memory and closed screens keep reacting. Also decide early whether an error in one listener should stop the others.',
   ],
@@ -158,7 +158,7 @@ export const observer: Lesson = {
 export const godObject: Lesson = {
   problem: 'Everyone on the project knows the ShopManager class. Login, cart, stock, coupons and reports are all in it. Every PR touches it, every merge conflicts, and because nobody understands all of it, new code goes there too.',
   idea: [
-    'A God Object is a single object that knows and controls most of the system. It does not appear in a day. The decision “it’s already here, I’ll just add one more method” is repeated hundreds of times.',
+    'A class like this does not appear in a day. The decision “it’s already here, I’ll just add one more method” is repeated hundreds of times.',
     'The real damage comes from shared state, not size. A cart method can change the session field, a report method can change the cart. To understand the effect of one line you must know the whole class.',
     'The way out is not a rewrite. Find fields and methods that are used together, move them into a small class, and let the old class delegate to it for a while. Shrink the old class as callers move over. Protect each step with tests.',
   ],
@@ -181,11 +181,11 @@ export const godObject: Lesson = {
 };
 
 export const factoryMethod: Lesson = {
-  problem: 'You have a flow that imports files: split the text, drop the blanks, save. The flow never changes; only the class that splits the text depends on the format. Because that choice sits in the middle of the flow, every new format reopens working code.',
+  problem: 'You have a flow that imports files: open the file, split it, clean it up. The flow never changes; only the class that splits it depends on the format. Because that choice sits in the middle of the flow, every new format reopens working code.',
   idea: [
-    'Factory Method keeps the shared flow in a superclass and leaves creating the object it needs to a separate method. Subclasses write only that method.',
+    'Creating the object moves into a method of its own, which gives the pattern its name: the factory method. Subclasses write only that method.',
     'The flow knows the Parser contract but not which Parser it gets. A new format means a new subclass.',
-    'An ordinary function with a switch that returns objects is often called a “factory” too. It is useful, but it is not this pattern: here a subclass makes the choice, not a condition. Go has no inheritance, so the same job is done by passing in the function that creates the object.',
+    'An ordinary function with a switch that returns objects is often called a “factory” too. It is useful, but it is not this pattern: here a subclass makes the choice, not a condition. Go and Rust have no inheritance. In Go you pass in the function that creates the object; in Rust the shared flow lives in the trait.',
   ],
   bad: 'The flow and the choice of object are tangled. Every new format changes the run method.',
   good: 'The flow is written once. Each subclass says which Parser to create.',
@@ -204,9 +204,9 @@ export const factoryMethod: Lesson = {
 export const builder: Lesson = {
   problem: 'A flight search takes seven parameters: from, to, adults, children, direct, refundable, maximum price. In the calling code, true, false and 0 stand side by side, and you open the constructor every time to see what they mean. If two of them are swapped, the compiler says nothing.',
   idea: [
-    'Builder creates an object in small, named steps. Required information is asked for first; the rest is written only when needed.',
+    'Required information is asked for first; the rest is written only when needed.',
     'Checks are gathered in the build step. An object that is incomplete or breaks the rules never exists, and a finished one does not change afterwards.',
-    'Some languages do not need a separate class for this. Keyword arguments in Python, required and init in C#, an object parameter in TypeScript and functional options in Go are enough in most cases. The Java and C++ examples show the classic builder.',
+    'Some languages do not need a separate class for this. Keyword arguments in Python, required and init in C#, an object parameter in TypeScript and functional options in Go are enough in most cases. The Java, C++ and Rust examples show the classic builder.',
   ],
   bad: 'Only the position tells what a value means. The wrong order compiles and silently runs the wrong search.',
   good: 'Every value is written with its name, missing ones get a sensible default, and the rules are checked in one place.',
@@ -228,7 +228,7 @@ export const singleton: Lesson = {
     'Singleton does two things at once: it ensures there is only one instance, and it gives access to it from everywhere. Usually you only need the first.',
     'The second is where most trouble starts. An object that is reachable from everywhere and can change behaves like a global variable: dependencies are hidden and tests affect each other.',
     'A sturdier way is to create the object once when the application starts and hand it to whoever needs it. There is still one instance, but the code that creates it ensures that, not the class.',
-    'If you really need the classic form, do not write lazy creation by hand. Use the safe tool of your language: an enum in Java, Lazy<T> in C#, sync.OnceValue in Go, a function-local static in C++.',
+    'If you really need the classic form, do not write lazy creation by hand. Use the safe tool of your language: an enum in Java, Lazy<T> in C#, sync.OnceValue in Go, a function-local static in C++, OnceLock in Rust.',
   ],
   bad: 'Invoice reaches for the settings in secret. In many languages, this lazy creation can also produce two instances when called concurrently.',
   good: 'The single object is created at startup and passed as a parameter. A test simply passes its own settings.',
@@ -246,9 +246,9 @@ export const singleton: Lesson = {
 };
 
 export const adapter: Lesson = {
-  problem: 'The routing library you use returns distances in miles and wants the stops as a list. Your application works in kilometers. The conversion is repeated in the fuel calculation, the travel time and the report; forget it in one place and the result is silently wrong.',
+  problem: 'The routing library you use returns distances in miles and wants the stops as a list. Your application works in kilometers. The conversion is repeated in the fuel calculation, the travel time and the distance screen; forget it in one place and the result is silently wrong.',
   idea: [
-    'Adapter translates the interface of the class you have into the interface you need. The application sees a contract written in its own terms, and the adapter does the translation.',
+    'The application sees a contract written in its own terms. Only the adapter knows the library behind it and how to translate.',
     'First write the contract for what the application needs: “how many kilometers between two points?” Then add a small class that makes the library fit that contract.',
     'If the library changes or is replaced, only the adapter changes. In tests, you can supply a fixed distance instead of the real library.',
   ],
@@ -267,15 +267,15 @@ export const adapter: Lesson = {
 };
 
 export const decorator: Lesson = {
-  problem: 'Your price list first gained a cache, then logging. Each added a flag to the constructor and a few branches to the price method. Now retries and timing are requested, and the one line that finds the price is lost among code that has nothing to do with it.',
+  problem: 'Your photo app has black and white, a frame and a date. Users can pick any of them together, so you wrote a class for every combination. A fourth feature will double the number of classes.',
   idea: [
-    'Decorator wraps an object in another object that fulfills the same contract. The wrapper leaves the work to the one inside and does its own job before or after.',
-    'Because the contract stays the same, wrappers can be stacked and the caller sees no difference. The code that creates the object decides which features are on.',
-    'Order changes the result. With logging on the outside every request is logged; with the cache on the outside only the ones missing from the cache are.',
-    'Languages that can wrap functions do not need classes. Python’s @ syntax does exactly this.',
+    'The wrapper fulfills the same interface as the object it wraps. It leaves the work to the one inside and does its own job before or after.',
+    'Because the interface stays the same, wrappers can be stacked and the caller sees no difference. The code that creates the object decides which features are on.',
+    'Order changes the result. Add black and white first and the frame keeps its color. Add the frame first and black and white turns it gray too.',
+    'Languages that can wrap functions do not even need classes. Python’s @ syntax does exactly this.',
   ],
-  bad: 'Three separate jobs in one method. Every new feature means a flag and more branches.',
-  good: 'Each feature lives in its own wrapper. Attach the ones you want, in the order you want.',
+  bad: 'Every combination is its own class. The code that adds a frame is repeated in two places, the date in four.',
+  good: 'Each feature lives in one class. Wrap the ones you want, in the order you want.',
   avoidWhen: [
     'The extra behavior is always needed and never changes. Writing it directly in the method is clearer.',
     'The wrappers have to know each other’s details. Then the separation is not real.',
@@ -283,7 +283,7 @@ export const decorator: Lesson = {
   ],
   quiz: [
     { question: 'Why does it matter that a decorator fulfills the same contract as the object it wraps?', options: ['So the caller works the same with or without the wrapper', 'So it uses less memory', 'So nobody can write a subclass'], answer: 0, why: 'The shared contract is also what lets wrappers be stacked.' },
-    { question: 'With LoggedPrices(CachedPrices(PriceList)), the same product is requested twice. How many log lines are written?', options: ['One, because the second comes from the cache', 'Two, because logging is outermost', 'None'], answer: 1, why: 'Every request meets the logger first. To log only real lookups, put logging inside the cache.' },
+    { question: 'What does a photo wrapped as Gray(Framed(Photo)) look like?', options: ['The photo is gray, the frame keeps its color', 'Both the photo and the frame are gray', 'Only the frame is gray'], answer: 1, why: 'Gray is outermost, so it turns everything inside it gray. To keep the frame in color, put Framed on the outside.' },
     { question: 'What is the main difference between Decorator and Adapter?', options: ['Decorator only exists in Python', 'There is no difference', 'Decorator keeps the interface and adds behavior, Adapter changes the interface'], answer: 2, why: 'Both wrap an object, but for different purposes.' },
   ],
   further: [{ label: 'Refactoring Guru: Decorator', url: 'https://refactoring.guru/design-patterns/decorator' }],

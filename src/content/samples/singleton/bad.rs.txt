@@ -1,0 +1,16 @@
+use std::sync::OnceLock;
+
+struct Settings {
+    tax_rate: f64,
+}
+
+// OnceLock iki nesne oluşmasını önler, ama gizli bağımlılık kalır
+fn settings() -> &'static Settings {
+    static INSTANCE: OnceLock<Settings> = OnceLock::new();
+    INSTANCE.get_or_init(|| Settings { tax_rate: 0.20 })
+}
+
+// Bağımlılık imzada görünmüyor
+fn total(net: f64) -> f64 {
+    net * (1.0 + settings().tax_rate)
+}

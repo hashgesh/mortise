@@ -88,9 +88,9 @@ export const dip: Lesson = {
 export const strategy: Lesson = {
   problem: 'Otoparkın saatlik, günlük ve abone tarifeleri var. Hepsi tek bir fee fonksiyonunda. Belediye bir de gece tarifesi istiyor, üstelik aynı otopark gündüz bir kuralla, gece başka bir kuralla çalışacak.',
   idea: [
-    'Strategy, aynı işi farklı yollarla yapan kuralları ayrı parçalara koyar ve birbirinin yerine takılabilir yapar. Otopark bir tarifesi olduğunu bilir, tarifenin nasıl hesapladığını bilmez.',
+    'Her tarife kendi parçasında durur ve hepsi aynı soruyu yanıtlar: bu kadar saat kaç para? Bu yüzden biri diğerinin yerine takılabilir.',
     'Üç rol vardır: ortak sözleşme (Tariff), onu sağlayan kurallar (saatlik, günlük) ve kuralı kullanan nesne (ParkingLot). Hangi kuralın kullanılacağına dışarıdaki kod karar verir.',
-    'Fonksiyonların değer olarak taşınabildiği dillerde ayrı sınıflara gerek kalmaz. TypeScript, Python, Go ve C++ örneklerinde tarife yalnızca bir fonksiyondur. Pattern aynıdır, biçimi hafiftir.',
+    'Fonksiyonların değer olarak taşınabildiği dillerde ayrı sınıflara gerek kalmaz. TypeScript, Python, Go, C++ ve Rust örneklerinde tarife yalnızca bir fonksiyondur. Pattern aynıdır, biçimi hafiftir.',
   ],
   bad: 'Bütün tarifeler otoparkın içinde. Yeni tarife de, tarife değiştirme de bu sınıfı büyütür.',
   good: 'Tarife dışarıdan verilir ve çalışma anında değişebilir. Her kural tek başına test edilir.',
@@ -109,7 +109,7 @@ export const strategy: Lesson = {
 export const observer: Lesson = {
   problem: 'Sıcaklık sensörün ekranı ve alarmı doğrudan çağırıyor. Mobil bildirim, kayıt ve rapor da eklenince sensör kodu, ölçümle ilgisi olmayan beş modülü tanımak zorunda kalıyor. Alarmı kapatmak için bile sensörü değiştiriyorsun.',
   idea: [
-    'Observer, bir olayı yayınlayan ile o olayla ilgilenenleri ayırır. Sensör yalnızca “sıcaklık değişti” der. Kimin dinlediğini, kaç kişi olduğunu ve ne yapacaklarını bilmez.',
+    'Sensör yalnızca “sıcaklık değişti” der. Kimin dinlediğini, kaç kişi olduğunu ve ne yapacaklarını bilmez.',
     'Dinleyenler çalışırken abone olur ve ayrılır. Yeni bir ilgili eklemek sensöre dokunmaz.',
     'En sık hata aboneliği bırakmayı unutmaktır. Sensör dinleyiciyi tuttuğu sürece nesne bellekte kalır ve artık kullanılmayan ekranlar tepki vermeye devam eder. Bir dinleyicinin hatasının diğerlerini engelleyip engellemeyeceğine de baştan karar ver.',
   ],
@@ -131,7 +131,7 @@ export const observer: Lesson = {
 export const godObject: Lesson = {
   problem: 'Projede herkesin bildiği bir ShopManager sınıfı var. Giriş, sepet, stok, kupon ve raporlar onun içinde. Her PR ona dokunuyor, her birleştirmede çakışma çıkıyor ve kimse tamamını anlamadığı için yeni kod da oraya ekleniyor.',
   idea: [
-    'God Object, sistemin büyük kısmını bilen ve yöneten tek nesnedir. Bir günde oluşmaz. “Zaten burada, bir metot daha ekleyeyim” kararı yüzlerce kez tekrarlanır.',
+    'Böyle bir sınıf bir günde oluşmaz. “Zaten burada, bir metot daha ekleyeyim” kararı yüzlerce kez tekrarlanır.',
     'Asıl zarar boyut değil, paylaşılan durumdur. Sepet metodu oturum alanını, rapor metodu sepeti değiştirebilir. Bir satırın etkisini anlamak için bütün sınıfı bilmek gerekir.',
     'Çıkış yolu yeniden yazmak değildir. Birlikte kullanılan alanları ve metotları bul, bunları küçük bir sınıfa taşı, eski sınıf bir süre işi ona devretsin. Çağıranlar yeni sınıfa geçtikçe eskisini küçült. Her adımı testle koru.',
   ],
@@ -154,11 +154,11 @@ export const godObject: Lesson = {
 };
 
 export const factoryMethod: Lesson = {
-  problem: 'Dosya içe aktaran bir akışın var: metni parçala, boşları at, kaydet. Akış hep aynı, yalnızca parçalayan sınıf biçime göre değişiyor. Bu seçim akışın ortasında yapıldığı için her yeni biçim, çalışan akışı yeniden açtırıyor.',
+  problem: 'Dosya içe aktaran bir akışın var: dosyayı aç, parçala, temizle. Akış hep aynı, yalnızca parçalayan sınıf dosyanın biçimine göre değişiyor. Bu seçim akışın ortasında yapıldığı için her yeni biçim, çalışan akışı yeniden açtırıyor.',
   idea: [
-    'Factory Method, ortak akışı bir üst sınıfta tutar ve akışın ihtiyaç duyduğu nesneyi kurma işini ayrı bir metoda bırakır. Alt sınıflar yalnızca o metodu yazar.',
+    'Kurma işi ayrı bir metoda taşınır, adı da oradan gelir: factory method. Alt sınıflar yalnızca o metodu yazar.',
     'Akış, Parser sözleşmesini bilir ama hangi Parser’ın geldiğini bilmez. Yeni biçim, yeni bir alt sınıf demektir.',
-    'İçinde switch olan ve nesne döndüren sıradan bir fonksiyona da sık sık “factory” denir. O da işe yarar ama bu pattern değildir: burada seçimi koşul değil, alt sınıf yapar. Go’da kalıtım olmadığı için aynı iş, kuran fonksiyonu dışarıdan vererek yapılır.',
+    'İçinde switch olan ve nesne döndüren sıradan bir fonksiyona da sık sık “factory” denir. O da işe yarar ama bu pattern değildir: burada seçimi koşul değil, alt sınıf yapar. Go’da ve Rust’ta kalıtım yoktur. Go’da kuran fonksiyon dışarıdan verilir, Rust’ta ortak akış trait’in içinde durur.',
   ],
   bad: 'Akış ile nesne seçimi iç içe. Her yeni biçim run metodunu değiştirir.',
   good: 'Akış bir kez yazılır. Hangi Parser’ın kurulacağını her alt sınıf kendisi söyler.',
@@ -177,9 +177,9 @@ export const factoryMethod: Lesson = {
 export const builder: Lesson = {
   problem: 'Uçuş araması yedi parametre alıyor: nereden, nereye, yetişkin, çocuk, aktarmasız, iade edilebilir, en yüksek fiyat. Çağıran kodda yan yana duran true, false ve 0 değerlerinin ne demek olduğunu anlamak için her seferinde constructor’ı açıyorsun. İkisinin yeri karışsa derleyici uyarmıyor.',
   idea: [
-    'Builder, bir nesneyi adı belli küçük adımlarla kurar. Zorunlu bilgiler başta istenir, geri kalanı yalnızca gerekiyorsa yazılır.',
+    'Zorunlu bilgiler başta istenir, geri kalanı yalnızca gerekiyorsa yazılır.',
     'Kontroller build adımında toplanır. Kurallara uymayan veya yarım kalmış bir nesne hiç oluşmaz, oluşan nesne de sonradan değişmez.',
-    'Bazı dillerde bunun için ayrı bir sınıf gerekmez. Python’da adlandırılmış argümanlar, C#’ta required ve init, TypeScript’te nesne parametresi, Go’da functional options çoğu durumda yeter. Java ve C++ örneklerinde klasik builder’ı görüyorsun.',
+    'Bazı dillerde bunun için ayrı bir sınıf gerekmez. Python’da adlandırılmış argümanlar, C#’ta required ve init, TypeScript’te nesne parametresi, Go’da functional options çoğu durumda yeter. Java, C++ ve Rust örneklerinde klasik builder’ı görüyorsun.',
   ],
   bad: 'Değerlerin anlamı yalnızca sıralarından belli. Yanlış sıra derlenir ve sessizce yanlış arama yapar.',
   good: 'Her değer adıyla yazılır, verilmeyenler makul bir varsayılan alır, kurallar tek yerde denetlenir.',
@@ -201,7 +201,7 @@ export const singleton: Lesson = {
     'Singleton iki şeyi birden yapar: nesneden yalnızca bir tane olmasını sağlar ve ona her yerden erişim verir. İhtiyaç çoğunlukla yalnızca birincisidir.',
     'Sorunun kaynağı genellikle ikincisidir. Her yerden erişilen ve değişebilen nesne, global değişken gibi davranır: bağımlılıklar gizlenir, testler birbirini etkiler.',
     'Daha sağlam yol, nesneyi uygulama başlarken bir kez kurup ihtiyacı olana vermektir. Nesne yine tektir ama bunu sınıfın kendisi değil, kuran kod sağlar.',
-    'Klasik biçimi gerçekten gerekiyorsa tembel kurulumu elle yazma, dilin güvenli aracını kullan: Java’da enum, C#’ta Lazy<T>, Go’da sync.OnceValue, C++’ta fonksiyon içi static.',
+    'Klasik biçimi gerçekten gerekiyorsa tembel kurulumu elle yazma, dilin güvenli aracını kullan: Java’da enum, C#’ta Lazy<T>, Go’da sync.OnceValue, C++’ta fonksiyon içi static, Rust’ta OnceLock.',
   ],
   bad: 'Invoice ayarlara gizlice erişiyor. Birçok dilde bu tembel kurulum, eş zamanlı çağrıda iki nesne de üretebilir.',
   good: 'Tek nesne başlangıçta kurulur ve parametreyle verilir. Test, kendi ayarını verip geçer.',
@@ -219,9 +219,9 @@ export const singleton: Lesson = {
 };
 
 export const adapter: Lesson = {
-  problem: 'Yol hesabı için aldığın kütüphane mesafeyi mil olarak veriyor ve durakları liste olarak istiyor. Uygulaman ise kilometreyle çalışıyor. Çevirme işlemi yakıt hesabında, süre hesabında ve raporda tekrar ediyor; birinde unutulursa sonuç sessizce yanlış çıkıyor.',
+  problem: 'Yol hesabı için aldığın kütüphane mesafeyi mil olarak veriyor ve durakları liste olarak istiyor. Uygulaman ise kilometreyle çalışıyor. Çevirme işlemi yakıt hesabında, süre hesabında ve mesafe ekranında tekrar ediyor; birinde unutulursa sonuç sessizce yanlış çıkıyor.',
   idea: [
-    'Adapter, elindeki sınıfın arayüzünü ihtiyacın olan arayüze çevirir. Uygulama kendi diliyle yazılmış sözleşmeyi görür, çeviriyi adapter yapar.',
+    'Uygulama kendi diliyle yazılmış bir sözleşme görür. Arkadaki kütüphaneyi ve çeviriyi yalnızca adapter bilir.',
     'Önce sözleşmeyi uygulamanın ihtiyacına göre yaz: “iki nokta arası kaç kilometre?” Sonra kütüphaneyi bu sözleşmeye uyduran küçük bir sınıf ekle.',
     'Kütüphane değişirse veya yenisi gelirse yalnızca adapter değişir. Testte de gerçek kütüphane yerine sabit bir mesafe verebilirsin.',
   ],
@@ -240,15 +240,15 @@ export const adapter: Lesson = {
 };
 
 export const decorator: Lesson = {
-  problem: 'Fiyat listen önce önbellek, sonra kayıt özelliği kazandı. Her biri constructor’a bir bayrak, price metoduna birkaç dal ekledi. Şimdi yeniden deneme ve süre ölçümü isteniyor; fiyatı bulan tek satır, kendisiyle ilgisi olmayan kodun içinde kayboldu.',
+  problem: 'Fotoğraf uygulamanda siyah beyaz, çerçeve ve tarih özellikleri var. Kullanıcı bunları birlikte seçebildiği için her birleşime ayrı bir sınıf yazdın. Dördüncü özellik gelirse sınıf sayısı ikiye katlanacak.',
   idea: [
-    'Decorator, bir nesneyi aynı sözleşmeyi sağlayan başka bir nesneyle sarar. Saran nesne işi içeridekine bırakır, öncesinde veya sonrasında kendi işini yapar.',
-    'Sözleşme aynı kaldığı için sarmalar üst üste konabilir ve kullanan taraf farkı görmez. Hangi özelliklerin açık olduğuna nesneyi kuran kod karar verir.',
-    'Sıra sonucu değiştirir. Kayıt dıştaysa her istek yazılır, önbellek dıştaysa yalnızca önbellekte bulunmayanlar yazılır.',
-    'Fonksiyonları sarabilen dillerde sınıf gerekmez. Python’un @ yazımı da tam olarak bunu yapar.',
+    'Saran nesne, sardığı nesneyle aynı arayüzü sağlar. İşi içeridekine bırakır, öncesinde veya sonrasında kendi işini yapar.',
+    'Arayüz aynı kaldığı için sarmalar üst üste konabilir ve kullanan taraf farkı görmez. Hangi özelliklerin açık olduğuna nesneyi kuran kod karar verir.',
+    'Sıra sonucu değiştirir. Önce siyah beyaz, sonra çerçeve eklersen çerçeve renkli kalır. Önce çerçeve, sonra siyah beyaz eklersen çerçeve de grileşir.',
+    'Fonksiyonları sarabilen dillerde sınıf da gerekmez. Python’un @ yazımı tam olarak bunu yapar.',
   ],
-  bad: 'Üç ayrı iş tek metotta. Her yeni özellik bir bayrak ve yeni dallar demek.',
-  good: 'Her özellik kendi sarmalayıcısında. İstediğini, istediğin sırayla takarsın.',
+  bad: 'Her birleşim ayrı bir sınıf. Çerçeve ekleme kodu iki, tarih ekleme kodu dört yerde tekrar ediyor.',
+  good: 'Her özellik tek bir sınıfta. İstediğini, istediğin sırayla sararsın.',
   avoidWhen: [
     'Ek davranış her zaman gerekiyorsa ve hiç değişmiyorsa doğrudan metodun içine yazmak daha açıktır.',
     'Sarmalar birbirinin ayrıntısını bilmek zorunda kalıyorsa ayrılık gerçek değildir.',
@@ -256,7 +256,7 @@ export const decorator: Lesson = {
   ],
   quiz: [
     { question: 'Decorator’ın sardığı nesneyle aynı sözleşmeyi sağlaması neden önemli?', options: ['Kullanan kod sarılı olanla olmayanı ayırt etmeden çalışabilsin diye', 'Daha az bellek kullansın diye', 'Alt sınıf yazılamasın diye'], answer: 0, why: 'Sarmaların üst üste konabilmesi de aynı sözleşmeden gelir.' },
-    { question: 'LoggedPrices(CachedPrices(PriceList)) sırasında aynı ürün iki kez soruluyor. Kaç kayıt yazılır?', options: ['Bir, çünkü ikincisi önbellekten gelir', 'İki, çünkü kayıt en dışta', 'Hiç'], answer: 1, why: 'Her istek önce kaydı görür. Yalnızca gerçek sorguları kaydetmek istersen kaydı önbelleğin içine al.' },
+    { question: 'Gray(Framed(Photo)) sırasıyla sarılan fotoğraf nasıl görünür?', options: ['Fotoğraf gri, çerçeve renkli', 'Fotoğraf da çerçeve de gri', 'Yalnızca çerçeve gri'], answer: 1, why: 'Gray en dışta olduğu için içindeki her şeyi grileştirir. Çerçeve renkli kalsın istersen Framed en dışta olmalı.' },
     { question: 'Decorator ile Adapter arasındaki temel fark nedir?', options: ['Decorator yalnızca Python’da vardır', 'Fark yoktur', 'Decorator arayüzü korur ve davranış ekler, Adapter arayüzü değiştirir'], answer: 2, why: 'İkisi de bir nesneyi sarar ama amaçları farklıdır.' },
   ],
   further: [{ label: 'Refactoring Guru: Decorator', url: 'https://refactoring.guru/design-patterns/decorator' }],

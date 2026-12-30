@@ -10,8 +10,8 @@ A desktop app for learning, practising and testing your knowledge of SOLID princ
   - Creational: Factory Method, Builder, Singleton
   - Structural: Adapter, Decorator
   - Behavioral: Strategy, Observer
-- **Drawn examples** for the SOLID principles and Decorator: the same request met by a bad design and by the right one, side by side.
-- **Code samples** for every lesson, before and after, in Java, C#, TypeScript, Python, Go and C++.
+- **Drawn examples** for every topic: the same request met by a bad design and by the right one, side by side.
+- **Code samples** for every lesson, before and after, in Java, C#, TypeScript, Python, Go, C++ and Rust.
 - **Quizzes** for each lesson.
 - **Hands-on exercises** in TypeScript for the Open/Closed Principle and all seven design patterns: refactor the code, then handle a new feature request. Your code is compiled, tested and checked for structure inside the app.
 - **Interface in English and Turkish.**

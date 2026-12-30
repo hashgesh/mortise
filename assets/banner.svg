@@ -92,6 +92,8 @@
       <text x="465" y="425" text-anchor="middle">Go</text>
       <rect x="504" y="398" width="66" height="40" rx="8" fill="#0b2a20" stroke="#34d399" stroke-width="1.5"/>
       <text x="537" y="425" text-anchor="middle">C++</text>
+      <rect x="582" y="398" width="78" height="40" rx="8" fill="#0b2a20" stroke="#34d399" stroke-width="1.5"/>
+      <text x="621" y="425" text-anchor="middle">Rust</text>
     </g>
   </g>
 </svg>

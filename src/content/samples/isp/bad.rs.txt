@@ -1,0 +1,17 @@
+trait Device {
+    fn turn_on(&self);
+    fn dim(&self, percent: u8);
+    fn change_channel(&self, channel: u32);
+    fn set_volume(&self, level: u8);
+}
+
+struct Lamp;
+
+impl Device for Lamp {
+    fn turn_on(&self) { println!("Lamba açık"); }
+    fn dim(&self, percent: u8) { println!("Parlaklık: %{percent}"); }
+
+    // Lambanın bunlarla işi yok
+    fn change_channel(&self, _channel: u32) {}
+    fn set_volume(&self, _level: u8) {}
+}

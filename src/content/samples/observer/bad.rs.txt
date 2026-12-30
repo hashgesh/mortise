@@ -1,0 +1,22 @@
+struct Screen;
+impl Screen {
+    fn show(&self, _celsius: f64) {}
+}
+
+struct Alarm;
+impl Alarm {
+    fn check(&self, _celsius: f64) {}
+}
+
+// Sensör, ilgilenen herkesi tek tek tanıyor
+struct Sensor {
+    screen: Screen,
+    alarm: Alarm,
+}
+
+impl Sensor {
+    fn measured(&self, celsius: f64) {
+        self.screen.show(celsius);
+        self.alarm.check(celsius);
+    }
+}

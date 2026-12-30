@@ -1,0 +1,40 @@
+struct Photo;
+impl Photo {
+    fn draw(&self) -> String { "fotoğraf".into() }
+}
+
+struct GrayPhoto;
+impl GrayPhoto {
+    fn draw(&self) -> String { Photo.draw() + " + siyah beyaz" }
+}
+
+struct FramedPhoto;
+impl FramedPhoto {
+    fn draw(&self) -> String { Photo.draw() + " + çerçeve" }
+}
+
+struct DatedPhoto;
+impl DatedPhoto {
+    fn draw(&self) -> String { Photo.draw() + " + tarih" }
+}
+
+// Her birleşim için ayrı bir tip gerekiyor
+struct GrayFramed;
+impl GrayFramed {
+    fn draw(&self) -> String { GrayPhoto.draw() + " + çerçeve" }
+}
+
+struct GrayDated;
+impl GrayDated {
+    fn draw(&self) -> String { GrayPhoto.draw() + " + tarih" }
+}
+
+struct FramedDated;
+impl FramedDated {
+    fn draw(&self) -> String { FramedPhoto.draw() + " + tarih" }
+}
+
+struct GrayFramedDated;
+impl GrayFramedDated {
+    fn draw(&self) -> String { GrayFramed.draw() + " + tarih" }
+}

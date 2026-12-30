@@ -1,0 +1,41 @@
+use std::collections::BTreeMap;
+
+type Listener = Box<dyn Fn(f64)>;
+
+#[derive(Default)]
+struct Sensor {
+    listeners: BTreeMap<u32, Listener>,
+    next_id: u32,
+}
+
+impl Sensor {
+    // Dönen numara, aboneliği bırakmak için kullanılır
+    fn subscribe(&mut self, listener: Listener) -> u32 {
+        self.next_id += 1;
+        self.listeners.insert(self.next_id, listener);
+        self.next_id
+    }
+
+    fn unsubscribe(&mut self, id: u32) {
+        self.listeners.remove(&id);
+    }
+
+    fn measured(&self, celsius: f64) {
+        for listener in self.listeners.values() {
+            listener(celsius);
+        }
+    }
+}
+
+fn alarm(celsius: f64) {
+    if celsius > 80.0 {
+        println!("Çok sıcak");
+    }
+}
+
+fn demo() {
+    let mut sensor = Sensor::default();
+    let id = sensor.subscribe(Box::new(alarm));
+    sensor.measured(85.0);
+    sensor.unsubscribe(id);
+}

@@ -10,6 +10,7 @@ export const languages = [
   { id: 'py', name: 'Python', hl: 'python' },
   { id: 'go', name: 'Go', hl: 'go' },
   { id: 'cpp', name: 'C++', hl: 'cpp' },
+  { id: 'rs', name: 'Rust', hl: 'rust' },
 ] as const;
 
 export type LanguageId = (typeof languages)[number]['id'];

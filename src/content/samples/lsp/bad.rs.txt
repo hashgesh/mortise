@@ -1,0 +1,20 @@
+trait Video {
+    fn play(&self);
+    fn skip(&mut self, seconds: u32);
+}
+
+struct Live;
+
+impl Video for Live {
+    fn play(&self) { println!("Oynatılıyor"); }
+
+    // Rust'ta kalıtım yok, ama trait'in sözü yine bozulabilir
+    fn skip(&mut self, _seconds: u32) {
+        panic!("ileri sarılamıyor");
+    }
+}
+
+// Live da bir Video sayılıyor: +10 düğmesi canlı yayında hata verir
+fn press_plus_10(video: &mut dyn Video) {
+    video.skip(10);
+}

@@ -1,0 +1,30 @@
+use std::num::ParseFloatError;
+
+trait Card {
+    fn charge(&mut self, amount: f64);
+}
+
+struct Receipt {
+    prices: Vec<f64>,
+}
+
+impl Receipt {
+    // Görünüm: fiş İngilizce oldu, 40,50 yerine 40.50 yazıyor
+    fn print(&self) -> Vec<String> {
+        self.prices.iter().map(|price| format!("{price:.2}")).collect()
+    }
+
+    // Hesap: fişi hâlâ Türkçe okuyor, 40.50 yerine 4050 buluyor
+    fn total(&self) -> Result<f64, ParseFloatError> {
+        self.print()
+            .iter()
+            .map(|text| text.replace('.', "").replace(',', ".").parse::<f64>())
+            .sum()
+    }
+
+    // Ödeme: yanlış toplamı çekiyor
+    fn pay(&self, card: &mut dyn Card) -> Result<(), ParseFloatError> {
+        card.charge(self.total()?);
+        Ok(())
+    }
+}

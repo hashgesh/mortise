@@ -1,0 +1,33 @@
+use std::collections::HashMap;
+
+struct Customer {
+    name: String,
+    email: String,
+}
+
+#[derive(Default)]
+struct Cart {
+    items: HashMap<String, f64>,
+}
+
+impl Cart {
+    fn add(&mut self, item: &str, price: f64) { self.items.insert(item.into(), price); }
+    fn clear(&mut self) { self.items.clear(); }
+    fn total(&self) -> f64 { self.items.values().sum() }
+}
+
+trait Receipts {
+    fn send(&self, customer: &Customer, total: f64);
+}
+
+// Yalnızca akışı yönetir, işi sahiplerine bırakır
+struct Checkout {
+    receipts: Box<dyn Receipts>,
+}
+
+impl Checkout {
+    fn complete(&self, customer: &Customer, cart: &mut Cart) {
+        self.receipts.send(customer, cart.total());
+        cart.clear();
+    }
+}

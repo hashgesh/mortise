@@ -1,0 +1,34 @@
+use std::collections::HashMap;
+
+trait PaymentMethod {
+    fn pay(&self, amount: f64);
+}
+
+struct Card;
+impl PaymentMethod for Card {
+    fn pay(&self, amount: f64) { println!("Kart: {amount} TL"); }
+}
+
+struct Transfer;
+impl PaymentMethod for Transfer {
+    fn pay(&self, amount: f64) { println!("Havale: {amount} TL"); }
+}
+
+// Yeni yöntem: yukarıdaki tipler de Checkout da değişmedi
+struct Qr;
+impl PaymentMethod for Qr {
+    fn pay(&self, amount: f64) { println!("QR kod: {amount} TL"); }
+}
+
+// Yöntemler hiç değişmeyecekse Rust'ta enum ve match daha sade olur
+struct Checkout {
+    methods: HashMap<String, Box<dyn PaymentMethod>>,
+}
+
+impl Checkout {
+    fn pay(&self, id: &str, amount: f64) -> Result<(), String> {
+        let method = self.methods.get(id).ok_or("bilinmeyen ödeme yöntemi")?;
+        method.pay(amount);
+        Ok(())
+    }
+}

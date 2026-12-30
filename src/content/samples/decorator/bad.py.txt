@@ -1,16 +1,39 @@
-class PriceList:
-    def __init__(self, use_cache: bool, use_log: bool):
-        self.use_cache = use_cache
-        self.use_log = use_log
-        self.cache: dict[str, float] = {}
+class Photo:
+    def draw(self) -> str:
+        return "fotoğraf"
 
-    # Her ek özellik bu metoda bir bayrak ve bir dal ekliyor
-    def price(self, sku: str) -> float:
-        if self.use_log:
-            print("price", sku)
-        if self.use_cache and sku in self.cache:
-            return self.cache[sku]
-        price = len(sku) * 10  # yavaş sorgunun yerine
-        if self.use_cache:
-            self.cache[sku] = price
-        return price
+
+class GrayPhoto(Photo):
+    def draw(self) -> str:
+        return super().draw() + " + siyah beyaz"
+
+
+class FramedPhoto(Photo):
+    def draw(self) -> str:
+        return super().draw() + " + çerçeve"
+
+
+class DatedPhoto(Photo):
+    def draw(self) -> str:
+        return super().draw() + " + tarih"
+
+
+# Her birleşim için ayrı bir sınıf gerekiyor
+class GrayFramed(GrayPhoto):
+    def draw(self) -> str:
+        return super().draw() + " + çerçeve"
+
+
+class GrayDated(GrayPhoto):
+    def draw(self) -> str:
+        return super().draw() + " + tarih"
+
+
+class FramedDated(FramedPhoto):
+    def draw(self) -> str:
+        return super().draw() + " + tarih"
+
+
+class GrayFramedDated(GrayFramed):
+    def draw(self) -> str:
+        return super().draw() + " + tarih"

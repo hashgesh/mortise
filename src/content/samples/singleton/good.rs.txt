@@ -1,0 +1,21 @@
+struct Settings {
+    tax_rate: f64,
+}
+
+// Bağımlılık açıkça isteniyor, test kendi ayarını verebilir
+struct Invoice<'a> {
+    settings: &'a Settings,
+}
+
+impl Invoice<'_> {
+    fn total(&self, net: f64) -> f64 {
+        net * (1.0 + self.settings.tax_rate)
+    }
+}
+
+// Tek nesne: uygulama başlarken bir kez kurulur
+fn start() {
+    let settings = Settings { tax_rate: 0.20 };
+    let invoice = Invoice { settings: &settings };
+    println!("{}", invoice.total(100.0));
+}

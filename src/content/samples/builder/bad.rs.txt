@@ -1,0 +1,23 @@
+struct FlightSearch {
+    from: String,
+    to: String,
+    adults: u32,
+    children: u32,
+    direct_only: bool,
+    refundable: bool,
+    max_price: u32,
+}
+
+impl FlightSearch {
+    fn new(
+        from: &str, to: &str, adults: u32, children: u32,
+        direct_only: bool, refundable: bool, max_price: u32,
+    ) -> Self {
+        Self { from: from.into(), to: to.into(), adults, children, direct_only, refundable, max_price }
+    }
+}
+
+fn demo() -> FlightSearch {
+    // Hangi true neyi açıyor?
+    FlightSearch::new("IST", "BER", 2, 0, true, false, 0)
+}

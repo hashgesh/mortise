@@ -1,33 +1,28 @@
-interface IPrices { double Price(string sku); }
+interface IPicture { string Draw(); }
 
-class PriceList : IPrices
+class Photo : IPicture
 {
-    public double Price(string sku) => sku.Length * 10; // yavaş sorgunun yerine
+    public string Draw() => "fotoğraf";
 }
 
 // Aynı sözleşmeyi sağlar ve içindekini sarar
-class CachedPrices(IPrices inner) : IPrices
+class Gray(IPicture inner) : IPicture
 {
-    private readonly Dictionary<string, double> cache = new();
-
-    public double Price(string sku)
-    {
-        if (!cache.TryGetValue(sku, out var price)) cache[sku] = price = inner.Price(sku);
-        return price;
-    }
+    public string Draw() => inner.Draw() + " + siyah beyaz";
 }
 
-class LoggedPrices(IPrices inner) : IPrices
+class Framed(IPicture inner) : IPicture
 {
-    public double Price(string sku)
-    {
-        Console.WriteLine($"price {sku}");
-        return inner.Price(sku);
-    }
+    public string Draw() => inner.Draw() + " + çerçeve";
+}
+
+class Dated(IPicture inner) : IPicture
+{
+    public string Draw() => inner.Draw() + " + tarih";
 }
 
 class Demo
 {
-    // Sıra önemli: burada önbellekten gelenler de kaydedilir
-    IPrices prices = new LoggedPrices(new CachedPrices(new PriceList()));
+    // Sıra önemli: Gray en dışta olsaydı çerçeve de grileşirdi
+    public IPicture Picture { get; } = new Dated(new Framed(new Gray(new Photo())));
 }

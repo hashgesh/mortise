@@ -1,0 +1,34 @@
+trait Parser {
+    fn parse(&self, text: &str) -> Vec<String>;
+}
+
+struct CsvParser;
+impl Parser for CsvParser {
+    fn parse(&self, text: &str) -> Vec<String> { text.split(',').map(String::from).collect() }
+}
+
+struct LineParser;
+impl Parser for LineParser {
+    fn parse(&self, text: &str) -> Vec<String> { text.lines().map(String::from).collect() }
+}
+
+trait Importer {
+    // Factory method: hangi Parser'ın kurulacağına trait'i sağlayan tip karar verir
+    fn create_parser(&self) -> Box<dyn Parser>;
+
+    // Ortak akış tek yerde
+    fn run(&self, text: &str) -> Vec<String> {
+        let rows = self.create_parser().parse(text);
+        rows.iter().map(|row| row.trim().to_string()).filter(|row| !row.is_empty()).collect()
+    }
+}
+
+struct CsvImporter;
+impl Importer for CsvImporter {
+    fn create_parser(&self) -> Box<dyn Parser> { Box::new(CsvParser) }
+}
+
+struct LineImporter;
+impl Importer for LineImporter {
+    fn create_parser(&self) -> Box<dyn Parser> { Box::new(LineParser) }
+}

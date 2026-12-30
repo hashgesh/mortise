@@ -1,30 +1,23 @@
-package prices
+package photo
 
-import "log"
+type Picture interface{ Draw() string }
 
-type Price func(sku string) float64
+type Photo struct{}
 
-func ListPrice(sku string) float64 { return float64(len(sku) * 10) } // yavaş sorgunun yerine
+func (Photo) Draw() string { return "fotoğraf" }
 
 // Aynı sözleşmeyi sağlar ve içindekini sarar
-func Cached(inner Price) Price {
-	cache := map[string]float64{}
-	return func(sku string) float64 {
-		price, ok := cache[sku]
-		if !ok {
-			price = inner(sku)
-			cache[sku] = price
-		}
-		return price
-	}
-}
+type Gray struct{ Inner Picture }
 
-func Logged(inner Price) Price {
-	return func(sku string) float64 {
-		log.Println("price", sku)
-		return inner(sku)
-	}
-}
+func (g Gray) Draw() string { return g.Inner.Draw() + " + siyah beyaz" }
 
-// Sıra önemli: burada önbellekten gelenler de kaydedilir
-var price = Logged(Cached(ListPrice))
+type Framed struct{ Inner Picture }
+
+func (f Framed) Draw() string { return f.Inner.Draw() + " + çerçeve" }
+
+type Dated struct{ Inner Picture }
+
+func (d Dated) Draw() string { return d.Inner.Draw() + " + tarih" }
+
+// Sıra önemli: Gray en dışta olsaydı çerçeve de grileşirdi
+var picture Picture = Dated{Framed{Gray{Photo{}}}}

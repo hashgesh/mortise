@@ -1,21 +1,39 @@
-from collections.abc import Callable
-from functools import cache, wraps
+from typing import Protocol
 
-Price = Callable[[str], float]
+
+class Picture(Protocol):
+    def draw(self) -> str: ...
+
+
+class Photo:
+    def draw(self) -> str:
+        return "fotoğraf"
 
 
 # Aynı sözleşmeyi sağlar ve içindekini sarar
-def logged(inner: Price) -> Price:
-    @wraps(inner)
-    def price(sku: str) -> float:
-        print("price", sku)
-        return inner(sku)
+class Gray:
+    def __init__(self, inner: Picture):
+        self.inner = inner
 
-    return price
+    def draw(self) -> str:
+        return self.inner.draw() + " + siyah beyaz"
 
 
-# Sıra önemli: burada önbellekten gelenler de kaydedilir
-@logged
-@cache
-def price(sku: str) -> float:
-    return len(sku) * 10  # yavaş sorgunun yerine
+class Framed:
+    def __init__(self, inner: Picture):
+        self.inner = inner
+
+    def draw(self) -> str:
+        return self.inner.draw() + " + çerçeve"
+
+
+class Dated:
+    def __init__(self, inner: Picture):
+        self.inner = inner
+
+    def draw(self) -> str:
+        return self.inner.draw() + " + tarih"
+
+
+# Sıra önemli: Gray en dışta olsaydı çerçeve de grileşirdi
+picture = Dated(Framed(Gray(Photo())))

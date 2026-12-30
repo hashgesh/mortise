@@ -1,0 +1,31 @@
+// Dış kütüphane, değiştiremiyoruz
+struct MileRouter;
+
+impl MileRouter {
+    fn route_miles(&self, _stops: &[&str]) -> f64 { 62.0 }
+}
+
+// Uygulamanın kendi diliyle yazılmış sözleşme
+trait Distances {
+    fn km(&self, from: &str, to: &str) -> f64;
+}
+
+// Adapter: çeviri yalnızca burada
+struct MileAdapter {
+    router: MileRouter,
+}
+
+impl Distances for MileAdapter {
+    fn km(&self, from: &str, to: &str) -> f64 {
+        self.router.route_miles(&[from, to]) * 1.609
+    }
+}
+
+struct Trip {
+    distances: Box<dyn Distances>,
+}
+
+impl Trip {
+    fn fuel_liters(&self, from: &str, to: &str) -> f64 { self.distances.km(from, to) * 0.07 }
+    fn hours(&self, from: &str, to: &str) -> f64 { self.distances.km(from, to) / 90.0 }
+}
