@@ -23,6 +23,17 @@ const tr = {
   tabs: { ders: 'Anlatım', kod: 'Kod', quiz: 'Quiz', uygula: 'Egzersiz' },
   search: 'Konu ara', noResults: 'Eşleşen konu yok', topics: 'Konular', toggleSidebar: 'Konu listesini aç veya kapat', problem: 'Sorun', category: 'Kategori',
   openCode: 'Kodu gör',
+  devices: {
+    title: 'Görsel anlatım', together: 'Üçü bir arada', apart: 'Ayrı ayrı',
+    lead: {
+      radio: 'Radyoyu değiştirmek istiyorsun. Lamba neden sönsün?', lamp: 'Lambayı değiştirmek istiyorsun. Radyo neden sussun?',
+      clock: 'Saati değiştirmek istiyorsun. Lamba neden sönsün?', none: 'Hepsi çalışıyor. Şimdi birini değiştir.',
+    },
+    change: { radio: 'Radyoyu değiştir', lamp: 'Lambayı değiştir', clock: 'Saati değiştir' },
+    allWork: 'Hepsi çalışıyor.', allOff: 'Cihaz söküldü, üçü de kapandı.',
+    oneOff: { radio: 'Yalnızca radyo kapandı.', lamp: 'Yalnızca lamba kapandı.', clock: 'Yalnızca saat kapandı.' },
+    rule: 'Kodda da aynı: bir sınıfın değişmek için tek bir nedeni olmalı.',
+  },
   photo: {
     title: 'Görsel anlatım', photo: 'Fotoğraf', gray: 'Siyah beyaz', frame: 'Çerçeve', date: 'Tarih',
     lead: 'Fotoğrafa bir özellik eklersin, elinde yine bir fotoğraf olur. O yüzden üstüne bir tane daha ekleyebilirsin.',
@@ -76,6 +87,17 @@ const en: Messages = {
   tabs: { ders: 'Lesson', kod: 'Code', quiz: 'Quiz', uygula: 'Exercise' },
   search: 'Find topic', noResults: 'No matching topic', topics: 'Topics', toggleSidebar: 'Show or hide the topic list', problem: 'The problem', category: 'Category',
   openCode: 'See the code',
+  devices: {
+    title: 'Visual explanation', together: 'Three in one', apart: 'Separate',
+    lead: {
+      radio: 'You want to change the radio. Why should the lamp go out?', lamp: 'You want to change the lamp. Why should the radio go silent?',
+      clock: 'You want to change the clock. Why should the lamp go out?', none: 'Everything works. Now change one of them.',
+    },
+    change: { radio: 'Change the radio', lamp: 'Change the lamp', clock: 'Change the clock' },
+    allWork: 'Everything works.', allOff: 'The device is taken apart, so all three are off.',
+    oneOff: { radio: 'Only the radio is off.', lamp: 'Only the lamp is off.', clock: 'Only the clock is off.' },
+    rule: 'The same goes for code: a class should have only one reason to change.',
+  },
   photo: {
     title: 'Visual explanation', photo: 'Photo', gray: 'Black and white', frame: 'Frame', date: 'Date',
     lead: 'Add a feature to a photo and you still have a photo. That is why you can add one more on top.',

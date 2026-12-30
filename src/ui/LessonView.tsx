@@ -2,6 +2,7 @@ import { tracks } from '../content';
 import type { Topic } from '../content/types';
 import { useMessages, useStore } from '../store';
 import { DecoratorVisual } from './DecoratorVisual';
+import { SrpVisual } from './SrpVisual';
 
 export function LessonView({ topic }: { topic: Topic }) {
   const lesson = topic.lesson!;
@@ -12,6 +13,7 @@ export function LessonView({ topic }: { topic: Topic }) {
   return (
     <>
       {topic.id === 'decorator' && <DecoratorVisual />}
+      {topic.id === 'srp' && <SrpVisual />}
       <article tabIndex={0}>
         <h2>{t.idea}</h2>
         {lesson.idea.map((p) => <p key={p}>{p}</p>)}
