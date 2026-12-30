@@ -45,8 +45,7 @@ export function DecoratorVisual() {
   const t = useMessages().photo;
   return (
     <Compare
-      lead={t.lead}
-      rule={t.rule}
+      text={t}
       bad={{ picture: <Album photos={combinations} label={t.badResult} />, result: t.badResult, code: [{ text: 'new GrayFramedDated()' }] }}
       good={{ picture: <Album photos={stack} label={t.goodResult} />, result: t.goodResult, code: [{ text: 'new Dated(new Framed(new Gray(new Photo())))' }] }}
     />

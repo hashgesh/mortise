@@ -8,12 +8,16 @@ export interface Side {
   code: { text: string; note?: string; mood?: 'bad' | 'good' }[];
 }
 
-/** The visual of a lesson: the same request, met by a bad design and by the one the topic asks for. */
-export function Compare({ lead, rule, bad, good }: { lead: string; rule: string; bad: Side; good: Side }) {
+/** The top of a lesson: what the topic is, then an example where a bad design and the right one meet the same request. */
+export function Compare({ text, bad, good }: { text: { definition: string; more: string; example: string; lead: string }; bad: Side; good: Side }) {
   const t = useMessages().visual;
   return (
     <section className="visual" aria-label={t.title}>
-      <p className="lead">{lead}</p>
+      <h2>{t.definition}</h2>
+      <p className="definition">{text.definition}</p>
+      <p className="more">{text.more}</p>
+      <h2>{t.example}: {text.example}</h2>
+      <p className="lead">{text.lead}</p>
       <div className="pair">
         {([['worse', t.bad, bad], ['better', t.good, good]] as const).map(([name, title, side]) => (
           <figure key={name} className={name}>
@@ -24,7 +28,6 @@ export function Compare({ lead, rule, bad, good }: { lead: string; rule: string;
           </figure>
         ))}
       </div>
-      <p className="rule">{rule}</p>
     </section>
   );
 }

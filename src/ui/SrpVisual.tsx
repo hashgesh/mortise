@@ -6,8 +6,7 @@ export function SrpVisual() {
   const t = useMessages().receipt;
   return (
     <Compare
-      lead={t.lead}
-      rule={t.rule}
+      text={t}
       bad={{
         picture: <Checkout total="6,050.00" paid="6.050,00" label={t.badResult} paidLabel={t.paid} wrong />,
         result: t.badResult,

@@ -175,7 +175,10 @@ small { display: block; font-size: 13px; color: var(--soft); overflow-wrap: anyw
 .ders:has(.visual) { overflow-y: auto; grid-template-rows: max-content 1fr }
 .ders:has(.visual) > :is(article, aside) { overflow: visible }
 .visual { grid-column: 1 / -1; padding: 20px 24px; border-bottom: 1px solid var(--line) }
-.ders .visual .lead { font-size: 17px; margin-bottom: 18px }
+.visual h2 { color: var(--soft) }
+.ders .definition { font-size: 22px; font-weight: 600; line-height: 1.35; max-width: 40em; margin-bottom: 6px }
+.ders .more { font-size: 16px; max-width: 74ch; margin-bottom: 26px }
+.ders .visual .lead { font-size: 16px }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 960px }
 .pair figure { margin: 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 8px }
 .pair figcaption { font-size: 15px; font-weight: 700 }
@@ -187,5 +190,4 @@ small { display: block; font-size: 13px; color: var(--soft); overflow-wrap: anyw
 .pair em { font-style: normal; opacity: .85 }
 .album { display: grid; align-content: start; gap: 12px 8px; grid-template-columns: repeat(4, minmax(0, 1fr)) }
 .album code { display: block; margin-top: 3px; font: 600 11px var(--mono) }
-.ders .rule { font-size: 16px; margin: 18px 0 0 }
 @media (max-width: 1100px) { .pair { gap: 18px } .pair pre { font-size: 10px } .album code { font-size: 9.5px } }
