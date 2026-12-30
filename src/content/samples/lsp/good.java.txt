@@ -1,24 +1,17 @@
-import java.util.*;
-
-interface Readable {
-    String read(String key);
+class Playable {
+    void play() { System.out.println("Oynatılıyor"); }
 }
 
-interface Writable extends Readable {
-    void write(String key, String value);
+class Video extends Playable {
+    private int second = 0;
+
+    void skip(int seconds) { second += seconds; }
 }
 
-class ArchiveStorage implements Readable {
-    private final Map<String, String> data;
+// İleri sarma sözü vermiyor, o yüzden bozamıyor
+class Live extends Playable { }
 
-    ArchiveStorage(Map<String, String> data) { this.data = Map.copyOf(data); }
-
-    public String read(String key) { return data.get(key); }
-}
-
-class MemoryStorage implements Writable {
-    private final Map<String, String> data = new HashMap<>();
-
-    public String read(String key) { return data.get(key); }
-    public void write(String key, String value) { data.put(key, value); }
+class Player {
+    // +10 düğmesi yalnızca ileri sarılabilen videolar için
+    void pressPlus10(Video video) { video.skip(10); }
 }

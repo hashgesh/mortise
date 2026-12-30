@@ -2,21 +2,23 @@ package home
 
 import "fmt"
 
-type SmartDevice interface {
+type Device interface {
 	TurnOn()
-	SetTemperature(celsius int)
-	Play(song string)
+	Dim(percent int)
+	ChangeChannel(channel int)
+	SetVolume(level int)
 }
 
 type Lamp struct{}
 
-func (Lamp) TurnOn() { fmt.Println("Lamba açık") }
+func (Lamp) TurnOn()         { fmt.Println("Lamba açık") }
+func (Lamp) Dim(percent int) { fmt.Println("Parlaklık:", percent) }
 
 // Lambanın bunlarla işi yok
-func (Lamp) SetTemperature(int) {}
-func (Lamp) Play(string)        {}
+func (Lamp) ChangeChannel(int) {}
+func (Lamp) SetVolume(int)     {}
 
-func EveningMode(devices []SmartDevice) {
+func TurnAllOn(devices []Device) {
 	for _, d := range devices {
 		d.TurnOn()
 	}

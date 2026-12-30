@@ -1,13 +1,15 @@
-interface SmartDevice {
+interface Device {
     void turnOn();
-    void setTemperature(int celsius);
-    void play(String song);
+    void dim(int percent);
+    void changeChannel(int channel);
+    void setVolume(int level);
 }
 
-class Lamp implements SmartDevice {
+class Lamp implements Device {
     public void turnOn() { System.out.println("Lamba açık"); }
+    public void dim(int percent) { System.out.println("Parlaklık: %" + percent); }
 
     // Lambanın bunlarla işi yok
-    public void setTemperature(int celsius) { }
-    public void play(String song) { }
+    public void changeChannel(int channel) { }
+    public void setVolume(int level) { }
 }

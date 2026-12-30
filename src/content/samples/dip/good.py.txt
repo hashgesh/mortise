@@ -1,19 +1,25 @@
 from typing import Protocol
 
 
-# Sözleşme iş kuralının ihtiyacına göre yazılır
-class Notifier(Protocol):
-    def notify(self, customer: str, text: str) -> None: ...
+# Arayüz, taksi uygulamasının ihtiyacına göre yazılır
+class Maps(Protocol):
+    def minutes(self, start: str, end: str) -> int: ...
 
 
-class OrderService:
-    def __init__(self, notifier: Notifier):
-        self.notifier = notifier
+class TaxiApp:
+    def __init__(self, map: Maps):
+        self.map = map
 
-    def confirm(self, customer: str) -> None:
-        self.notifier.notify(customer, "Siparişin onaylandı")
+    def call(self, start: str, end: str) -> str:
+        return f"Taksi yolda, {self.map.minutes(start, end)} dakika"
 
 
-class SmtpNotifier:
-    def notify(self, customer: str, text: str) -> None:
-        ...  # SMTP bağlantısı
+class CityMap:
+    def minutes(self, start: str, end: str) -> int:
+        return 3  # Harita servisine bağlanır
+
+
+# CityMap çökerse TaxiApp'e bu verilir, TaxiApp değişmez
+class BackupMap:
+    def minutes(self, start: str, end: str) -> int:
+        return 3  # Yedek servise bağlanır

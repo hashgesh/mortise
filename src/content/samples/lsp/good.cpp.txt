@@ -1,30 +1,20 @@
-#include <map>
-#include <string>
+#include <iostream>
 
-struct Readable {
-    virtual ~Readable() = default;
-    virtual std::string read(const std::string& key) const = 0;
+class Playable {
+public:
+    virtual ~Playable() = default;
+    void play() const { std::cout << "Oynatılıyor\n"; }
 };
 
-struct Writable : Readable {
-    virtual void write(const std::string& key, const std::string& value) = 0;
-};
-
-class ArchiveStorage : public Readable {
-    std::map<std::string, std::string> data;
+class Video : public Playable {
+    int second = 0;
 
 public:
-    explicit ArchiveStorage(std::map<std::string, std::string> d)
-        : data(std::move(d)) {}
-    std::string read(const std::string& key) const override { return data.at(key); }
+    void skip(int seconds) { second += seconds; }
 };
 
-class MemoryStorage : public Writable {
-    std::map<std::string, std::string> data;
+// İleri sarma sözü vermiyor, o yüzden bozamıyor
+class Live : public Playable {};
 
-public:
-    std::string read(const std::string& key) const override { return data.at(key); }
-    void write(const std::string& key, const std::string& value) override {
-        data[key] = value;
-    }
-};
+// +10 düğmesi yalnızca ileri sarılabilen videolar için
+void pressPlus10(Video& video) { video.skip(10); }

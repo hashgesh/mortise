@@ -1,23 +1,30 @@
 import java.util.Map;
 
-interface Carrier {
-    double cost(double kg);
+interface PaymentMethod {
+    void pay(double amount);
 }
 
-class FastCarrier implements Carrier {
-    public double cost(double kg) { return 40 + kg * 6; }
+class Card implements PaymentMethod {
+    public void pay(double amount) { System.out.println("Kart: " + amount + " TL"); }
 }
 
-class ShippingService {
-    private final Map<String, Carrier> carriers;
+class Transfer implements PaymentMethod {
+    public void pay(double amount) { System.out.println("Havale: " + amount + " TL"); }
+}
 
-    ShippingService(Map<String, Carrier> carriers) {
-        this.carriers = carriers;
-    }
+// Yeni yöntem: yukarıdaki sınıflar da Checkout da değişmedi
+class Qr implements PaymentMethod {
+    public void pay(double amount) { System.out.println("QR kod: " + amount + " TL"); }
+}
 
-    double cost(String id, double kg) {
-        Carrier carrier = carriers.get(id);
-        if (carrier == null) throw new IllegalArgumentException("Bilinmeyen firma");
-        return carrier.cost(kg);
+class Checkout {
+    private final Map<String, PaymentMethod> methods;
+
+    Checkout(Map<String, PaymentMethod> methods) { this.methods = methods; }
+
+    void pay(String id, double amount) {
+        PaymentMethod method = methods.get(id);
+        if (method == null) throw new IllegalArgumentException("Bilinmeyen ödeme yöntemi");
+        method.pay(amount);
     }
 }

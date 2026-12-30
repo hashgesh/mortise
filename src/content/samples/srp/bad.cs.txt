@@ -1,11 +1,17 @@
-class Invoice(List<decimal> lines)
+using System.Globalization;
+
+interface ICard { void Charge(decimal amount); }
+
+class Receipt(List<decimal> prices)
 {
-    // Muhasebe kuralı
-    public decimal Total() => lines.Sum() * 1.20m;
+    // Görünüm: fiş İngilizce oldu, 40,50 yerine 40.50 yazıyor
+    public IEnumerable<string> Print() =>
+        prices.Select(p => p.ToString("F2", CultureInfo.InvariantCulture));
 
-    // Görünüm
-    public string ToHtml() => $"<b>{Total()}</b>";
+    // Hesap: fişi hâlâ Türkçe okuyor, 40.50 yerine 4050 buluyor
+    public decimal Total() => Print().Sum(t =>
+        decimal.Parse(t.Replace(".", "").Replace(",", "."), CultureInfo.InvariantCulture));
 
-    // Depolama
-    public void Save(string path) => File.WriteAllText(path, ToHtml());
+    // Ödeme: yanlış toplamı çekiyor
+    public void Pay(ICard card) => card.Charge(Total());
 }

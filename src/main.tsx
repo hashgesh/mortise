@@ -7,14 +7,16 @@ import { setLast, setLocale, setTheme, useMessages, useStore } from './store';
 import './style.css';
 import { applyTheme, builtIn, readThemeFiles, type ThemeFiles } from './theme';
 import { CodeView } from './ui/CodeView';
+import { ExampleView } from './ui/ExampleView';
+import { examples } from './ui/examples';
 import { LessonView } from './ui/LessonView';
 import { PracticeView } from './ui/PracticeView';
 import { QuizView } from './ui/QuizView';
 import { Sidebar } from './ui/Sidebar';
 
-const tabIds = ['ders', 'kod', 'quiz', 'uygula'] as const;
+const tabIds = ['ders', 'ornek', 'kod', 'quiz', 'uygula'] as const;
 type Tab = (typeof tabIds)[number];
-const tabsOf = (topic: Topic) => tabIds.filter((tab) => tab !== 'uygula' || topic.exercise);
+const tabsOf = (topic: Topic) => tabIds.filter((tab) => (tab !== 'uygula' || topic.exercise) && (tab !== 'ornek' || examples[topic.id]));
 
 function App() {
   const { locale, learned, last, theme } = useStore();
@@ -24,7 +26,7 @@ function App() {
   const [files, setFiles] = useState<ThemeFiles>({ themes: [], problems: [] });
   const search = useRef<HTMLInputElement>(null);
 
-  const [, id = 'srp', wanted = 'ders'] = /^#(.+)-(ders|kod|quiz|uygula)$/.exec(hash) ?? [];
+  const [, id = 'srp', wanted = 'ders'] = /^#(.+)-(ders|ornek|kod|quiz|uygula)$/.exec(hash) ?? [];
   const topic = topicById(id, locale) ?? topicById('srp', locale)!;
   const tab: Tab = tabsOf(topic).find((x) => x === wanted) ?? 'ders';
   const all = tracks[locale].flatMap((x) => x.topics);
@@ -64,7 +66,7 @@ function App() {
   useEffect(() => window.desktop?.setThemeList(files.themes.map(({ id: x, name }) => ({ id: x, name }))), [files]);
   useEffect(() => { document.title = `${topic.name} - ${t.appName}`; }, [topic, t]);
 
-  const View = { ders: LessonView, kod: CodeView, quiz: QuizView, uygula: PracticeView }[tab];
+  const View = { ders: LessonView, ornek: ExampleView, kod: CodeView, quiz: QuizView, uygula: PracticeView }[tab];
   return (
     <div className="app" data-sidebar={sidebar || undefined}>
       {sidebar && <Sidebar current={topic.id} searchRef={search} onOpen={(x) => { open(x); if (innerWidth <= 760) setSidebar(false); }} />}
@@ -75,8 +77,8 @@ function App() {
           </button>
           <h1>{topic.name}</h1>
           <div className="segments" role="tablist">
-            {tabsOf(topic).map((x, i) => (
-              <button key={x} role="tab" aria-selected={x === tab} title={`Ctrl+${i + 1}`} onClick={() => open(topic.id, x)}>{t.tabs[x]}</button>
+            {tabsOf(topic).map((x) => (
+              <button key={x} role="tab" aria-selected={x === tab} title={`Ctrl+${tabIds.indexOf(x) + 1}`} onClick={() => open(topic.id, x)}>{t.tabs[x]}</button>
             ))}
           </div>
         </header>

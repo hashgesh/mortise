@@ -1,22 +1,24 @@
-import java.io.IOException;
-import java.nio.file.*;
-import java.util.List;
+import java.util.*;
 
-class Invoice {
-    private final List<Double> lines;
+interface Card { void charge(double amount); }
 
-    Invoice(List<Double> lines) { this.lines = lines; }
+class Receipt {
+    private final List<Double> prices;
 
-    // Muhasebe kuralı
+    Receipt(List<Double> prices) { this.prices = prices; }
+
+    // Görünüm: fiş İngilizce oldu, 40,50 yerine 40.50 yazıyor
+    List<String> print() {
+        return prices.stream().map(p -> String.format(Locale.US, "%.2f", p)).toList();
+    }
+
+    // Hesap: fişi hâlâ Türkçe okuyor, 40.50 yerine 4050 buluyor
     double total() {
-        return lines.stream().mapToDouble(x -> x).sum() * 1.20;
+        return print().stream()
+            .mapToDouble(t -> Double.parseDouble(t.replace(".", "").replace(",", ".")))
+            .sum();
     }
 
-    // Görünüm
-    String toHtml() { return "<b>" + total() + "</b>"; }
-
-    // Depolama
-    void save(Path path) throws IOException {
-        Files.writeString(path, toHtml());
-    }
+    // Ödeme: yanlış toplamı çekiyor
+    void pay(Card card) { card.charge(total()); }
 }

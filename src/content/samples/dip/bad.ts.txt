@@ -1,14 +1,15 @@
-class SmtpMailer {
-  sendMail(to: string, text: string) {
-    /* SMTP bağlantısı */
+class CityMap {
+  minutes(from: string, to: string) {
+    /* Harita servisine bağlanır */
+    return 3;
   }
 }
 
-class OrderService {
-  // İş kuralı, teknik detayı kendisi seçiyor
-  private mailer = new SmtpMailer();
+class TaxiApp {
+  // Ana iş haritayı kendisi seçiyor: servis çökerse uygulama da durur
+  private map = new CityMap();
 
-  confirm(customer: string) {
-    this.mailer.sendMail(customer, 'Siparişin onaylandı');
+  call(from: string, to: string) {
+    return `Taksi yolda, ${this.map.minutes(from, to)} dakika`;
   }
 }

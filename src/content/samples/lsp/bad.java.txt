@@ -1,16 +1,19 @@
-import java.util.*;
+class Video {
+    protected int second = 0;
 
-class Storage {
-    protected final Map<String, String> data = new HashMap<>();
-
-    String read(String key) { return data.get(key); }
-    void write(String key, String value) { data.put(key, value); }
+    void play() { System.out.println("Oynatılıyor"); }
+    void skip(int seconds) { second += seconds; }
 }
 
-class ReadOnlyStorage extends Storage {
+class Live extends Video {
     // Üst sınıfın verdiği söz bozuluyor
     @Override
-    void write(String key, String value) {
-        throw new UnsupportedOperationException();
+    void skip(int seconds) {
+        throw new UnsupportedOperationException("İleri sarılamıyor");
     }
+}
+
+class Player {
+    // Live da bir Video sayılıyor: +10 düğmesi canlı yayında hata verir
+    void pressPlus10(Video video) { video.skip(10); }
 }

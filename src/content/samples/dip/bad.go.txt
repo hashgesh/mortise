@@ -1,14 +1,19 @@
-package order
+package taxi
 
-type SMTPMailer struct{}
+import "fmt"
 
-func (SMTPMailer) SendMail(to, text string) { /* SMTP bağlantısı */ }
+type CityMap struct{}
 
-type Service struct {
-	// İş kuralı, teknik detaya doğrudan bağlı
-	mailer SMTPMailer
+func (CityMap) Minutes(from, to string) int {
+	/* Harita servisine bağlanır */
+	return 3
 }
 
-func (s Service) Confirm(customer string) {
-	s.mailer.SendMail(customer, "Siparişin onaylandı")
+type App struct {
+	// Ana iş tek bir haritaya bağlı: servis çökerse uygulama da durur
+	cityMap CityMap
+}
+
+func (a App) Call(from, to string) string {
+	return fmt.Sprintf("Taksi yolda, %d dakika", a.cityMap.Minutes(from, to))
 }

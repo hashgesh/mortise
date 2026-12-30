@@ -1,22 +1,20 @@
-interface IReadable
+class Playable
 {
-    string? Read(string key);
+    public void Play() => Console.WriteLine("Oynatılıyor");
 }
 
-interface IWritable : IReadable
+class Video : Playable
 {
-    void Write(string key, string value);
+    private int second;
+
+    public void Skip(int seconds) => second += seconds;
 }
 
-class ArchiveStorage(IReadOnlyDictionary<string, string> data) : IReadable
-{
-    public string? Read(string key) => data.GetValueOrDefault(key);
-}
+// İleri sarma sözü vermiyor, o yüzden bozamıyor
+class Live : Playable { }
 
-class MemoryStorage : IWritable
+class Player
 {
-    private readonly Dictionary<string, string> data = new();
-
-    public string? Read(string key) => data.GetValueOrDefault(key);
-    public void Write(string key, string value) => data[key] = value;
+    // +10 düğmesi yalnızca ileri sarılabilen videolar için
+    public void PressPlus10(Video video) => video.Skip(10);
 }

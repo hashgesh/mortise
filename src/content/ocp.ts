@@ -12,15 +12,14 @@ export const ocp: Topic = {
   short: 'OCP',
   summary: 'Yeni davranış eklerken çalışan kodu yeniden açmamak.',
   lesson: {
-    problem:
-      'Bir kargo modülün var ve üç firmayla sorunsuz çalışıyor. Dördüncü firma gelince aynı fonksiyonu açıp bir dal daha ekliyorsun. Beşincide biri yanlışlıkla ikinci firmanın hesabını bozuyor. Hata yeni kodda değil, aylardır çalışan ve kimsenin değiştirmek istemediği kodda çıkıyor.',
+    problem: 'Ödeme metodun kart ve havaleyle aylardır sorunsuz çalışıyor. QR kod için aynı metodu açıp bir dal daha ekliyorsun ve farkında olmadan kart dalını bozuyorsun. Hata yeni kodda değil, çalışan kodda çıkıyor.',
     idea: [
-      'Open/Closed Principle, bir modülün genişlemeye açık, değişikliğe kapalı olmasını ister. Yeni bir davranış mümkün olduğunca yeni kod yazılarak eklenir, çalışan ve test edilmiş kod yerinde kalır.',
-      'Bunun yolu, değişen kısmı bulup onu bir sözleşmenin (interface) arkasına almaktır. Ana modül sözleşmeyi bilir, sözleşmeyi kimin yerine getirdiğini bilmez.',
-      '“Kapalı” demek “hiç dokunulmaz” demek değildir. Hata düzeltmek için kod elbette açılır. Kapalılık, öngördüğün belirli bir değişim türüne karşıdır; burada o tür “yeni kargo firması”dır. Nesneleri birbirine bağlayan başlangıç kodu da yeni parçayı tanımak için değişir, bu normaldir.',
+      'Değişen kısmı bul ve bir arayüzün arkasına al. Burada değişen şey ödeme yöntemi. Checkout yalnızca PaymentMethod arayüzünü bilir, arkasında kart mı QR kod mu olduğunu bilmez.',
+      '“Dokunma” demek “hiç açma” demek değildir. Hata düzeltmek için kod elbette açılır. Kaçındığın şey, her yeni ödeme yönteminde aynı kodu yeniden açmaktır.',
+      'Yeni sınıfı listeye ekleyen başlangıç kodu da değişir, bu normaldir.',
     ],
-    bad: 'Her firma aynı kodu paylaşır. Birini eklemek, hepsini yeniden test etmek demektir.',
-    good: 'Yeni firma, ortak sözleşmeyi sağlayan yeni bir parçadır. Kargo servisi değişmez.',
+    bad: 'Bütün yöntemler aynı metotta. QR kod eklemek, kart ve havaleyi de yeniden test etmek demek.',
+    good: 'QR kod yeni bir sınıf olarak geldi. Kart, havale ve Checkout hiç değişmedi.',
     avoidWhen: [
       'Seçenekler gerçekten sabitse. İki değerli bir durum için basit bir if daha okunaklıdır.',
       'Değişimin yönünü henüz bilmiyorsan. İlk örnekte soyutlama kurmak çoğu zaman yanlış yeri soyutlar; ikinci veya üçüncü örneği beklemek ucuzdur.',
@@ -38,7 +37,7 @@ export const ocp: Topic = {
         why: 'Çalışan servis aynı kalır. Değişen tek mevcut yer, parçaları birbirine bağlayan başlangıç kodudur.',
       },
       {
-        question: 'ShippingService içinde bir hesap hatası buldun. OCP’ye göre ne yaparsın?',
+        question: 'Card sınıfında bir hesap hatası buldun. OCP’ye göre ne yaparsın?',
         options: [
           'Sınıf değişikliğe kapalı olduğu için alt sınıf yazıp hatayı orada düzeltirim',
           'Sınıfı açıp hatayı düzeltirim',
@@ -48,11 +47,11 @@ export const ocp: Topic = {
         why: 'Prensip hata düzeltmeyi yasaklamaz. Yeni davranış eklerken eski kodu açma ihtiyacını azaltmayı hedefler.',
       },
       {
-        question: 'if zincirini, aynı sınıfın içindeki bir nesne tablosuna ({ hizli: ..., ekonomik: ... }) çevirdin. Ne kazandın?',
+        question: 'if zincirini, aynı sınıfın içindeki bir nesne tablosuna ({ card: ..., transfer: ... }) çevirdin. Ne kazandın?',
         options: [
-          'Sınıf artık yeni firmalara karşı tamamen kapalı',
+          'Sınıf artık yeni yöntemlere karşı tamamen kapalı',
           'Hiçbir şey, iki kod birebir aynı',
-          'Kod daha düzenli, ama yeni firma için sınıf yine değişiyor',
+          'Kod daha düzenli, ama yeni yöntem için sınıf yine değişiyor',
         ],
         answer: 2,
         why: 'Tablo okumayı kolaylaştırır. Kapalılık için tablonun içeriği sınıfa dışarıdan verilmelidir.',

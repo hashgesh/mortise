@@ -1,26 +1,17 @@
-interface Readable {
-  read(key: string): string | undefined;
+class Playable {
+  play() { console.log('Oynatılıyor'); }
 }
 
-interface Writable extends Readable {
-  write(key: string, value: string): void;
+class Video extends Playable {
+  private second = 0;
+
+  skip(seconds: number) { this.second += seconds; }
 }
 
-class ArchiveStore implements Readable {
-  constructor(private data: ReadonlyMap<string, string>) {}
+// İleri sarma sözü vermiyor, o yüzden bozamıyor
+class Live extends Playable {}
 
-  read(key: string) {
-    return this.data.get(key);
-  }
-}
-
-class MemoryStore implements Writable {
-  private data = new Map<string, string>();
-
-  read(key: string) {
-    return this.data.get(key);
-  }
-  write(key: string, value: string) {
-    this.data.set(key, value);
-  }
+// +10 düğmesi yalnızca ileri sarılabilen videolar için
+function pressPlus10(video: Video) {
+  video.skip(10);
 }

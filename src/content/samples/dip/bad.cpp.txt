@@ -1,18 +1,19 @@
 #include <string>
 
-class SmtpMailer {
+class CityMap {
 public:
-    void sendMail(const std::string& to, const std::string& text) {
-        /* SMTP bağlantısı */
+    int minutes(const std::string& from, const std::string& to) const {
+        /* Harita servisine bağlanır */
+        return 3;
     }
 };
 
-class OrderService {
-    // İş kuralı, teknik detayı kendisi seçiyor
-    SmtpMailer mailer;
+class TaxiApp {
+    // Ana iş haritayı kendisi seçiyor: servis çökerse uygulama da durur
+    CityMap map;
 
 public:
-    void confirm(const std::string& customer) {
-        mailer.sendMail(customer, "Siparişin onaylandı");
+    std::string call(const std::string& from, const std::string& to) const {
+        return "Taksi yolda, " + std::to_string(map.minutes(from, to)) + " dakika";
     }
 };

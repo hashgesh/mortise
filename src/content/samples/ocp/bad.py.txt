@@ -1,8 +1,11 @@
-class ShippingService:
-    def cost(self, carrier: str, kg: float) -> float:
-        if carrier == "hizli":
-            return 40 + kg * 6
-        if carrier == "ekonomik":
-            return 25 + kg * 4
-        # Her yeni firma için bu sınıf açılır
-        raise ValueError("Bilinmeyen firma")
+class Checkout:
+    # Her yeni yöntemde bu metot açılır, kart ve havale de risk alır
+    def pay(self, method: str, amount: float) -> None:
+        if method == "card":
+            print(f"Kart: {amount} TL")
+        elif method == "transfer":
+            print(f"Havale: {amount} TL")
+        elif method == "qr":
+            print(f"QR kod: {amount} TL")
+        else:
+            raise ValueError("Bilinmeyen ödeme yöntemi")

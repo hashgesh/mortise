@@ -1,19 +1,26 @@
-interface Carrier {
-  cost(kg: number): number;
+interface PaymentMethod {
+  pay(amount: number): void;
 }
 
-class FastCarrier implements Carrier {
-  cost(kg: number) {
-    return 40 + kg * 6;
-  }
+class Card implements PaymentMethod {
+  pay(amount: number) { console.log(`Kart: ${amount} TL`); }
 }
 
-class ShippingService {
-  constructor(private carriers: Map<string, Carrier>) {}
+class Transfer implements PaymentMethod {
+  pay(amount: number) { console.log(`Havale: ${amount} TL`); }
+}
 
-  cost(id: string, kg: number) {
-    const carrier = this.carriers.get(id);
-    if (!carrier) throw new Error('Bilinmeyen firma');
-    return carrier.cost(kg);
+// Yeni yöntem: yukarıdaki sınıflar da Checkout da değişmedi
+class Qr implements PaymentMethod {
+  pay(amount: number) { console.log(`QR kod: ${amount} TL`); }
+}
+
+class Checkout {
+  constructor(private methods: Map<string, PaymentMethod>) {}
+
+  pay(id: string, amount: number) {
+    const method = this.methods.get(id);
+    if (!method) throw new Error('Bilinmeyen ödeme yöntemi');
+    method.pay(amount);
   }
 }

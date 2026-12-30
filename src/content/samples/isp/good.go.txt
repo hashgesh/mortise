@@ -3,20 +3,20 @@ package home
 import "fmt"
 
 // Interface'i kullanan taraf, yalnızca ihtiyacı kadar tanımlar
-type Switchable interface{ TurnOn() }
+type Power interface{ TurnOn() }
 
 type Lamp struct{}
 
-func (Lamp) TurnOn() { fmt.Println("Lamba açık") }
+func (Lamp) TurnOn()         { fmt.Println("Lamba açık") }
+func (Lamp) Dim(percent int) { fmt.Println("Parlaklık:", percent) }
 
-type AirConditioner struct{}
+type Television struct{}
 
-func (AirConditioner) TurnOn() { fmt.Println("Klima açık") }
-func (AirConditioner) SetTemperature(celsius int) {
-	fmt.Println("Hedef:", celsius)
-}
+func (Television) TurnOn()                   { fmt.Println("Televizyon açık") }
+func (Television) ChangeChannel(channel int) { fmt.Println("Kanal:", channel) }
+func (Television) SetVolume(level int)       { fmt.Println("Ses:", level) }
 
-func EveningMode(devices []Switchable) {
+func TurnAllOn(devices []Power) {
 	for _, d := range devices {
 		d.TurnOn()
 	}

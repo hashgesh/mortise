@@ -1,15 +1,20 @@
-class Storage:
+class Video:
     def __init__(self):
-        self.data: dict[str, str] = {}
+        self.second = 0
 
-    def read(self, key: str) -> str | None:
-        return self.data.get(key)
+    def play(self) -> None:
+        print("Oynatılıyor")
 
-    def write(self, key: str, value: str) -> None:
-        self.data[key] = value
+    def skip(self, seconds: int) -> None:
+        self.second += seconds
 
 
-class ReadOnlyStorage(Storage):
+class Live(Video):
     # Üst sınıfın verdiği söz bozuluyor
-    def write(self, key: str, value: str) -> None:
-        raise NotImplementedError
+    def skip(self, seconds: int) -> None:
+        raise NotImplementedError("İleri sarılamıyor")
+
+
+# Live da bir Video sayılıyor: +10 düğmesi canlı yayında hata verir
+def press_plus_10(video: Video) -> None:
+    video.skip(10)

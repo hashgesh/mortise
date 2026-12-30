@@ -1,8 +1,9 @@
-class ShippingService {
-    double cost(String carrier, double kg) {
-        if (carrier.equals("hizli")) return 40 + kg * 6;
-        if (carrier.equals("ekonomik")) return 25 + kg * 4;
-        // Her yeni firma için bu sınıf açılır
-        throw new IllegalArgumentException("Bilinmeyen firma");
+class Checkout {
+    // Her yeni yöntemde bu metot açılır, kart ve havale de risk alır
+    void pay(String method, double amount) {
+        if (method.equals("card")) System.out.println("Kart: " + amount + " TL");
+        else if (method.equals("transfer")) System.out.println("Havale: " + amount + " TL");
+        else if (method.equals("qr")) System.out.println("QR kod: " + amount + " TL");
+        else throw new IllegalArgumentException("Bilinmeyen ödeme yöntemi");
     }
 }

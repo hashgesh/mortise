@@ -10,6 +10,7 @@ A desktop app for learning, practising and testing your knowledge of SOLID princ
   - Creational: Factory Method, Builder, Singleton
   - Structural: Adapter, Decorator
   - Behavioral: Strategy, Observer
+- **Drawn examples** for the SOLID principles and Decorator: the same request met by a bad design and by the right one, side by side.
 - **Code samples** for every lesson, before and after, in Java, C#, TypeScript, Python, Go and C++.
 - **Quizzes** for each lesson.
 - **Hands-on exercises** in TypeScript for the Open/Closed Principle and all seven design patterns: refactor the code, then handle a new feature request. Your code is compiled, tested and checked for structure inside the app.
@@ -63,7 +64,7 @@ Change the version with `npm version <version> --no-git-tag-version` and push to
 - `src/content`: lessons and code samples. To add a lesson, write its text in `lessons.ts` and `lessons.en.ts`, add `bad` and `good` samples for each language under `samples/<topic>/`, and register it in `index.ts`.
 - `src/engine`: compiles, tests and inspects the user's code in a Web Worker.
 - `src/i18n`: interface text.
-- `src/ui`: topic tree and the lesson, code, quiz and exercise views.
+- `src/ui`: topic tree and the lesson, example, code, quiz and exercise views. The drawn examples are the `*Visual.tsx` files, listed in `examples.ts`.
 - `desktop`: Electron window, menu, shortcuts and theme files.
 
 All lessons and code samples are original. External sources are only linked for further reading.

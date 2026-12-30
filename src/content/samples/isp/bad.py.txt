@@ -1,24 +1,30 @@
 from abc import ABC, abstractmethod
 
 
-class SmartDevice(ABC):
+class Device(ABC):
     @abstractmethod
     def turn_on(self) -> None: ...
 
     @abstractmethod
-    def set_temperature(self, celsius: int) -> None: ...
+    def dim(self, percent: int) -> None: ...
 
     @abstractmethod
-    def play(self, song: str) -> None: ...
+    def change_channel(self, channel: int) -> None: ...
+
+    @abstractmethod
+    def set_volume(self, level: int) -> None: ...
 
 
-class Lamp(SmartDevice):
+class Lamp(Device):
     def turn_on(self) -> None:
         print("Lamba açık")
 
+    def dim(self, percent: int) -> None:
+        print(f"Parlaklık: %{percent}")
+
     # Lambanın bunlarla işi yok
-    def set_temperature(self, celsius: int) -> None:
+    def change_channel(self, channel: int) -> None:
         pass
 
-    def play(self, song: str) -> None:
+    def set_volume(self, level: int) -> None:
         pass

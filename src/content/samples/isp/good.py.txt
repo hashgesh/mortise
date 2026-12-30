@@ -1,24 +1,38 @@
 from abc import ABC, abstractmethod
 
 
-class Switchable(ABC):
+class Power(ABC):
     @abstractmethod
     def turn_on(self) -> None: ...
 
 
-class Heater(ABC):
+class Light(ABC):
     @abstractmethod
-    def set_temperature(self, celsius: int) -> None: ...
+    def dim(self, percent: int) -> None: ...
 
 
-class Lamp(Switchable):
+class Tv(ABC):
+    @abstractmethod
+    def change_channel(self, channel: int) -> None: ...
+
+    @abstractmethod
+    def set_volume(self, level: int) -> None: ...
+
+
+class Lamp(Power, Light):
     def turn_on(self) -> None:
         print("Lamba açık")
 
+    def dim(self, percent: int) -> None:
+        print(f"Parlaklık: %{percent}")
 
-class AirConditioner(Switchable, Heater):
+
+class Television(Power, Tv):
     def turn_on(self) -> None:
-        print("Klima açık")
+        print("Televizyon açık")
 
-    def set_temperature(self, celsius: int) -> None:
-        print(f"Hedef: {celsius}")
+    def change_channel(self, channel: int) -> None:
+        print(f"Kanal: {channel}")
+
+    def set_volume(self, level: int) -> None:
+        print(f"Ses: {level}")

@@ -1,28 +1,27 @@
-package invoice
+package receipt
 
-import (
-	"fmt"
-	"os"
-)
+import "fmt"
 
-type Invoice struct{ Lines []float64 }
+type Card interface{ Charge(amount float64) }
 
-func (i Invoice) Total() float64 {
+// Hesap: fişin diline bakmaz
+type Bill struct{ Prices []float64 }
+
+func (b Bill) Total() float64 {
 	sum := 0.0
-	for _, line := range i.Lines {
-		sum += line
+	for _, price := range b.Prices {
+		sum += price
 	}
-	return sum * 1.20
+	return sum
 }
 
-// Görünüm: Invoice'u okur, değiştirmez
-func RenderHTML(i Invoice) string {
-	return fmt.Sprintf("<b>%.2f</b>", i.Total())
+// Görünüm: fişin dili burada değişir, para değişmez
+func Print(bill Bill) []string {
+	var lines []string
+	for _, price := range bill.Prices {
+		lines = append(lines, fmt.Sprintf("%.2f", price))
+	}
+	return lines
 }
 
-// Depolama: içeriğin ne olduğunu bilmez
-type Archive struct{ Dir string }
-
-func (a Archive) Save(name, content string) error {
-	return os.WriteFile(a.Dir+"/"+name, []byte(content), 0o644)
-}
+func Pay(bill Bill, card Card) { card.Charge(bill.Total()) }

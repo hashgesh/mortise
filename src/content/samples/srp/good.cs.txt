@@ -1,15 +1,22 @@
-class Invoice(List<decimal> lines)
+using System.Globalization;
+
+interface ICard { void Charge(decimal amount); }
+
+// Hesap: fişin diline bakmaz
+class Bill(List<decimal> prices)
 {
-    public decimal Total() => lines.Sum() * 1.20m;
+    public IReadOnlyList<decimal> Prices => prices;
+    public decimal Total() => prices.Sum();
 }
 
-class InvoiceHtml
+// Görünüm: fişin dili burada değişir, para değişmez
+class ReceiptView
 {
-    public string Render(Invoice invoice) => $"<b>{invoice.Total()}</b>";
+    public IEnumerable<string> Print(Bill bill) =>
+        bill.Prices.Select(p => p.ToString("F2", CultureInfo.InvariantCulture));
 }
 
-class InvoiceArchive
+class Payment
 {
-    public void Save(string path, string content) =>
-        File.WriteAllText(path, content);
+    public void Pay(Bill bill, ICard card) => card.Charge(bill.Total());
 }

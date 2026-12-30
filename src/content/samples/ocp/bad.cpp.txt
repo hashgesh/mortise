@@ -1,12 +1,14 @@
+#include <iostream>
 #include <stdexcept>
 #include <string>
 
-class ShippingService {
+class Checkout {
 public:
-    double cost(const std::string& carrier, double kg) const {
-        if (carrier == "hizli") return 40 + kg * 6;
-        if (carrier == "ekonomik") return 25 + kg * 4;
-        // Her yeni firma için bu sınıf açılır
-        throw std::invalid_argument("Bilinmeyen firma");
+    // Her yeni yöntemde bu metot açılır, kart ve havale de risk alır
+    void pay(const std::string& method, double amount) const {
+        if (method == "card") std::cout << "Kart: " << amount << " TL\n";
+        else if (method == "transfer") std::cout << "Havale: " << amount << " TL\n";
+        else if (method == "qr") std::cout << "QR kod: " << amount << " TL\n";
+        else throw std::invalid_argument("Bilinmeyen ödeme yöntemi");
     }
 };
