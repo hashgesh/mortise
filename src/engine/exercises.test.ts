@@ -167,6 +167,9 @@ describe('pattern exercises', () => {
     ['singleton', [1, 2], [0]],
     ['adapter', [], [0]],
     ['decorator', [], [0]],
+    ['abstract-factory', [3], [0]],
+    ['prototype', [4], [0]],
+    ['god-object', [], [0]],
   ] as const)('%s starter code fails only what has to be improved', (id, tests, checks) => {
     const ex = exercise(id);
     expect(failed(evaluate(ex, ex.files, 1))).toEqual([...tests.map((i) => ex.tests[i].name), ...checks.map((i) => ex.checks[i].name)]);
@@ -179,6 +182,9 @@ describe('pattern exercises', () => {
   };
   it('catches a builder that shares its list with finished meetings', () => {
     expect(change('builder', 'builder.ts', '[...this.people]', 'this.people')).toEqual([exercise('builder').tests[6].name]);
+  });
+  it('catches a card that shares its items with its copy', () => {
+    expect(change('prototype', 'cards.ts', 'this.items.map((item) => ({ ...item }))', '[...this.items]')).toEqual([exercise('prototype').tests[4].name]);
   });
   it('catches kiosks that do not share a counter', () => {
     expect(change('singleton', 'main.ts', "new Kiosk('B', counter)", "new Kiosk('B', new Counter())")).toEqual([0, 2].map((i) => exercise('singleton').tests[i].name));
@@ -202,6 +208,14 @@ describe('pattern exercises', () => {
     const main = second['main.ts'].replace('new Tidy(new Fallback(new Cached(new Translator(output))))', 'new Fallback(new Cached(new Tidy(new Translator(output))))');
     const names = failed(evaluate(ex, { ...second, 'main.ts': main }, 2, start));
     expect(names).toEqual([1, 2].map((i) => ex.change.tests[i].name));
+  });
+  it('catches a fee rule that stayed in Library', () => {
+    const { ex, first } = solved('god-object');
+    const inside = (max: string) => ({ ...first,
+      'fees.ts': first['fees.ts'].replace('days: number', 'fee: number').replace(/ {4}const fee.*\n/, ''),
+      'library.ts': first['library.ts'].replace('charge(name, days)', `charge(name, Math.min(${max}, Math.max(0, days - 14) * 2))`) });
+    expect(failed(evaluate(ex, inside('Infinity'), 1))).toEqual([]);
+    expect(failed(evaluate(ex, inside('20'), 2, inside('Infinity')))).toEqual(['library.ts yeni istekte değişmedi']);
   });
   it('catches a new feature added to the core class', () => {
     const { ex, start, second } = solved('singleton');

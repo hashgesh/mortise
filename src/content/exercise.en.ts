@@ -1,6 +1,6 @@
 import {
-  adapterExercise as adapterBase, builderExercise as builderBase, decoratorExercise as decoratorBase, factoryMethodExercise as factoryMethodBase,
-  observerExercise as observerBase, singletonExercise as singletonBase, strategyExercise as strategyBase,
+  abstractFactoryExercise as abstractFactoryBase, adapterExercise as adapterBase, builderExercise as builderBase, decoratorExercise as decoratorBase, factoryMethodExercise as factoryMethodBase,
+  godObjectExercise as godObjectBase, observerExercise as observerBase, prototypeExercise as prototypeBase, singletonExercise as singletonBase, strategyExercise as strategyBase,
 } from './exercises';
 import { ocp } from './ocp';
 import { toEnglish } from './samples.en';
@@ -297,7 +297,114 @@ const decoratorExercise: Exercise = {
   },
 };
 
+const abstractFactoryExercise: Exercise = {
+  ...abstractFactoryBase,
+  title: 'Invitations',
+  brief: 'Invitation writes invitations and reminders in two styles: formal and friendly. The greeting and the closing must come from the same style, but every part asks for the style again. The reminder forgot to ask: a friendly greeting ends with a formal closing. Get the parts that belong together from one place, so that Invitation does not know the name of the style.',
+  rules: [
+    'Keep createInvitations(), formal, friendly, invite(name) and remind(name) as they are; the tests call them.',
+    'The greeting and the closing of a style must come together, from a single object.',
+    mainRule,
+  ],
+  files: translate(abstractFactoryBase.files),
+  coreAdvice: 'You had to open Invitation to add a style. Go back to step 1 and try receiving the object that provides both the greeting and the closing from outside.',
+  checks: [{ ...abstractFactoryBase.checks[0], name: 'No branching on style names', detail: 'a single function tells several styles apart' }],
+  hints: [
+    'A style answers two questions together: “How do I greet?” and “How do I finish?” The two answers must never be separated.',
+    'Write an interface with two methods: greeting(name) and closing(). Add a class that fulfills it for each style.',
+    'Let Invitation receive this object in its constructor, and let both invite() and remind() ask it for the parts. main.ts decides which style to pass in.',
+  ],
+  tests: rename(abstractFactoryBase.tests, [
+    'Formal invitation: formal greeting and closing', 'Friendly invitation: friendly greeting and closing',
+    'A formal reminder ends formally', 'A friendly reminder ends in a friendly way',
+  ]),
+  change: {
+    request: 'We also want invitations for children’s parties.',
+    detail: 'createInvitations must also return kids. The greeting is “Hey Ada!!” and the closing is “Bring your toys”. The other styles must stay the same.',
+    tests: rename(abstractFactoryBase.change.tests, ['Kids’ invitation: greeting and closing match', 'Kids’ reminder: greeting and closing match']),
+  },
+  debrief: {
+    title: 'Your style object is an abstract factory',
+    paragraphs: [
+      'The style is chosen once, in main.ts. Because the greeting and the closing come from the same object, they can no longer be mixed up. That is also why the bug in the reminder went away.',
+      'The parts here are short texts, so returning text was enough. If the parts had behavior of their own, the methods would return objects instead. The price is the same: adding a third part to the invitation means opening every style.',
+    ],
+  },
+};
+
+const prototypeExercise: Exercise = {
+  ...prototypeBase,
+  title: 'Task board',
+  brief: 'Cards on the board can be duplicated. To do that, Board checks the type of the card and copies its fields one by one. The checklist also has a bug: checking an item in the copy checks it in the original too. Give the job of copying to the cards themselves, so that Board does not know the card types.',
+  rules: [
+    'Keep createBoard(), cards and duplicate(index) as they are; the tests use them.',
+    'The copy goes right after the original and is independent of it.',
+    mainRule,
+  ],
+  files: translate(prototypeBase.files),
+  coreAdvice: 'You had to open Board to add a card. Go back to step 1 and try asking the cards for their own copies.',
+  checks: [{ ...prototypeBase.checks[0], name: 'Board does not know the card types', detail: 'board.ts depends on this file, directly or through another one' }],
+  hints: [
+    'Who knows best how to copy a card? The class that already knows its fields.',
+    'Write a small interface in a separate file: title and copy(). Each card returns a new one of itself from copy(), and Board knows only this interface.',
+    '[...items] makes a new list, but the items in it are still shared. Copy the items too: items.map((item) => ({ ...item })).',
+  ],
+  tests: rename(prototypeBase.tests, [
+    'The copy goes right after the original', 'A note is copied with all its fields', 'Changing the copied note leaves the original alone',
+    'An item added to the copy is not in the original', 'An item checked in the copy is not checked in the original',
+    'A checked item is still checked in the copy', 'A card that does not exist cannot be duplicated',
+  ]),
+  change: {
+    request: 'Let’s add a poll card to the board.',
+    detail: 'createBoard must put a poll titled “Lunch” in third place, with the options Soup and Pizza. vote(option) adds a vote, votes(option) returns the number of votes. A duplicated poll has the same options, but its votes start from zero.',
+    tests: rename(prototypeBase.change.tests, ['Poll: votes are counted', 'The copy of a poll starts with no votes', 'A vote for the copy does not reach the original']),
+  },
+  debrief: {
+    title: 'Every card became its own prototype',
+    paragraphs: [
+      'Board now only calls copy(). You did not touch it for the poll; even a special rule such as resetting the votes stayed inside the poll.',
+      'The bug with the checkmarks came from the depth of the copy. The list was copied, but the items in it were shared. When you write a copy, ask of every field: “Can this change later?” If it can, copy it too.',
+    ],
+  },
+};
+
+const godObjectExercise: Exercise = {
+  ...godObjectBase,
+  title: 'Library',
+  brief: 'Library does everything: it keeps the members, lends the books, calculates late fees and writes emails. The code works, but even a small change to the fees means reading the whole class. Give every piece of data and every rule an owner. Library should only run the flow.',
+  rules: [
+    'Keep createLibrary(output), join, borrow, giveBack, debt and pay as they are; the tests call them.',
+    'Library must not hold its own data: members, loans and debts belong in other classes.',
+    mainRule,
+  ],
+  files: translate(godObjectBase.files),
+  coreAdvice: 'You had to open Library to change the fee. Go back to step 1 and try moving the fee calculation to a class of its own.',
+  checks: [{ ...godObjectBase.checks[0], name: 'Library does not hold its own data', detail: 'created with new inside library.ts' }],
+  hints: [
+    'Look at the fields: which methods use which field together? A field moves along with the code that uses it.',
+    'Three small classes appear: Members (the emails), Loans (who has which book) and Fees (the late rule and the debts). You can separate writing emails too.',
+    'Do not move everything at once. Take Fees out first, run the tests, then go on to the next one. Library receives these objects in its constructor, and main.ts creates them.',
+  ],
+  tests: rename(godObjectBase.tests, [
+    'A member who borrows a book gets an email', 'Someone who is not a member cannot borrow', 'The same member cannot join twice',
+    'A book that someone else has cannot be borrowed', 'A book returned on time is free', '3 days late adds a debt of 6',
+    'A member in debt cannot borrow until they pay', 'A book that is not on loan cannot be returned',
+  ]),
+  change: {
+    request: 'Members complain about high fees, let’s set a limit.',
+    detail: 'The late fee must be at most 20 per book. The email must show the limited fee too. With several late books, the debts still add up.',
+    tests: rename(godObjectBase.change.tests, ['A book returned after 60 days adds a debt of 20', 'The limit is per book: two books make 40']),
+  },
+  debrief: {
+    title: 'Library now only runs the flow',
+    paragraphs: [
+      'The limit changed one small class. Because you did not touch the members or the loans, you could not break them.',
+      'In a real project, do not do this in a day. Move one part at a time, let the old class delegate to it, and go on while the tests are green. Library still knows everyone, but it holds no data and does no calculations. That is normal for a class that runs a flow.',
+    ],
+  },
+};
+
 export const englishExercises: Record<string, Exercise> = {
-  ocp: ocpExercise, 'factory-method': factoryMethodExercise, builder: builderExercise, singleton: singletonExercise,
+  ocp: ocpExercise, 'factory-method': factoryMethodExercise, 'abstract-factory': abstractFactoryExercise, prototype: prototypeExercise, 'god-object': godObjectExercise, builder: builderExercise, singleton: singletonExercise,
   adapter: adapterExercise, decorator: decoratorExercise, strategy: strategyExercise, observer: observerExercise,
 };

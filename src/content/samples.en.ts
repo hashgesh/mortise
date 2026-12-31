@@ -98,6 +98,11 @@ const phrases: [string, string][] = [
   ["Rust listeyi kazara paylaştırmaz, Rc ile bilerek istemen gerekir", 'Rust does not share a list by accident; you have to ask for it with Rc'],
   ["Clone, Rust'ın hazır prototype'ıdır. Vec'in içini de kopyalar", 'Clone is the built-in prototype of Rust. It copies what is inside the Vec too'],
   // Exercise
+  ['Üslup burada unutulmuş', 'The style was forgotten here'], ['Bilinmeyen üslup', 'Unknown style'],
+  ['Kart yok', 'No such card'], ['Her yeni kart türü buraya bir dal daha ekler', 'Every new card type adds another branch here'],
+  ['Bu üye zaten var', 'This member already exists'], ['Üye bulunamadı', 'Member not found'], ['Önce borç ödenmeli', 'The debt must be paid first'],
+  ['Kitap başkasında', 'Someone else has the book'], ['Bu kitap ödünç verilmemiş', 'This book is not on loan'],
+  ['14 gün ücretsiz, sonrası günde 2', '14 days are free, then 2 per day'],
   ['En az bir düşman gerekli', 'At least one enemy is required'],
   ['Ortak akış, düşman türlerini de tanıyor', 'The shared flow also knows the enemy types'],
   ['Bilinmeyen bölüm', 'Unknown level'], ['Kelime bulunamadı', 'Word not found'],

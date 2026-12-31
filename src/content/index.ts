@@ -1,7 +1,8 @@
 import type { Locale } from '../i18n';
 import { englishExercises } from './exercise.en';
 import {
-  adapterExercise, builderExercise, decoratorExercise, factoryMethodExercise, observerExercise, singletonExercise, strategyExercise,
+  abstractFactoryExercise, adapterExercise, builderExercise, decoratorExercise, factoryMethodExercise, godObjectExercise, observerExercise, prototypeExercise,
+  singletonExercise, strategyExercise,
 } from './exercises';
 import * as lessons from './lessons';
 import * as english from './lessons.en';
@@ -18,9 +19,9 @@ const patternGroups: Group[] = [
     summary: 'Nesnelerin nasıl oluşturulduğuyla ilgilenir.',
     topics: [
       topic('factory-method', 'Factory Method', 'Factory Method', 'Nesne kurmayı ortak akışın alt sınıflarına bırakmak.', lessons.factoryMethod, factoryMethodExercise),
-      topic('abstract-factory', 'Abstract Factory', 'Abstract Factory', 'Birbirine uyması gereken nesneleri tek yerden almak.', lessons.abstractFactory),
+      topic('abstract-factory', 'Abstract Factory', 'Abstract Factory', 'Birbirine uyması gereken nesneleri tek yerden almak.', lessons.abstractFactory, abstractFactoryExercise),
       topic('builder', 'Builder', 'Builder', 'Çok seçenekli nesneleri adlandırılmış adımlarla kurmak.', lessons.builder, builderExercise),
-      topic('prototype', 'Prototype', 'Prototype', 'Nesnenin kendi kopyasını çıkarması.', lessons.prototype),
+      topic('prototype', 'Prototype', 'Prototype', 'Nesnenin kendi kopyasını çıkarması.', lessons.prototype, prototypeExercise),
       topic('singleton', 'Singleton', 'Singleton', 'Tek nesne tutmak ve bunun bedeli.', lessons.singleton, singletonExercise),
     ],
     upcoming: [],
@@ -74,7 +75,7 @@ const turkish: Track[] = [
     name: 'Antipatternler',
     summary: 'İyi niyetle başlayıp kodu kilitleyen alışkanlıklar.',
     topics: [
-      topic('god-object', 'God Object', 'God Object', 'Her şeyi bilen ve yapan tek sınıf.', lessons.godObject),
+      topic('god-object', 'God Object', 'God Object', 'Her şeyi bilen ve yapan tek sınıf.', lessons.godObject, godObjectExercise),
     ],
     upcoming: ['Spaghetti Code', 'Golden Hammer', 'Lava Flow', 'Copy-Paste Programming', 'Singleton bağımlılığı', 'Premature Optimization', 'Anemic Domain Model', 'Magic Numbers'],
   },

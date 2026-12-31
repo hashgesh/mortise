@@ -2,6 +2,159 @@ import type { Files } from '../content/types';
 
 /** Reference solutions for the tests: the files changed in each phase, on top of the previous ones. */
 export const solutions: Record<string, { first: Files; second: Files }> = {
+  'abstract-factory': {
+    first: {
+      'styles.ts': `export interface Style { greeting(name: string): string; closing(): string }
+export class Formal implements Style { greeting(name: string) { return \`Dear \${name},\`; } closing() { return 'Kind regards'; } }
+export class Friendly implements Style { greeting(name: string) { return \`Hi \${name}!\`; } closing() { return 'See you there'; } }
+`,
+      'invitation.ts': `import type { Style } from './styles';
+export class Invitation {
+  constructor(private style: Style) {}
+  invite(name: string) { return this.write(name, 'You are invited on Friday.'); }
+  remind(name: string) { return this.write(name, 'Do not forget Friday.'); }
+  private write(name: string, text: string) { return [this.style.greeting(name), text, this.style.closing()].join('\\n'); }
+}
+`,
+      'main.ts': `import { Invitation } from './invitation';
+import { Formal, Friendly } from './styles';
+export const createInvitations = () => ({ formal: new Invitation(new Formal()), friendly: new Invitation(new Friendly()) });
+`,
+    },
+    second: {
+      'kids.ts': `import type { Style } from './styles';
+export class Kids implements Style { greeting(name: string) { return \`Hey \${name}!!\`; } closing() { return 'Bring your toys'; } }
+`,
+      'main.ts': `import { Invitation } from './invitation';
+import { Kids } from './kids';
+import { Formal, Friendly } from './styles';
+export const createInvitations = () => ({ formal: new Invitation(new Formal()), friendly: new Invitation(new Friendly()), kids: new Invitation(new Kids()) });
+`,
+    },
+  },
+  prototype: {
+    first: {
+      'card.ts': `export interface Card { title: string; copy(): Card }
+`,
+      'board.ts': `import type { Card } from './card';
+export class Board {
+  constructor(readonly cards: Card[]) {}
+  duplicate(index: number) {
+    const card = this.cards[index];
+    if (!card) throw new Error('card');
+    this.cards.splice(index + 1, 0, card.copy());
+  }
+}
+`,
+      'cards.ts': `import type { Card } from './card';
+export class NoteCard implements Card {
+  constructor(public title: string, public text: string) {}
+  copy() { return new NoteCard(this.title, this.text); }
+}
+export interface Item { text: string; done: boolean }
+export class ChecklistCard implements Card {
+  constructor(public title: string, public items: Item[]) {}
+  add(text: string) { this.items.push({ text, done: false }); }
+  check(index: number) { this.items[index].done = true; }
+  copy() { return new ChecklistCard(this.title, this.items.map((item) => ({ ...item }))); }
+}
+`,
+    },
+    second: {
+      'poll.ts': `import type { Card } from './card';
+export class PollCard implements Card {
+  private counts = new Map<string, number>();
+  constructor(public title: string, private options: string[]) {}
+  vote(option: string) { if (this.options.includes(option)) this.counts.set(option, this.votes(option) + 1); }
+  votes(option: string) { return this.counts.get(option) ?? 0; }
+  copy() { return new PollCard(this.title, [...this.options]); }
+}
+`,
+      'main.ts': `import { Board } from './board';
+import { ChecklistCard, NoteCard } from './cards';
+import { PollCard } from './poll';
+export const createBoard = () => new Board([
+  new NoteCard('Idea', 'Paint the door'),
+  new ChecklistCard('Shopping', [{ text: 'Milk', done: false }, { text: 'Bread', done: false }]),
+  new PollCard('Lunch', ['Soup', 'Pizza']),
+]);
+`,
+    },
+  },
+  'god-object': {
+    first: {
+      'members.ts': `export class Members {
+  private emails = new Map<string, string>();
+  join(name: string, email: string) { if (this.emails.has(name)) throw new Error('exists'); this.emails.set(name, email); }
+  email(name: string) { const email = this.emails.get(name); if (!email) throw new Error('member'); return email; }
+}
+`,
+      'loans.ts': `export class Loans {
+  private borrowers = new Map<string, string>();
+  add(name: string, book: string) { if (this.borrowers.has(book)) throw new Error('taken'); this.borrowers.set(book, name); }
+  end(book: string) {
+    const name = this.borrowers.get(book);
+    if (name === undefined) throw new Error('loan');
+    this.borrowers.delete(book);
+    return name;
+  }
+}
+`,
+      'fees.ts': `export class Fees {
+  private debts = new Map<string, number>();
+  debt(name: string) { return this.debts.get(name) ?? 0; }
+  pay(name: string) { this.debts.delete(name); }
+  charge(name: string, days: number) {
+    const fee = Math.max(0, days - 14) * 2;
+    if (fee > 0) this.debts.set(name, this.debt(name) + fee);
+    return fee;
+  }
+}
+`,
+      'library.ts': `import type { Fees } from './fees';
+import type { Loans } from './loans';
+import type { Members } from './members';
+import type { Output } from './types';
+export class Library {
+  constructor(private members: Members, private loans: Loans, private fees: Fees, private output: Output) {}
+  join(name: string, email: string) { this.members.join(name, email); }
+  borrow(name: string, book: string) {
+    const email = this.members.email(name);
+    if (this.fees.debt(name) > 0) throw new Error('debt');
+    this.loans.add(name, book);
+    this.output(\`mail to \${email}: enjoy \${book}\`);
+  }
+  giveBack(book: string, days: number) {
+    const name = this.loans.end(book);
+    const fee = this.fees.charge(name, days);
+    if (fee > 0) this.output(\`mail to \${this.members.email(name)}: late fee \${fee}\`);
+  }
+  debt(name: string) { return this.fees.debt(name); }
+  pay(name: string) { this.fees.pay(name); }
+}
+`,
+      'main.ts': `import { Fees } from './fees';
+import { Library } from './library';
+import { Loans } from './loans';
+import { Members } from './members';
+import type { Output } from './types';
+export const createLibrary = (output: Output) => new Library(new Members(), new Loans(), new Fees(), output);
+`,
+    },
+    second: {
+      'fees.ts': `export class Fees {
+  private debts = new Map<string, number>();
+  debt(name: string) { return this.debts.get(name) ?? 0; }
+  pay(name: string) { this.debts.delete(name); }
+  charge(name: string, days: number) {
+    const fee = Math.min(20, Math.max(0, days - 14) * 2);
+    if (fee > 0) this.debts.set(name, this.debt(name) + fee);
+    return fee;
+  }
+}
+`,
+    },
+  },
   'factory-method': {
     first: {
       'level.ts': `import type { Enemy, Output } from './types';

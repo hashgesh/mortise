@@ -754,3 +754,291 @@ export type Output = (line: string) => void;
     ],
   },
 };
+
+export const abstractFactoryExercise: Exercise = {
+  title: 'Davetiye',
+  brief:
+    'Invitation, davet ve hatırlatma yazıyor. İki üslup var: resmî ve samimi. Hitap ile kapanış aynı üsluptan gelmeli, ama üslup her parçada yeniden soruluyor. Hatırlatmada biri unutulmuş: samimi hitabın altında resmî kapanış çıkıyor. Birbirine uyan parçaları tek yerden al, Invitation üslubun adını bilmesin.',
+  rules: [
+    'createInvitations(), formal, friendly, invite(isim) ve remind(isim) aynı kalmalı, testler bunları çağırır.',
+    'Bir üslubun hitabı ve kapanışı birlikte, tek bir nesneden gelmeli.',
+    mainRule,
+  ],
+  files: {
+    'invitation.ts': `export class Invitation {
+  constructor(private style: string) {}
+
+  invite(name: string) {
+    return [this.greeting(name), 'You are invited on Friday.', this.closing()].join('\\n');
+  }
+
+  remind(name: string) {
+    // Üslup burada unutulmuş
+    return [this.greeting(name), 'Do not forget Friday.', 'Kind regards'].join('\\n');
+  }
+
+  private greeting(name: string) {
+    switch (this.style) {
+      case 'formal': return \`Dear \${name},\`;
+      case 'friendly': return \`Hi \${name}!\`;
+      default: throw new Error(\`Bilinmeyen üslup: \${this.style}\`);
+    }
+  }
+
+  private closing() {
+    switch (this.style) {
+      case 'formal': return 'Kind regards';
+      case 'friendly': return 'See you there';
+      default: throw new Error(\`Bilinmeyen üslup: \${this.style}\`);
+    }
+  }
+}
+`,
+    'main.ts': `import { Invitation } from './invitation';
+
+// Uygulamanın parçaları burada birbirine bağlanır.
+export function createInvitations() {
+  return {
+    formal: new Invitation('formal'),
+    friendly: new Invitation('friendly'),
+  };
+}
+`,
+  },
+  locked: ['invitation.ts', 'main.ts'],
+  entry: 'main.ts',
+  factory: 'createInvitations',
+  core: { file: 'invitation.ts', className: 'Invitation' },
+  coreAdvice: 'Yeni üslup için Invitation’ı açman gerekti. 1. aşamaya dönüp hitap ile kapanışı birlikte veren nesneyi dışarıdan almayı dene.',
+  checks: [{ kind: 'branching', variants: ['formal', 'friendly', 'kids'], name: 'Üslup adına göre dallanma yok', detail: 'tek bir fonksiyon birden çok üslubu ayırt ediyor' }],
+  hints: [
+    'Bir üslup iki soruyu birlikte cevaplar: “Nasıl seslenirim?” ve “Nasıl bitiririm?” Bu ikisi hiç ayrılmamalı.',
+    'İki metotlu bir arayüz yaz: greeting(name) ve closing(). Her üslup için bunu sağlayan bir sınıf aç.',
+    'Invitation bu nesneyi constructor’dan alsın, invite() de remind() de parçaları ondan istesin. Hangi üslubun verileceğine main.ts karar versin.',
+  ],
+  tests: [
+    { name: 'Resmî davet: hitap ve kapanış resmî', run: (i) => same(i.formal.invite('Ada'), 'Dear Ada,\nYou are invited on Friday.\nKind regards') },
+    { name: 'Samimi davet: hitap ve kapanış samimi', run: (i) => same(i.friendly.invite('Ada'), 'Hi Ada!\nYou are invited on Friday.\nSee you there') },
+    { name: 'Resmî hatırlatma resmî biter', run: (i) => same(i.formal.remind('Ada'), 'Dear Ada,\nDo not forget Friday.\nKind regards') },
+    { name: 'Samimi hatırlatma samimi biter', run: (i) => same(i.friendly.remind('Ada'), 'Hi Ada!\nDo not forget Friday.\nSee you there') },
+  ],
+  change: {
+    request: 'Çocuk partileri için de davetiye istiyoruz.',
+    detail: 'createInvitations bir de kids döndürsün. Hitap “Hey Ada!!”, kapanış “Bring your toys”. Diğer üsluplar aynı kalmalı.',
+    tests: [
+      { name: 'Çocuk daveti: hitap ve kapanış uyumlu', run: (i) => same(i.kids.invite('Ada'), 'Hey Ada!!\nYou are invited on Friday.\nBring your toys') },
+      { name: 'Çocuk hatırlatması: hitap ve kapanış uyumlu', run: (i) => same(i.kids.remind('Ada'), 'Hey Ada!!\nDo not forget Friday.\nBring your toys') },
+    ],
+  },
+  debrief: {
+    title: 'Üslup nesnen bir abstract factory',
+    paragraphs: [
+      'Üslup bir kez, main.ts’te seçiliyor. Hitap ile kapanış aynı nesneden geldiği için karışmaları artık mümkün değil. Hatırlatmadaki hata da bu yüzden kendiliğinden kayboldu.',
+      'Buradaki parçalar kısa metinler, bu yüzden doğrudan metin döndürmek yetti. Parçaların kendi davranışı olsaydı, metotlar metin yerine nesne döndürürdü. Bedeli aynı: davetiyeye üçüncü bir parça eklersen bütün üslupları açman gerekir.',
+    ],
+  },
+};
+
+export const prototypeExercise: Exercise = {
+  title: 'Görev panosu',
+  brief:
+    'Panodaki kartlar çoğaltılabiliyor. Board bunun için kartın türüne bakıp alanlarını tek tek kopyalıyor. Kontrol listesinde bir hata da var: kopyada bir maddeyi işaretleyince asıl kartta da işaretleniyor. Kopyalama işini kartların kendisine ver, Board kart türlerini tanımasın.',
+  rules: [
+    'createBoard(), cards ve duplicate(sıra) aynı kalmalı, testler bunları kullanır.',
+    'Kopya, aslının hemen arkasına eklenir ve aslından bağımsızdır.',
+    mainRule,
+  ],
+  files: {
+    'board.ts': `import { ChecklistCard, NoteCard } from './cards';
+
+export class Board {
+  constructor(readonly cards: (NoteCard | ChecklistCard)[]) {}
+
+  duplicate(index: number) {
+    const card = this.cards[index];
+    if (!card) throw new Error('Kart yok');
+
+    // Her yeni kart türü buraya bir dal daha ekler
+    const copy = card instanceof NoteCard
+      ? new NoteCard(card.title, card.text)
+      : new ChecklistCard(card.title, [...card.items]);
+    this.cards.splice(index + 1, 0, copy);
+  }
+}
+`,
+    'cards.ts': `export class NoteCard {
+  constructor(public title: string, public text: string) {}
+}
+
+export interface Item {
+  text: string;
+  done: boolean;
+}
+
+export class ChecklistCard {
+  constructor(public title: string, public items: Item[]) {}
+
+  add(text: string) {
+    this.items.push({ text, done: false });
+  }
+
+  check(index: number) {
+    this.items[index].done = true;
+  }
+}
+`,
+    'main.ts': `import { Board } from './board';
+import { ChecklistCard, NoteCard } from './cards';
+
+// Uygulamanın parçaları burada birbirine bağlanır.
+export function createBoard() {
+  return new Board([
+    new NoteCard('Idea', 'Paint the door'),
+    new ChecklistCard('Shopping', [{ text: 'Milk', done: false }, { text: 'Bread', done: false }]),
+  ]);
+}
+`,
+  },
+  locked: ['board.ts', 'cards.ts', 'main.ts'],
+  entry: 'main.ts',
+  factory: 'createBoard',
+  core: { file: 'board.ts', className: 'Board' },
+  coreAdvice: 'Yeni kart için Board’u açman gerekti. 1. aşamaya dönüp kartlardan kendi kopyalarını istemeyi dene.',
+  checks: [{ kind: 'independent', files: ['cards.ts'], name: 'Board kart türlerini tanımıyor', detail: 'board.ts bu dosyaya doğrudan veya dolaylı bağlı' }],
+  hints: [
+    'Bir kartın nasıl kopyalanacağını en iyi kim bilir? İçindeki alanları zaten bilen sınıf.',
+    'Ayrı bir dosyaya küçük bir arayüz yaz: title ve copy(). Her kart copy() ile kendi yenisini döndürsün, Board yalnızca bu arayüzü tanısın.',
+    '[...items] yeni bir liste yapar ama içindeki maddeler hâlâ ortaktır. Maddeleri de kopyala: items.map((item) => ({ ...item })).',
+  ],
+  tests: [
+    { name: 'Kopya, aslının hemen arkasına eklenir', run: (b) => { b.duplicate(0); same(b.cards.slice(0, 3).map((c: any) => c.title), ['Idea', 'Idea', 'Shopping']); } },
+    { name: 'Not kartı bütün alanlarıyla kopyalanır', run: (b) => { b.duplicate(0); same(b.cards[1].text, 'Paint the door'); } },
+    { name: 'Nottaki değişiklik aslına geçmez', run: (b) => { b.duplicate(0); b.cards[1].text = 'Sell the door'; same(b.cards[0].text, 'Paint the door'); } },
+    { name: 'Listeye eklenen madde aslına geçmez', run: (b) => { b.duplicate(1); b.cards[2].add('Eggs'); same([b.cards[1].items.length, b.cards[2].items.length], [2, 3]); } },
+    { name: 'Kopyada işaretlenen madde aslında işaretlenmez', run: (b) => { b.duplicate(1); b.cards[2].check(0); same([b.cards[1].items[0].done, b.cards[2].items[0].done], [false, true]); } },
+    { name: 'İşaretli madde kopyada da işaretli gelir', run: (b) => { b.cards[1].check(1); b.duplicate(1); same(b.cards[2].items.map((i: any) => i.done), [false, true]); } },
+    { name: 'Olmayan kart çoğaltılamaz', run: (b) => { const count = b.cards.length; throws(() => b.duplicate(9)); same(b.cards.length, count); } },
+  ],
+  change: {
+    request: 'Panoya anket kartı da ekleyelim.',
+    detail: 'createBoard üçüncü sıraya “Lunch” başlıklı bir anket koysun, seçenekleri Soup ve Pizza. vote(seçenek) oy verir, votes(seçenek) oy sayısını döndürür. Çoğaltılan anketin seçenekleri aynıdır ama oyları sıfırdan başlar.',
+    tests: [
+      { name: 'Anket: oylar sayılır', run: (b) => { b.cards[2].vote('Soup'); b.cards[2].vote('Soup'); same([b.cards[2].title, b.cards[2].votes('Soup'), b.cards[2].votes('Pizza')], ['Lunch', 2, 0]); } },
+      { name: 'Anketin kopyası sıfır oyla başlar', run: (b) => { b.cards[2].vote('Pizza'); b.duplicate(2); same([b.cards[3].title, b.cards[3].votes('Pizza'), b.cards[2].votes('Pizza')], ['Lunch', 0, 1]); } },
+      { name: 'Kopyaya verilen oy aslına geçmez', run: (b) => { b.duplicate(2); b.cards[3].vote('Soup'); same([b.cards[2].votes('Soup'), b.cards[3].votes('Soup')], [0, 1]); } },
+    ],
+  },
+  debrief: {
+    title: 'Her kart kendi prototype’ı oldu',
+    paragraphs: [
+      'Board artık yalnızca copy() diyor. Anket eklenince ona hiç dokunmadın; oyların sıfırlanması gibi özel bir kural bile anketin kendi içinde kaldı.',
+      'İşaretleme hatası kopyanın derinliğinden geliyordu. Liste kopyalanmıştı ama içindeki maddeler ortaktı. Kopya yazarken her alan için sor: “Bu sonradan değişebilir mi?” Değişebiliyorsa onu da kopyala.',
+    ],
+  },
+};
+
+const join = (library: any) => library.join('Ada', 'ada@x.io');
+
+export const godObjectExercise: Exercise = {
+  title: 'Kütüphane',
+  brief:
+    'Library her şeyi yapıyor: üyeleri tutuyor, kitapları ödünç veriyor, gecikme ücretini hesaplıyor ve e-posta yazıyor. Kod çalışıyor, ama küçük bir ücret değişikliği için bile bütün sınıfı okumak gerekiyor. Her veriyi ve kuralı bir sahibine ver. Library yalnızca akışı yönetsin.',
+  rules: [
+    'createLibrary(output), join, borrow, giveBack, debt ve pay aynı kalmalı, testler bunları çağırır.',
+    'Library kendi verisini tutmamalı: üyeler, ödünçler ve borçlar başka sınıflarda durmalı.',
+    mainRule,
+  ],
+  files: {
+    'library.ts': `import type { Output } from './types';
+
+export class Library {
+  private emails = new Map<string, string>();
+  private borrowers = new Map<string, string>();
+  private debts = new Map<string, number>();
+
+  constructor(private output: Output) {}
+
+  join(name: string, email: string) {
+    if (this.emails.has(name)) throw new Error('Bu üye zaten var');
+    this.emails.set(name, email);
+  }
+
+  borrow(name: string, book: string) {
+    if (!this.emails.has(name)) throw new Error('Üye bulunamadı');
+    if (this.debt(name) > 0) throw new Error('Önce borç ödenmeli');
+    if (this.borrowers.has(book)) throw new Error('Kitap başkasında');
+    this.borrowers.set(book, name);
+    this.output(\`mail to \${this.emails.get(name)}: enjoy \${book}\`);
+  }
+
+  giveBack(book: string, days: number) {
+    const name = this.borrowers.get(book);
+    if (name === undefined) throw new Error('Bu kitap ödünç verilmemiş');
+    this.borrowers.delete(book);
+
+    // 14 gün ücretsiz, sonrası günde 2
+    const fee = Math.max(0, days - 14) * 2;
+    if (fee > 0) {
+      this.debts.set(name, this.debt(name) + fee);
+      this.output(\`mail to \${this.emails.get(name)}: late fee \${fee}\`);
+    }
+  }
+
+  debt(name: string) {
+    return this.debts.get(name) ?? 0;
+  }
+
+  pay(name: string) {
+    this.debts.delete(name);
+  }
+}
+`,
+    'main.ts': `import { Library } from './library';
+import type { Output } from './types';
+
+// Uygulamanın parçaları burada birbirine bağlanır.
+export function createLibrary(output: Output) {
+  return new Library(output);
+}
+`,
+    'types.ts': `/** Dış dünyaya giden mesajlar, testler bunları okur */
+export type Output = (line: string) => void;
+`,
+  },
+  locked: ['library.ts', 'main.ts', 'types.ts'],
+  entry: 'main.ts',
+  factory: 'createLibrary',
+  core: { file: 'library.ts', className: 'Library' },
+  coreAdvice: 'Ücret kuralı için Library’yi açman gerekti. 1. aşamaya dönüp ücret hesabını kendi sınıfına taşımayı dene.',
+  checks: [{ kind: 'constructs', classes: ['Map', 'Set', 'Array'], name: 'Library kendi verisini tutmuyor', detail: 'library.ts içinde new ile kuruluyor' }],
+  hints: [
+    'Alanlara bak: hangi metotlar hangi alanı birlikte kullanıyor? Her alan ve onu kullanan kod birlikte taşınır.',
+    'Üç küçük sınıf çıkıyor: Members (e-postalar), Loans (kitap kimde) ve Fees (gecikme kuralı ve borçlar). İstersen e-posta yazmayı da ayır.',
+    'Hepsini birden taşıma. Önce Fees’i çıkar, testleri çalıştır, sonra sıradakine geç. Library bu nesneleri constructor’dan alsın, main.ts kursun.',
+  ],
+  tests: [
+    { name: 'Üye kitap alınca e-posta gider', run: (l, output) => { join(l); l.borrow('Ada', 'Dune'); same(output, ['mail to ada@x.io: enjoy Dune']); } },
+    { name: 'Üye olmayan kitap alamaz', run: (l, output) => { throws(() => l.borrow('Ada', 'Dune')); same(output, []); } },
+    { name: 'Aynı üye iki kez kaydolamaz', run: (l) => { join(l); throws(() => join(l)); } },
+    { name: 'Başkasındaki kitap ödünç verilmez', run: (l) => { join(l); l.join('Deniz', 'deniz@x.io'); l.borrow('Ada', 'Dune'); throws(() => l.borrow('Deniz', 'Dune')); } },
+    { name: 'Zamanında dönen kitap ücretsizdir', run: (l) => { join(l); l.borrow('Ada', 'Dune'); l.giveBack('Dune', 14); same(l.debt('Ada'), 0); l.borrow('Ada', 'Dune'); } },
+    { name: '3 gün gecikme 6 borç yazar', run: (l, output) => { join(l); l.borrow('Ada', 'Dune'); l.giveBack('Dune', 17); same(l.debt('Ada'), 6); same(output[1], 'mail to ada@x.io: late fee 6'); } },
+    { name: 'Borçlu üye ödeyene kadar kitap alamaz', run: (l) => { join(l); l.borrow('Ada', 'Dune'); l.giveBack('Dune', 17); throws(() => l.borrow('Ada', 'Emma')); l.pay('Ada'); l.borrow('Ada', 'Emma'); } },
+    { name: 'Ödünç verilmemiş kitap geri alınmaz', run: (l) => { join(l); throws(() => l.giveBack('Dune', 3)); } },
+  ],
+  change: {
+    request: 'Üyeler yüksek ücretten şikâyetçi, bir üst sınır koyalım.',
+    detail: 'Gecikme ücreti kitap başına en fazla 20 olsun. E-postada da sınırlanmış ücret yazsın. Birden çok geç kitap varsa borçlar yine toplanır.',
+    tests: [
+      { name: '60 gün sonra dönen kitap 20 borç yazar', run: (l, output) => { join(l); l.borrow('Ada', 'Dune'); l.giveBack('Dune', 60); same(l.debt('Ada'), 20); same(output[1], 'mail to ada@x.io: late fee 20'); } },
+      { name: 'Sınır kitap başınadır: iki kitap 40', run: (l) => { join(l); l.borrow('Ada', 'Dune'); l.borrow('Ada', 'Emma'); l.giveBack('Dune', 60); l.giveBack('Emma', 60); same(l.debt('Ada'), 40); } },
+    ],
+  },
+  debrief: {
+    title: 'Library artık yalnızca akışı yönetiyor',
+    paragraphs: [
+      'Ücret sınırı tek bir küçük sınıfta değişti. Üyelere ve ödünçlere dokunmadığın için onları bozma ihtimalin de yoktu.',
+      'Gerçek projede bunu bir günde yapma. Her seferinde bir parça taşı, eski sınıf işi ona devretsin, testler yeşilken ilerle. Library hâlâ herkesi tanıyor ama veri tutmuyor ve hesap yapmıyor. Bu, akışı yöneten bir sınıf için normaldir.',
+    ],
+  },
+};
