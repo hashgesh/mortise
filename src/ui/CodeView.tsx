@@ -12,8 +12,8 @@ export function CodeView({ topic }: { topic: Topic }) {
       <div className="subbar" role="group" aria-label={t.programmingLanguage}>
         {languages.map((l) => <button key={l.id} aria-pressed={l.id === language} onClick={() => setLanguage(l.id)}>{l.name}</button>)}
       </div>
-      <Pane title={t.bad} topic={topic.id} kind="bad" note={topic.lesson!.bad} />
-      <Pane title={t.good} topic={topic.id} kind="good" note={topic.lesson!.good} />
+      <Pane title={t.bad} topic={topic.id} kind="bad" note={topic.lesson!.bad!} />
+      <Pane title={t.good} topic={topic.id} kind="good" note={topic.lesson!.good!} />
     </>
   );
 }

@@ -9,6 +9,8 @@ import {
 } from './exercises';
 import * as antipatterns from './exercises.antipatterns';
 import * as more from './exercises.more';
+import * as sdlc from './sdlc';
+import * as sdlcEnglish from './sdlc.en';
 import * as solid from './exercises.solid';
 import * as lessons from './lessons';
 import * as english from './lessons.en';
@@ -68,6 +70,43 @@ const patternGroups: Group[] = [
   },
 ];
 
+const phase = (id: keyof typeof sdlc, name: string, summary: string): Topic => ({ id, short: name, name, summary, ...sdlc[id] });
+
+const sdlcGroups: Group[] = [
+  {
+    id: 'phases',
+    name: 'Aşamalar',
+    summary: 'Bir fikrin çalışan yazılıma dönüşürken geçtiği yollar.',
+    topics: [
+      phase('requirements', 'Gereksinimler', 'Kimin neye ihtiyacı olduğunu yazmadan önce öğrenmek.'),
+      phase('planning', 'Tasarım', 'Parçalara ve bağlarına kod yazmadan karar vermek.'),
+      phase('development', 'Geliştirme', 'Küçük parçalarla çalışıp sık sık birleştirmek.'),
+      phase('testing', 'Test', 'Hatayı kullanıcıdan önce görmek.'),
+      phase('release', 'Yayına alma', 'Yeni sürümü az kişiden başlayarak vermek.'),
+      phase('maintenance', 'Bakım', 'Yayındaki yazılımı çalışır tutmak.'),
+    ],
+    upcoming: [],
+  },
+  {
+    id: 'models',
+    name: 'Çalışma modelleri',
+    summary: 'Ekibin aşamaları hangi sırayla ve ne sıklıkla yaptığı.',
+    topics: [
+      phase('waterfall', 'Waterfall', 'Aşamaları sırayla, birer kez yapmak.'),
+      phase('scrum', 'Scrum', 'Kısa turlarla çalışıp her turda göstermek.'),
+      phase('kanban', 'Kanban', 'İşi görünür yapıp aynı anda yapılanı sınırlamak.'),
+    ],
+    upcoming: [],
+  },
+  {
+    id: 'automation',
+    name: 'Otomasyon',
+    summary: 'Tekrar eden işleri makineye bırakmak.',
+    topics: [phase('cicd', 'CI/CD', 'Her değişikliği kendiliğinden test edip yayına hazırlamak.')],
+    upcoming: [],
+  },
+];
+
 const turkish: Track[] = [
   {
     id: 'solid',
@@ -107,6 +146,14 @@ const turkish: Track[] = [
     ],
     upcoming: [],
   },
+  {
+    id: 'sdlc',
+    name: 'Yazılım süreci (SDLC)',
+    summary: 'Fikirden yayına ve sonrasına, yazılımın bütün yolu.',
+    topics: sdlcGroups.flatMap((g) => g.topics),
+    upcoming: [],
+    groups: sdlcGroups,
+  },
 ];
 
 const englishTracks: Record<string, Partial<Track>> = {
@@ -116,11 +163,27 @@ const englishTracks: Record<string, Partial<Track>> = {
     name: 'Antipatterns',
     summary: 'Habits that start with good intentions and lock up the code.',
   },
+  sdlc: { name: 'Development process (SDLC)', summary: 'The whole way of software, from the idea to release and beyond.' },
 };
-const englishGroups: Record<string, string> = {
-  creational: 'Deals with how objects are created.',
-  structural: 'Deals with how classes and objects are put together.',
-  behavioral: 'Deals with how objects communicate and share work.',
+const englishGroups: Record<string, { name?: string; summary: string }> = {
+  creational: { summary: 'Deals with how objects are created.' },
+  structural: { summary: 'Deals with how classes and objects are put together.' },
+  behavioral: { summary: 'Deals with how objects communicate and share work.' },
+  phases: { name: 'Phases', summary: 'What an idea goes through on its way to working software.' },
+  models: { name: 'Ways of working', summary: 'In which order, and how often, a team goes through the phases.' },
+  automation: { name: 'Automation', summary: 'Leaving repeated work to machines.' },
+};
+const englishPhases: Record<string, { name: string; summary: string }> = {
+  requirements: { name: 'Requirements', summary: 'Learn who needs what before writing anything.' },
+  planning: { name: 'Design', summary: 'Decide on parts and connections before writing code.' },
+  development: { name: 'Development', summary: 'Work in small pieces and merge often.' },
+  testing: { name: 'Testing', summary: 'See the bug before the user does.' },
+  release: { name: 'Release', summary: 'Give a new version to a few people first.' },
+  maintenance: { name: 'Maintenance', summary: 'Keep released software working.' },
+  waterfall: { name: 'Waterfall', summary: 'Go through the phases in order, once each.' },
+  scrum: { name: 'Scrum', summary: 'Work in short rounds and show something in each.' },
+  kanban: { name: 'Kanban', summary: 'Make work visible and limit what is in progress.' },
+  cicd: { name: 'CI/CD', summary: 'Test every change and get it ready for release automatically.' },
 };
 const englishLessons: Record<string, Topic['lesson']> = {
   srp: english.srp, ocp: english.ocp, lsp: english.lsp, isp: english.isp, dip: english.dip,
@@ -149,14 +212,14 @@ const moreEnglishExercises: typeof englishExercises = {
   state: moreEnglish.state, 'template-method': moreEnglish.templateMethod, visitor: moreEnglish.visitor,
 };
 
-const toEnglishTopic = (t: Topic): Topic => ({
+const toEnglishTopic = (t: Topic): Topic => (t.id in englishPhases ? { ...t, ...englishPhases[t.id], short: englishPhases[t.id].name, ...sdlcEnglish[t.id as keyof typeof sdlcEnglish] } : {
   ...t, summary: english.summaries[t.id], lesson: englishLessons[t.id], exercise: englishExercises[t.id] ?? moreEnglishExercises[t.id],
 });
 
 export const tracks: Record<Locale, Track[]> = {
   tr: turkish,
   en: turkish.map((track) => {
-    const groups = track.groups?.map((g) => ({ ...g, summary: englishGroups[g.id], topics: g.topics.map(toEnglishTopic) }));
+    const groups = track.groups?.map((g) => ({ ...g, ...englishGroups[g.id], topics: g.topics.map(toEnglishTopic) }));
     return { ...track, ...englishTracks[track.id], groups, topics: groups?.flatMap((g) => g.topics) ?? track.topics.map(toEnglishTopic) };
   }),
 };

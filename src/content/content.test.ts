@@ -9,13 +9,24 @@ describe.each(locales)('$name content', ({ id: locale }) => {
   const topics = tracks[locale].flatMap((t) => t.topics);
   it('topic ids are unique', () => expect(new Set(topics.map((t) => t.id)).size).toBe(topics.length));
   it.each(topics)('$id has complete samples and quiz', ({ id, lesson }) => {
-    for (const l of languages) for (const k of ['bad', 'good'] as const) {
+    if (lesson!.bad) for (const l of languages) for (const k of ['bad', 'good'] as const) {
       const code = sample(id, k, l.id, locale);
       expect(code, `${id}/${k}.${l.id}`).toBeTruthy();
       if (locale === 'en') expect(code).not.toMatch(turkish);
     }
     for (const q of lesson!.quiz) expect(q.options[q.answer]).toBeTruthy();
   });
+});
+
+it.each(tracks.tr.flatMap((t) => t.topics.filter((x) => x.sort)))('the cards of $id fit its bins', ({ id, sort }) => {
+  const english = tracks.en.flatMap((t) => t.topics).find((x) => x.id === id)!.sort!;
+  for (const [part, other] of [[sort!.cards, english.cards], [sort!.change.cards, english.change.cards]]) {
+    expect(part.map((c) => c.bin)).toEqual(other.map((c) => c.bin));
+    // Every card has an answer, and no single bin fits all of them.
+    for (const card of part) expect(sort!.bins.map((b) => b.id)).toContain(card.bin);
+    expect(new Set(part.map((c) => c.bin)).size).toBeGreaterThan(1);
+  }
+  expect(new Set(sort!.cards.map((c) => c.bin)).size).toBe(sort!.bins.length);
 });
 
 it('English content has no Turkish text left and quiz answers match', () => {

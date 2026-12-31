@@ -25,6 +25,8 @@ import { MediatorVisual } from './MediatorVisual';
 import { MementoVisual } from './MementoVisual';
 import { ObserverVisual } from './ObserverVisual';
 import { OcpVisual } from './OcpVisual';
+import { CiCdVisual, KanbanVisual, ScrumVisual, WaterfallVisual } from './ModelVisuals';
+import { DevelopmentVisual, MaintenanceVisual, PlanningVisual, ReleaseVisual, RequirementsVisual, TestingVisual } from './PhaseVisuals';
 import { PrematureOptimizationVisual } from './PrematureOptimizationVisual';
 import { PrototypeVisual } from './PrototypeVisual';
 import { ProxyVisual } from './ProxyVisual';
@@ -38,7 +40,7 @@ import { TemplateMethodVisual } from './TemplateMethodVisual';
 import { VisitorVisual } from './VisitorVisual';
 
 /** The drawn example of each topic. `text` is the key of its messages, which also hold the definition. */
-export const examples: Record<string, { View: () => ReactElement; text: 'receipt' | 'payment' | 'player' | 'home' | 'taxi' | 'photo' | 'importer' | 'flight' | 'settings' | 'trip' | 'parking' | 'sensor' | 'shop' | 'note' | 'slides' | 'hotel' | 'mail' | 'storage' | 'reminder' | 'sticker' | 'expense' | 'shopping' | 'order' | 'backup' | 'game' | 'power' | 'party' | 'cook' | 'finder' | 'ticket' | 'calendar' | 'campaign' | 'delivery' | 'identity' | 'bank' | 'yoga' | 'returns' } | undefined> = {
+export const examples: Record<string, { View: () => ReactElement; text: 'receipt' | 'payment' | 'player' | 'home' | 'taxi' | 'photo' | 'importer' | 'flight' | 'settings' | 'trip' | 'parking' | 'sensor' | 'shop' | 'note' | 'slides' | 'hotel' | 'mail' | 'storage' | 'reminder' | 'sticker' | 'expense' | 'shopping' | 'order' | 'backup' | 'game' | 'power' | 'party' | 'cook' | 'finder' | 'ticket' | 'calendar' | 'campaign' | 'delivery' | 'identity' | 'bank' | 'yoga' | 'returns' | 'pizza' | 'exam' | 'merge' | 'gate' | 'rollout' | 'weather' | 'ticketMachine' | 'recipes' | 'bikes' | 'bakery' } | undefined> = {
   srp: { View: SrpVisual, text: 'receipt' },
   ocp: { View: OcpVisual, text: 'payment' },
   lsp: { View: LspVisual, text: 'player' },
@@ -76,4 +78,14 @@ export const examples: Record<string, { View: () => ReactElement; text: 'receipt
   'premature-optimization': { View: PrematureOptimizationVisual, text: 'bank' },
   'anemic-domain-model': { View: AnemicModelVisual, text: 'yoga' },
   'magic-numbers': { View: MagicNumbersVisual, text: 'returns' },
+  requirements: { View: RequirementsVisual, text: 'pizza' },
+  planning: { View: PlanningVisual, text: 'exam' },
+  development: { View: DevelopmentVisual, text: 'merge' },
+  testing: { View: TestingVisual, text: 'gate' },
+  release: { View: ReleaseVisual, text: 'rollout' },
+  maintenance: { View: MaintenanceVisual, text: 'weather' },
+  waterfall: { View: WaterfallVisual, text: 'ticketMachine' },
+  scrum: { View: ScrumVisual, text: 'recipes' },
+  kanban: { View: KanbanVisual, text: 'bikes' },
+  cicd: { View: CiCdVisual, text: 'bakery' },
 };

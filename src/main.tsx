@@ -13,10 +13,11 @@ import { LessonView } from './ui/LessonView';
 import { PracticeView } from './ui/PracticeView';
 import { QuizView } from './ui/QuizView';
 import { Sidebar } from './ui/Sidebar';
+import { SortView } from './ui/SortView';
 
 const tabIds = ['ders', 'ornek', 'kod', 'quiz', 'uygula'] as const;
 type Tab = (typeof tabIds)[number];
-const tabsOf = (topic: Topic) => tabIds.filter((tab) => (tab !== 'uygula' || topic.exercise) && (tab !== 'ornek' || examples[topic.id]));
+const tabsOf = (topic: Topic) => tabIds.filter((tab) => (tab !== 'uygula' || topic.exercise || topic.sort) && (tab !== 'kod' || topic.lesson?.bad) && (tab !== 'ornek' || examples[topic.id]));
 
 function App() {
   const { locale, learned, last, theme } = useStore();
@@ -66,7 +67,7 @@ function App() {
   useEffect(() => window.desktop?.setThemeList(files.themes.map(({ id: x, name }) => ({ id: x, name }))), [files]);
   useEffect(() => { document.title = `${topic.name} - ${t.appName}`; }, [topic, t]);
 
-  const View = { ders: LessonView, ornek: ExampleView, kod: CodeView, quiz: QuizView, uygula: PracticeView }[tab];
+  const View = { ders: LessonView, ornek: ExampleView, kod: CodeView, quiz: QuizView, uygula: topic.sort ? SortView : PracticeView }[tab];
   return (
     <div className="app" data-sidebar={sidebar || undefined}>
       {sidebar && <Sidebar current={topic.id} searchRef={search} onOpen={(x) => { open(x); if (innerWidth <= 760) setSidebar(false); }} />}
@@ -82,7 +83,7 @@ function App() {
             ))}
           </div>
         </header>
-        <main className={`view ${tab}`} key={`${topic.id}-${tab}-${tab === 'uygula' ? locale : ''}`}><View topic={topic} /></main>
+        <main className={`view ${tab}${tab === 'uygula' && topic.sort ? ' sorting' : ''}`} key={`${topic.id}-${tab}-${tab === 'uygula' ? locale : ''}`}><View topic={topic} /></main>
       </div>
       <footer className="status">
         <span>{t.progress(all.filter((x) => learned[x.id]).length, all.length)}</span>

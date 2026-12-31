@@ -8,7 +8,7 @@ export function ExampleView({ topic }: { topic: Topic }) {
   return (
     <div className="page">
       <View />
-      <p className="row"><a className="button primary" href={`#${topic.id}-kod`}>{t.openCode}</a><a className="button" href={`#${topic.id}-quiz`}>{t.openQuiz}</a></p>
+      <p className="row">{topic.lesson!.bad && <a className="button primary" href={`#${topic.id}-kod`}>{t.openCode}</a>}<a className="button" href={`#${topic.id}-quiz`}>{t.openQuiz}</a></p>
     </div>
   );
 }

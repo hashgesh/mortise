@@ -25,9 +25,9 @@ export function LessonView({ topic }: { topic: Topic }) {
       <article tabIndex={0}>
         <h2>{t.idea}</h2>
         {lesson.idea.map((p) => <p key={p}>{p}</p>)}
-        <h2>{antipattern ? t.notAProblem : t.notNeeded}</h2>
+        <h2>{antipattern ? t.notAProblem : lesson.bad ? t.notNeeded : t.keepShort}</h2>
         <ul>{lesson.avoidWhen.map((a) => <li key={a}>{a}</li>)}</ul>
-        <p className="row"><a className="button primary" href={`#${topic.id}-kod`}>{t.openCode}</a><a className="button" href={`#${topic.id}-quiz`}>{t.openQuiz}</a></p>
+        <p className="row">{lesson.bad && <a className="button primary" href={`#${topic.id}-kod`}>{t.openCode}</a>}<a className="button" href={`#${topic.id}-quiz`}>{t.openQuiz}</a></p>
       </article>
       <aside>
         <h2>{t.problem}</h2>
