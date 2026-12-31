@@ -110,6 +110,8 @@ const phrases: [string, string][] = [
   ['Klasör de bir Item: içindekilere aynı soruyu sorar', 'A folder is an Item too: it asks its contents the same question'],
   ["Türler belliyse Rust'ta composite için trait yerine enum yeterlidir", 'If the types are known, an enum is enough for a composite in Rust, no trait needed'],
   // Exercise
+  ['Daha derindeki gruplar unutulmuş', 'Deeper groups were forgotten'], ['Koltuğu geri bırakmak burada unutulmuş', 'Releasing the seat was forgotten here'],
+  ['Koltuk dolu', 'The seat is taken'], ['Özel belgeler burada unutulmuş', 'Private documents were forgotten here'], ['İzin yok', 'Not allowed'], ['Belge yok', 'No such document'],
   ['Üslup burada unutulmuş', 'The style was forgotten here'], ['Bilinmeyen üslup', 'Unknown style'],
   ['Kart yok', 'No such card'], ['Her yeni kart türü buraya bir dal daha ekler', 'Every new card type adds another branch here'],
   ['Bu üye zaten var', 'This member already exists'], ['Üye bulunamadı', 'Member not found'], ['Önce borç ödenmeli', 'The debt must be paid first'],

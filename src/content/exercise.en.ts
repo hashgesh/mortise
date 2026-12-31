@@ -1,6 +1,7 @@
 import {
   abstractFactoryExercise as abstractFactoryBase, adapterExercise as adapterBase, builderExercise as builderBase, decoratorExercise as decoratorBase, factoryMethodExercise as factoryMethodBase,
-  godObjectExercise as godObjectBase, observerExercise as observerBase, prototypeExercise as prototypeBase, singletonExercise as singletonBase, strategyExercise as strategyBase,
+  godObjectExercise as godObjectBase, observerExercise as observerBase, prototypeExercise as prototypeBase,
+  compositeExercise as compositeBase, facadeExercise as facadeBase, proxyExercise as proxyBase, singletonExercise as singletonBase, strategyExercise as strategyBase,
 } from './exercises';
 import { ocp } from './ocp';
 import { toEnglish } from './samples.en';
@@ -404,7 +405,111 @@ const godObjectExercise: Exercise = {
   },
 };
 
+const compositeExercise: Exercise = {
+  ...compositeBase,
+  title: 'Work plan',
+  brief: 'Plan holds the work for renovating a house: single tasks and groups of tasks. To add up the hours and print the outline, it checks the type of every item and can only go two levels down. The electric group inside the kitchen group is not counted. Use a task and a group the same way, so that Plan does not know the difference.',
+  rules: [
+    'Keep createPlan(), hours() and outline() as they are; the tests call them.',
+    'In the outline, every level is indented by two spaces, and a group shows its total hours.',
+    mainRule,
+  ],
+  files: translate(compositeBase.files),
+  coreAdvice: 'You had to open Plan to add an item. Go back to step 1 and try asking the items themselves for their hours and outline.',
+  checks: [{ ...compositeBase.checks[0], name: 'Plan does not know the item types', detail: 'plan.ts depends on this file, directly or through another one' }],
+  hints: [
+    'Plan asks two questions: “How many hours?” and “What do you look like?” Both a task and a group can answer them.',
+    'Write an interface in a separate file: hours(): number and outline(): string[]. A Task gives its own answer, a Group asks its contents.',
+    'The outline of a Group is its own line, then the lines of its contents, each with two spaces in front. In nested groups the spaces add up by themselves.',
+  ],
+  tests: rename(compositeBase.tests, ['The total counts every level', 'A single task shows its hours in the outline', 'A group shows its total hours', 'Every inner level is indented by two spaces']),
+  change: {
+    request: 'Let’s add milestones to the plan.',
+    detail: 'Put a milestone named “Handover” at the very end of the plan. It takes 0 hours and appears as “* Handover” in the outline. The other lines must stay the same.',
+    tests: rename(compositeBase.change.tests, ['The milestone is at the end of the outline', 'The milestone does not change the total hours']),
+  },
+  debrief: {
+    title: 'A task and a group answer the same questions',
+    paragraphs: [
+      'Plan no longer knows how many levels there are. That is why the electric work deep inside was counted without extra code.',
+      'A milestone is neither a task nor a group, but it could join the plan because it answers both questions. Notice how small you kept the interface: a method such as add() would have meant nothing for a single task.',
+    ],
+  },
+};
+
+const facadeExercise: Exercise = {
+  ...facadeBase,
+  title: 'Ticket sales',
+  brief: 'Tickets are sold on the website and at a kiosk. Both screens wrote the same steps for themselves: hold the seat, charge the card, send the ticket. The website forgot something: when the card is declined, it does not release the seat, and that seat can never be sold again. Gather the steps in one place, so that the screens only ask for a ticket.',
+  rules: [
+    'Keep createTicketing(output), web, kiosk and buy(seat, card, email) as they are; the tests call them.',
+    'buy() returns true if the ticket was sold and false if the card was declined.',
+    mainRule,
+  ],
+  files: translate(facadeBase.files),
+  coreAdvice: 'You had to open the screens to add a step. Go back to step 1 and try moving the steps to a single class behind the screens.',
+  checks: [{ ...facadeBase.checks[0], name: 'The screens do not know the steps of a sale', detail: 'used inside screens.ts' }],
+  hints: [
+    'Put the two buy() methods side by side. The only difference is the step that one of them forgot. The same job is written twice.',
+    'Add a new class, for example BoxOffice. Let it receive the three services and hold all the steps in a single method.',
+    'Web and Kiosk should know only BoxOffice and leave the job to it. main.ts passes the same BoxOffice to both screens.',
+  ],
+  tests: rename(facadeBase.tests, [
+    'Website: the card is charged and the ticket is sent', 'Kiosk: the card is charged and the ticket is sent', 'A sold seat is taken on the other screen too',
+    'Kiosk: a declined card frees the seat', 'Website: a declined card frees the seat',
+  ]),
+  change: {
+    request: 'Let’s give points to everyone who buys a ticket.',
+    detail: 'points.ts was added to your project. After the ticket is sent, both screens must call add(email, 10). A declined card earns no points.',
+    files: translate(facadeBase.change.files!),
+    tests: rename(facadeBase.change.tests, ['Website: points come after the ticket', 'Kiosk: points come after the ticket', 'No points for a declined card']),
+  },
+  debrief: {
+    title: 'The screens now have a single front door',
+    paragraphs: [
+      'You wrote the step for points once and both screens got it. The bug with the forgotten seat also went away once the steps were in one place.',
+      'The classes behind the door are still there. A screen with a seat map can use Seats directly. Do not add every new job to the same door: subjects such as refunds and invoices may want a facade of their own.',
+    ],
+  },
+};
+
+const proxyExercise: Exercise = {
+  ...proxyBase,
+  title: 'Document archive',
+  brief: 'Archive reads documents from disk. Guest users were added later, and the permission check went inside Archive. It is also incomplete: a guest cannot read a private document but still sees its name in the list. Let Archive only read and list. Move the permissions to a stand-in that fulfills the same interface.',
+  rules: [
+    'Keep createArchives(output), admin, guest, list() and read(name) as they are; the tests call them.',
+    'Documents whose names start with private/ are private. A guest cannot read them and does not see them in the list.',
+    mainRule,
+  ],
+  files: translate(proxyBase.files),
+  coreAdvice: 'You had to open Archive to add the auditor. Go back to step 1 and try moving the access rules to a class that stands in front of Archive.',
+  checks: [{ ...proxyBase.checks[0], name: 'Archive has nothing to do with permissions', detail: 'used inside archive.ts' }],
+  hints: [
+    'Archive answers two questions: list() and read(). Write them as an interface.',
+    'Let GuestArchive fulfill the same interface and receive the real archive in its constructor. read() checks the permission first, then asks the one inside.',
+    'list() filters the names that come from the one inside. In main.ts, admin is the Archive itself and guest is a GuestArchive in front of it.',
+  ],
+  tests: rename(proxyBase.tests, [
+    'The admin reads a private document', 'A guest reads a public document', 'A forbidden request from a guest never reaches the disk',
+    'The admin lists all documents', 'A guest does not see private documents in the list', 'A missing document throws an error',
+  ]),
+  change: {
+    request: 'An auditor should be able to read everything, but their reads must be recorded.',
+    detail: 'createArchives must also return auditor. It reads and lists all documents. “audit: document name” is written before every read; listing is not recorded.',
+    tests: rename(proxyBase.change.tests, ['A read by the auditor is recorded first', 'The auditor sees all documents, listing is not recorded', 'A read by the admin is not recorded']),
+  },
+  debrief: {
+    title: 'Archive now has stand-ins in front of it',
+    paragraphs: [
+      'Archive does not know who is reading. The permission of the guest and the record of the auditor are classes in front of it, and all of them fulfill the same interface.',
+      'In the lesson the proxy delayed a download; here it checks permissions and keeps records. The shape is the same, the purpose is different. Be careful: a proxy only protects requests that pass through it. If main.ts hands out the real archive, the check is skipped.',
+    ],
+  },
+};
+
 export const englishExercises: Record<string, Exercise> = {
-  ocp: ocpExercise, 'factory-method': factoryMethodExercise, 'abstract-factory': abstractFactoryExercise, prototype: prototypeExercise, 'god-object': godObjectExercise, builder: builderExercise, singleton: singletonExercise,
+  ocp: ocpExercise, 'factory-method': factoryMethodExercise, 'abstract-factory': abstractFactoryExercise, prototype: prototypeExercise, composite: compositeExercise, facade: facadeExercise, proxy: proxyExercise,
+  'god-object': godObjectExercise, builder: builderExercise, singleton: singletonExercise,
   adapter: adapterExercise, decorator: decoratorExercise, strategy: strategyExercise, observer: observerExercise,
 };

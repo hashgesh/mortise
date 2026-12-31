@@ -170,6 +170,9 @@ describe('pattern exercises', () => {
     ['abstract-factory', [3], [0]],
     ['prototype', [4], [0]],
     ['god-object', [], [0]],
+    ['composite', [0, 2, 3], [0]],
+    ['facade', [4], [0]],
+    ['proxy', [4], [0]],
   ] as const)('%s starter code fails only what has to be improved', (id, tests, checks) => {
     const ex = exercise(id);
     expect(failed(evaluate(ex, ex.files, 1))).toEqual([...tests.map((i) => ex.tests[i].name), ...checks.map((i) => ex.checks[i].name)]);

@@ -155,6 +155,164 @@ export const createLibrary = (output: Output) => new Library(new Members(), new 
 `,
     },
   },
+  composite: {
+    first: {
+      'item.ts': `export interface Item { hours(): number; outline(): string[] }
+`,
+      'items.ts': `import type { Item } from './item';
+export class Task implements Item {
+  constructor(private name: string, private time: number) {}
+  hours() { return this.time; }
+  outline() { return [\`\${this.name} \${this.time}h\`]; }
+}
+export class Group implements Item {
+  constructor(private name: string, private items: Item[]) {}
+  hours() { return this.items.reduce((total, item) => total + item.hours(), 0); }
+  outline() { return [\`\${this.name} \${this.hours()}h\`, ...this.items.flatMap((item) => item.outline()).map((line) => '  ' + line)]; }
+}
+`,
+      'plan.ts': `import type { Item } from './item';
+export class Plan {
+  constructor(private items: Item[]) {}
+  hours() { return this.items.reduce((total, item) => total + item.hours(), 0); }
+  outline() { return this.items.flatMap((item) => item.outline()); }
+}
+`,
+    },
+    second: {
+      'milestone.ts': `import type { Item } from './item';
+export class Milestone implements Item {
+  constructor(private name: string) {}
+  hours() { return 0; }
+  outline() { return ['* ' + this.name]; }
+}
+`,
+      'main.ts': `import { Group, Task } from './items';
+import { Milestone } from './milestone';
+import { Plan } from './plan';
+export const createPlan = () => new Plan([
+  new Task('Paint', 3),
+  new Group('Kitchen', [new Task('Tiles', 5), new Group('Electric', [new Task('Cables', 4)])]),
+  new Milestone('Handover'),
+]);
+`,
+    },
+  },
+  facade: {
+    first: {
+      'boxOffice.ts': `import type { Mailer, Payments, Seats } from './services';
+export class BoxOffice {
+  constructor(private seats: Seats, private payments: Payments, private mailer: Mailer) {}
+  sell(seat: string, card: string, email: string) {
+    this.seats.hold(seat);
+    if (!this.payments.charge(card, 200)) { this.seats.release(seat); return false; }
+    this.mailer.send(email, seat);
+    return true;
+  }
+}
+`,
+      'screens.ts': `import type { BoxOffice } from './boxOffice';
+export class Web {
+  constructor(private office: BoxOffice) {}
+  buy(seat: string, card: string, email: string) { return this.office.sell(seat, card, email); }
+}
+export class Kiosk {
+  constructor(private office: BoxOffice) {}
+  buy(seat: string, card: string, email: string) { return this.office.sell(seat, card, email); }
+}
+`,
+      'main.ts': `import { BoxOffice } from './boxOffice';
+import { Kiosk, Web } from './screens';
+import { Mailer, Payments, Seats } from './services';
+import type { Output } from './types';
+export function createTicketing(output: Output) {
+  const office = new BoxOffice(new Seats(), new Payments(output), new Mailer(output));
+  return { web: new Web(office), kiosk: new Kiosk(office) };
+}
+`,
+    },
+    second: {
+      'boxOffice.ts': `import type { Points } from './points';
+import type { Mailer, Payments, Seats } from './services';
+export class BoxOffice {
+  constructor(private seats: Seats, private payments: Payments, private mailer: Mailer, private points: Points) {}
+  sell(seat: string, card: string, email: string) {
+    this.seats.hold(seat);
+    if (!this.payments.charge(card, 200)) { this.seats.release(seat); return false; }
+    this.mailer.send(email, seat);
+    this.points.add(email, 10);
+    return true;
+  }
+}
+`,
+      'main.ts': `import { BoxOffice } from './boxOffice';
+import { Points } from './points';
+import { Kiosk, Web } from './screens';
+import { Mailer, Payments, Seats } from './services';
+import type { Output } from './types';
+export function createTicketing(output: Output) {
+  const office = new BoxOffice(new Seats(), new Payments(output), new Mailer(output), new Points(output));
+  return { web: new Web(office), kiosk: new Kiosk(office) };
+}
+`,
+    },
+  },
+  proxy: {
+    first: {
+      'archive.ts': `import type { Output } from './types';
+const documents: Record<string, string> = { menu: 'Soup, Pizza', 'opening-hours': '9-18', 'private/salaries': 'Ada 100' };
+export interface Documents { list(): string[]; read(name: string): string }
+export class Archive implements Documents {
+  constructor(private output: Output) {}
+  list() { return Object.keys(documents); }
+  read(name: string) {
+    this.output(\`disk: \${name}\`);
+    const text = documents[name];
+    if (text === undefined) throw new Error('missing');
+    return text;
+  }
+}
+`,
+      'guest.ts': `import type { Documents } from './archive';
+const secret = (name: string) => name.startsWith('private/');
+export class GuestArchive implements Documents {
+  constructor(private inner: Documents) {}
+  list() { return this.inner.list().filter((name) => !secret(name)); }
+  read(name: string) {
+    if (secret(name)) throw new Error('denied');
+    return this.inner.read(name);
+  }
+}
+`,
+      'main.ts': `import { Archive } from './archive';
+import { GuestArchive } from './guest';
+import type { Output } from './types';
+export function createArchives(output: Output) {
+  const admin = new Archive(output);
+  return { admin, guest: new GuestArchive(admin) };
+}
+`,
+    },
+    second: {
+      'audit.ts': `import type { Documents } from './archive';
+import type { Output } from './types';
+export class AuditedArchive implements Documents {
+  constructor(private inner: Documents, private output: Output) {}
+  list() { return this.inner.list(); }
+  read(name: string) { this.output(\`audit: \${name}\`); return this.inner.read(name); }
+}
+`,
+      'main.ts': `import { Archive } from './archive';
+import { AuditedArchive } from './audit';
+import { GuestArchive } from './guest';
+import type { Output } from './types';
+export function createArchives(output: Output) {
+  const admin = new Archive(output);
+  return { admin, guest: new GuestArchive(admin), auditor: new AuditedArchive(admin, output) };
+}
+`,
+    },
+  },
   'factory-method': {
     first: {
       'level.ts': `import type { Enemy, Output } from './types';

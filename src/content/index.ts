@@ -1,8 +1,8 @@
 import type { Locale } from '../i18n';
 import { englishExercises } from './exercise.en';
 import {
-  abstractFactoryExercise, adapterExercise, builderExercise, decoratorExercise, factoryMethodExercise, godObjectExercise, observerExercise, prototypeExercise,
-  singletonExercise, strategyExercise,
+  abstractFactoryExercise, adapterExercise, builderExercise, compositeExercise, decoratorExercise, facadeExercise, factoryMethodExercise, godObjectExercise, observerExercise, prototypeExercise,
+  proxyExercise, singletonExercise, strategyExercise,
 } from './exercises';
 import * as lessons from './lessons';
 import * as english from './lessons.en';
@@ -32,10 +32,10 @@ const patternGroups: Group[] = [
     summary: 'Sınıf ve nesnelerin nasıl bir araya getirildiğiyle ilgilenir.',
     topics: [
       topic('adapter', 'Adapter', 'Adapter', 'Bir arayüzü ihtiyacın olana çevirmek.', lessons.adapter, adapterExercise),
-      topic('composite', 'Composite', 'Composite', 'Tek parçayı ve grubu aynı şekilde kullanmak.', lessons.composite),
+      topic('composite', 'Composite', 'Composite', 'Tek parçayı ve grubu aynı şekilde kullanmak.', lessons.composite, compositeExercise),
       topic('decorator', 'Decorator', 'Decorator', 'Nesneyi değiştirmeden, sararak davranış eklemek.', lessons.decorator, decoratorExercise),
-      topic('facade', 'Facade', 'Facade', 'Çok adımlı bir işe tek ve basit bir giriş açmak.', lessons.facade),
-      topic('proxy', 'Proxy', 'Proxy', 'Asıl nesneye erişimi bir vekille yönetmek.', lessons.proxy),
+      topic('facade', 'Facade', 'Facade', 'Çok adımlı bir işe tek ve basit bir giriş açmak.', lessons.facade, facadeExercise),
+      topic('proxy', 'Proxy', 'Proxy', 'Asıl nesneye erişimi bir vekille yönetmek.', lessons.proxy, proxyExercise),
     ],
     upcoming: ['Bridge', 'Flyweight'],
   },
