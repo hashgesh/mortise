@@ -39,7 +39,7 @@ export function QuizView({ topic }: { topic: Topic }) {
       </div>
       <div className="actionbar">
         <span>{learned[topic.id] ? t.lessonDone : t.lessonPending}</span>
-        {topic.exercise && <a className="button primary" href={`#${topic.id}-uygula`}>{t.goPractice}</a>}
+        {(topic.exercise || topic.sort) && <a className="button primary" href={`#${topic.id}-uygula`}>{t.goPractice}</a>}
         {next && <a className="button" href={`#${next.id}-ders`}>{t.nextLesson(next.name)}</a>}
       </div>
     </>

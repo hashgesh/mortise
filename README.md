@@ -2,19 +2,21 @@
   <img src="assets/banner.svg" width="800" alt="mortise — learn SOLID, design patterns and antipatterns"/>
 </div>
 
-A desktop app for learning, practising and testing your knowledge of SOLID principles, design patterns and antipatterns.
+A desktop app for learning, practising and testing your knowledge of SOLID principles, design patterns, antipatterns and the software development life cycle (SDLC).
 
 ## Features
 
-- **Lessons** on the five SOLID principles, all 23 classic design patterns and nine antipatterns. More topics are planned.
+- **Lessons** on the five SOLID principles, all 23 classic design patterns, nine antipatterns and the phases of software development. More topics are planned.
   - Creational: Factory Method, Abstract Factory, Builder, Prototype, Singleton
   - Structural: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy
   - Behavioral: Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor
   - Antipatterns: God Object, Spaghetti Code, Golden Hammer, Lava Flow, Copy-Paste Programming, Singleton Addiction, Premature Optimization, Anemic Domain Model, Magic Numbers
+  - Development process: Requirements, Design, Development, Testing, Release, Maintenance
 - **Drawn examples** for every topic: the same request met by a bad design and by the right one, side by side.
-- **Code samples** for every lesson, before and after, in Java, C#, TypeScript, Python, Go, C++ and Rust.
+- **Code samples** for every lesson on principles, patterns and antipatterns, before and after, in Java, C#, TypeScript, Python, Go, C++ and Rust.
 - **Quizzes** for each lesson.
 - **Hands-on exercises** in TypeScript for all five SOLID principles, all 23 design patterns and all nine antipatterns: refactor the code, then handle a new feature request. Your code is compiled, tested and checked for structure inside the app.
+- **Sorting exercises** for the development process: decide what to do in a realistic situation, then handle an unexpected turn.
 - **Interface in English and Turkish.**
 - **Themes:** system, light, dark, sepia, high contrast, or your own JSON file.
 

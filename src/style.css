@@ -155,6 +155,25 @@ small { display: block; font-size: 13px; color: var(--soft); overflow-wrap: anyw
 .debrief { border-left: 3px solid var(--blue); padding-left: 12px; margin-top: 8px }
 .debrief p { max-width: 80ch; margin-top: 6px }
 
+/* Sorting cards: an exercise without code */
+.brief dl { margin: 0 }
+.brief dt { font-weight: 600 }
+.brief dd { margin: 0 0 10px; color: var(--soft) }
+.cards { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 8px 20px }
+.cards li { padding: 12px 0; border-bottom: 1px solid var(--line) }
+.cards li:last-child { border-bottom: 0 }
+.cards fieldset { margin: 0 }
+.cards legend { font-size: 15px; margin-bottom: 8px }
+.bins { display: flex; flex-wrap: wrap; gap: 6px }
+.cards .bins label { padding: 0 12px; gap: 8px; border-color: var(--line) }
+.cards .bins label:has(:checked) { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); font-weight: 600 }
+.cards .right .bins label:has(:checked) { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok) }
+.cards .wrong .bins label:has(:checked) { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad) }
+.cards fieldset p { padding: 6px 0 0; min-height: 0; color: var(--ink) }
+.cards .right b { color: var(--ok) }
+.cards .wrong b { color: var(--bad) }
+.sorting .results { flex: none }
+
 @media (max-width: 760px) {
   .app[data-sidebar] { grid-template-columns: minmax(0, 1fr) }
   .app[data-sidebar] .workspace { grid-column: 1 }

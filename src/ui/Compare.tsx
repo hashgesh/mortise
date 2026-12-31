@@ -9,14 +9,14 @@ export interface Side {
 }
 
 /** An example where a bad design and the right one meet the same request. */
-export function Compare({ text, bad, good }: { text: { example: string; lead: string }; bad: Side; good: Side }) {
+export function Compare({ text, titles, bad, good }: { text: { example: string; lead: string }; titles?: { bad: string; good: string }; bad: Side; good: Side }) {
   const t = useMessages().visual;
   return (
     <section className="visual" aria-label={t.title}>
       <h2>{text.example}</h2>
       <p className="lead">{text.lead}</p>
       <div className="pair">
-        {([['worse', t.bad, bad], ['better', t.good, good]] as const).map(([name, title, side]) => (
+        {([['worse', titles?.bad ?? t.bad, bad], ['better', titles?.good ?? t.good, good]] as const).map(([name, title, side]) => (
           <figure key={name} className={name}>
             <figcaption>{title}</figcaption>
             {side.picture}

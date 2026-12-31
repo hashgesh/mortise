@@ -10,9 +10,9 @@ export interface QuizQuestion {
 export interface Lesson {
   problem: string;
   idea: string[];
-  /** The code is in samples/<topic>/{bad,good}.<language>.txt. */
-  bad: string;
-  good: string;
+  /** The code is in samples/<topic>/{bad,good}.<language>.txt. Lessons without code leave these out. */
+  bad?: string;
+  good?: string;
   avoidWhen: string[];
   quiz: QuizQuestion[];
   further: { label: string; url: string }[];
@@ -71,6 +71,24 @@ export interface Exercise {
   debrief: { title: string; paragraphs: string[] };
 }
 
+export interface SortCard {
+  text: string;
+  /** Id of the right bin. */
+  bin: string;
+  why: string;
+}
+
+/** An exercise without code: cards are sorted into bins. */
+export interface SortExercise {
+  title: string;
+  brief: string;
+  /** `help` says what belongs in the bin. It is also the answer to a card that does not. */
+  bins: { id: string; name: string; help: string }[];
+  cards: SortCard[];
+  change: { request: string; detail: string; cards: SortCard[] };
+  debrief: { title: string; paragraphs: string[] };
+}
+
 export interface Topic {
   id: string;
   name: string;
@@ -78,6 +96,7 @@ export interface Topic {
   summary: string;
   lesson?: Lesson;
   exercise?: Exercise;
+  sort?: SortExercise;
 }
 
 /** A family within a track, such as creational patterns. */
