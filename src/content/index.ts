@@ -1,11 +1,13 @@
 import type { Locale } from '../i18n';
 import { englishExercises } from './exercise.en';
+import * as antipatternsEnglish from './exercise.antipatterns.en';
 import * as moreEnglish from './exercise.more.en';
 import * as solidEnglish from './exercise.solid.en';
 import {
   abstractFactoryExercise, adapterExercise, builderExercise, compositeExercise, decoratorExercise, facadeExercise, factoryMethodExercise, godObjectExercise, observerExercise, prototypeExercise,
   proxyExercise, singletonExercise, strategyExercise,
 } from './exercises';
+import * as antipatterns from './exercises.antipatterns';
 import * as more from './exercises.more';
 import * as solid from './exercises.solid';
 import * as lessons from './lessons';
@@ -94,14 +96,14 @@ const turkish: Track[] = [
     summary: 'İyi niyetle başlayıp kodu kilitleyen alışkanlıklar.',
     topics: [
       topic('god-object', 'God Object', 'God Object', 'Her şeyi bilen ve yapan tek sınıf.', lessons.godObject, godObjectExercise),
-      topic('spaghetti-code', 'Spaghetti Code', 'Spaghetti Code', 'Birbirine dolanmış, takip edilemeyen kurallar.', lessons.spaghettiCode),
-      topic('golden-hammer', 'Golden Hammer', 'Golden Hammer', 'Bildiğin tek aracı her soruna uygulamak.', lessons.goldenHammer),
-      topic('lava-flow', 'Lava Flow', 'Lava Flow', 'Silmeye korkulduğu için duran eski kod.', lessons.lavaFlow),
-      topic('copy-paste-programming', 'Copy-Paste Programming', 'Copy-Paste Programming', 'Aynı kuralı kopyalayıp her yere yapıştırmak.', lessons.copyPasteProgramming),
-      topic('singleton-addiction', 'Singleton Addiction', 'Singleton Addiction', 'Her şeyi, her yerden erişilen nesnelere koymak.', lessons.singletonAddiction),
-      topic('premature-optimization', 'Premature Optimization', 'Premature Optimization', 'Ölçmeden hızlandırmaya çalışmak.', lessons.prematureOptimization),
-      topic('anemic-domain-model', 'Anemic Domain Model', 'Anemic Domain Model', 'Verisi olan ama kuralını bilmeyen sınıflar.', lessons.anemicDomainModel),
-      topic('magic-numbers', 'Magic Numbers', 'Magic Numbers', 'Ne anlama geldiği yazmayan sayılar.', lessons.magicNumbers),
+      topic('spaghetti-code', 'Spaghetti Code', 'Spaghetti Code', 'Birbirine dolanmış, takip edilemeyen kurallar.', lessons.spaghettiCode, antipatterns.spaghettiCodeExercise),
+      topic('golden-hammer', 'Golden Hammer', 'Golden Hammer', 'Bildiğin tek aracı her soruna uygulamak.', lessons.goldenHammer, antipatterns.goldenHammerExercise),
+      topic('lava-flow', 'Lava Flow', 'Lava Flow', 'Silmeye korkulduğu için duran eski kod.', lessons.lavaFlow, antipatterns.lavaFlowExercise),
+      topic('copy-paste-programming', 'Copy-Paste Programming', 'Copy-Paste Programming', 'Aynı kuralı kopyalayıp her yere yapıştırmak.', lessons.copyPasteProgramming, antipatterns.copyPasteProgrammingExercise),
+      topic('singleton-addiction', 'Singleton Addiction', 'Singleton Addiction', 'Her şeyi, her yerden erişilen nesnelere koymak.', lessons.singletonAddiction, antipatterns.singletonAddictionExercise),
+      topic('premature-optimization', 'Premature Optimization', 'Premature Optimization', 'Ölçmeden hızlandırmaya çalışmak.', lessons.prematureOptimization, antipatterns.prematureOptimizationExercise),
+      topic('anemic-domain-model', 'Anemic Domain Model', 'Anemic Domain Model', 'Verisi olan ama kuralını bilmeyen sınıflar.', lessons.anemicDomainModel, antipatterns.anemicDomainModelExercise),
+      topic('magic-numbers', 'Magic Numbers', 'Magic Numbers', 'Ne anlama geldiği yazmayan sayılar.', lessons.magicNumbers, antipatterns.magicNumbersExercise),
     ],
     upcoming: [],
   },
@@ -133,6 +135,14 @@ const englishLessons: Record<string, Topic['lesson']> = {
 };
 
 const moreEnglishExercises: typeof englishExercises = {
+  'spaghetti-code': antipatternsEnglish.spaghettiCode,
+  'golden-hammer': antipatternsEnglish.goldenHammer,
+  'lava-flow': antipatternsEnglish.lavaFlow,
+  'copy-paste-programming': antipatternsEnglish.copyPasteProgramming,
+  'singleton-addiction': antipatternsEnglish.singletonAddiction,
+  'premature-optimization': antipatternsEnglish.prematureOptimization,
+  'anemic-domain-model': antipatternsEnglish.anemicDomainModel,
+  'magic-numbers': antipatternsEnglish.magicNumbers,
   srp: solidEnglish.srp, lsp: solidEnglish.lsp, isp: solidEnglish.isp, dip: solidEnglish.dip,
   bridge: moreEnglish.bridge, flyweight: moreEnglish.flyweight, 'chain-of-responsibility': moreEnglish.chain, command: moreEnglish.command,
   interpreter: moreEnglish.interpreter, iterator: moreEnglish.iterator, mediator: moreEnglish.mediator, memento: moreEnglish.memento,

@@ -147,7 +147,7 @@ describe('Observer exercise', () => {
   });
 });
 
-describe('principle and pattern exercises', () => {
+describe('principle, pattern and antipattern exercises', () => {
   it.each(Object.keys(solutions))('%s accepts a good solution in both phases', (id) => {
     const { first, start, second } = solved(id);
     expect(typeErrors(first)).toEqual([]);
@@ -178,6 +178,14 @@ describe('principle and pattern exercises', () => {
     ['isp', [1], [0]],
     ['dip', [], [0]],
     ['bridge', [4], [0]],
+    ['spaghetti-code', [4, 5], [0, 1]],
+    ['golden-hammer', [3, 4], [0]],
+    ['lava-flow', [1, 2], [0, 1]],
+    ['copy-paste-programming', [2, 4], [0, 1]],
+    ['singleton-addiction', [1, 2], [0]],
+    ['premature-optimization', [3, 4], [0]],
+    ['anemic-domain-model', [3], [0]],
+    ['magic-numbers', [3], [0]],
     ['flyweight', [1], [0]],
     ['chain-of-responsibility', [], [0]],
     ['command', [3, 4], [0]],
@@ -214,6 +222,25 @@ describe('principle and pattern exercises', () => {
     const detail = (locale: 'tr' | 'en') => evaluate(exercise('state', locale), exercise('state').files, 1, undefined, locale).tests[4].detail;
     expect(detail('tr')).toBe('Hata vermesi gerekiyordu, vermedi.');
     expect(detail('en')).toBe('It should have thrown an error, but it did not.');
+  });
+  it('accepts else-if chains and separate ifs, but no if inside another', () => {
+    const nested = (body: string) => {
+      const { ex, first } = solved('spaghetti-code');
+      const files = { ...first, 'extra.ts': `export function extra(a: boolean, b: boolean) { ${body} }` };
+      return failed(evaluate(ex, files, 1));
+    };
+    expect(nested('if (a) return 1; else if (b) return 2; if (b) return () => { if (a) return 3; }; return 4;')).toEqual([]);
+    expect(nested('if (a) return 1; else { if (b) return 2; } return 3;')).toEqual([exercise('spaghetti-code').checks[0].name]);
+  });
+  it('accepts numbers named by a constant in the same file, and asks for settings on the new request', () => {
+    const ex = exercise('magic-numbers');
+    const named = ex.files['machine.ts'].replace('export', 'const GRAMS = 7, ML = 40, CELSIUS = 95, CLEANING = 90;\nexport').replace('* 7', '* GRAMS').replace('* 40', '* ML').replace('{95}', '{CELSIUS}').replace('>= 95', '>= CLEANING');
+    expect(failed(evaluate(ex, { ...ex.files, 'machine.ts': named }, 1))).toEqual([]);
+    expect(failed(evaluate(ex, { ...ex.files, 'machine.ts': named.replace('ML}', '40}') }, 1))).toEqual([ex.checks[0].name]);
+  });
+  it('catches a rule copied into three helpers', () => {
+    const { ex, first } = solved('copy-paste-programming');
+    expect(failed(evaluate(ex, { ...first, 'copy.ts': first['userName.ts'] }, 1))).toEqual([ex.checks[1].name]);
   });
   it('catches kiosks that do not share a counter', () => {
     expect(change('singleton', 'main.ts', "new Kiosk('B', counter)", "new Kiosk('B', new Counter())")).toEqual([0, 2].map((i) => exercise('singleton').tests[i].name));

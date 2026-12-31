@@ -39,6 +39,12 @@ export type StructureCheck = { name: string; detail: string } & (
   | { kind: 'constructs'; classes: string[] }
   /** The core file must not use these identifiers. */
   | { kind: 'mentions'; names: string[] }
+  /** No `if` may sit deeper than this many levels, 1 being an `if` in no other `if`. */
+  | { kind: 'nested'; depth: number }
+  /** Each of these numbers may be written at most once in the whole project. */
+  | { kind: 'repeated'; values: string[] }
+  /** The core file must give every number a name. 0 and 1 speak for themselves. */
+  | { kind: 'unnamed' }
   /** These files must stay as they were given. */
   | { kind: 'untouched'; files: string[] }
 );

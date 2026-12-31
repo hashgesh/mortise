@@ -176,6 +176,12 @@ const phrases: [string, string][] = [
   ["İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı", 'The return period went from 14 to 30, and every 14 was turned into 30'], ['Bu 14 iade değil, teslimat süresiydi', 'This 14 was the delivery time, not the return period'],
   ['İki sayı eskiden aynıydı ama anlamları hep farklıydı', 'The two numbers used to be equal, but they always meant different things'],
   // Exercise
+  ['Elektrikli araç indirimi buraya hiç gelmiyor', 'The discount for electric cars never gets here'], ['Bütün rehber tek bir metin: "isim,numara" satırları', 'The whole phone book is one text: lines of "name,number"'],
+  ['2014: yaz saati. Ne yaptığından emin değiliz, DOKUNMAYIN!', '2014: summer time. Not sure what it does, DO NOT TOUCH!'], ['Eski erteleme, belki bir gün lazım olur', 'The old snooze, maybe we need it one day'], ["2012'den kalma", 'Left over from 2012'],
+  ['Sınır burada eski kalmış', 'The limit is out of date here'], ['Boşlukları silmek burada unutulmuş', 'Removing spaces was forgotten here'], ['Bütün oyunlar aynı puanı paylaşıyor', 'All games share the same score'],
+  ['Hızlı olsun diye saklanıyor, kimse ölçmedi', 'Stored to be fast, nobody measured it'], ['En uzun şarkıyı güncellemek unutulmuş', 'Updating the longest song was forgotten'], ['Ölçüldü: her kapak yaklaşık 2 saniyede iniyor', 'Measured: each cover takes about 2 seconds to download'],
+  ['Yetersiz bakiye', 'Not enough balance'], ['Bakiye denetimi burada unutulmuş', 'Checking the balance was forgotten here'], ['Yalnızca veri, kuralını bilmiyor', 'Only data, it does not know its rule'],
+  ['Bu sayı sıcaklık değildi', 'This number was not the temperature'],
   ['Salt okunur', 'Read-only'],
   ['Kayıtlı koşu da yuvarlanıyor', 'The stored run gets rounded too'], ['Arşiv burada unutulmuş', 'The archive was forgotten here'], ['Arkadaşının paylaştığı klasör, yalnızca okunur', 'A folder your friend shared, read-only'],
   ['Kapı kapatılmaz, kilitlenir', 'A door is not turned off, it is locked'], ['Nereye yazılacağı burada sabitleniyor', 'Where to write is fixed here'],

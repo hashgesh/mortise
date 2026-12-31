@@ -1,5 +1,6 @@
 import type { Files } from '../content/types';
 import { solidSolutions } from './exercises.solutions.solid';
+import { antipatternSolutions } from './exercises.solutions.antipatterns';
 import { moreSolutions } from './exercises.solutions.more';
 
 /** Reference solutions for the tests: the files changed in each phase, on top of the previous ones. */
@@ -558,6 +559,7 @@ export const createTranslators = (output: Output) => ({
 `,
     },
   },
+  ...antipatternSolutions,
   ...moreSolutions,
   ...solidSolutions,
 };
