@@ -1,0 +1,28 @@
+package shop
+
+import "fmt"
+
+type Order struct{ paid, shipped, cancelled bool }
+
+func (o *Order) Pay() { o.paid = true }
+
+func (o *Order) Ship() {
+	if o.paid {
+		o.shipped = true
+	}
+}
+
+// shipped kontrolü unutulmuş: hem yolda hem iptal olabiliyor
+func (o *Order) Cancel() {
+	o.cancelled = true
+	if o.paid {
+		fmt.Println("Refund 900")
+	}
+}
+
+func Demo() {
+	order := &Order{}
+	order.Pay()
+	order.Ship()
+	order.Cancel() // Refund 900, paket yolda
+}

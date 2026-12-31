@@ -1,0 +1,23 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Account {
+    private final List<Integer> entries = new ArrayList<>();
+    private Integer cached;
+
+    void add(int amount) { entries.add(amount); } // Önbelleği silmek unutulmuş
+
+    // Kimse ölçmedi ama "hızlı olsun" diye saklanıyor
+    int balance() {
+        if (cached == null) cached = entries.stream().mapToInt(Integer::intValue).sum();
+        return cached;
+    }
+
+    public static void main(String[] args) {
+        Account account = new Account();
+        account.add(1000);
+        account.balance();
+        account.add(500);
+        System.out.println(account.balance()); // 1000, doğrusu 1500
+    }
+}

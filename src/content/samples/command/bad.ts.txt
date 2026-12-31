@@ -1,0 +1,18 @@
+class Notes {
+  readonly items: string[] = [];
+  private lastAdded?: string;
+
+  add(text: string) {
+    this.items.push(text);
+    this.lastAdded = text;
+  }
+
+  remove(text: string) {
+    this.items.splice(this.items.indexOf(text), 1);
+  }
+
+  // Geri alma yalnızca eklemeyi biliyor, silineni geri getiremiyor
+  undo() {
+    if (this.lastAdded && this.items.at(-1) === this.lastAdded) this.items.pop();
+  }
+}

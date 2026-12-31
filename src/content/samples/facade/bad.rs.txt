@@ -1,0 +1,42 @@
+struct Bill;
+impl Bill {
+    fn close(&self, room: u32) { println!("Hesap kapandı: {room}"); }
+}
+
+struct Keys;
+impl Keys {
+    fn disable(&self, room: u32) { println!("Kart kapandı: {room}"); }
+}
+
+struct Cleaning;
+impl Cleaning {
+    fn request(&self, room: u32) { println!("Temizlik istendi: {room}"); }
+}
+
+// Adımlar her ekranda tekrar ediyor
+struct Reception {
+    bill: Bill,
+    keys: Keys,
+    cleaning: Cleaning,
+}
+
+impl Reception {
+    fn check_out(&self, room: u32) {
+        self.bill.close(room);
+        self.keys.disable(room);
+        self.cleaning.request(room);
+    }
+}
+
+struct MobileApp {
+    bill: Bill,
+    cleaning: Cleaning,
+}
+
+impl MobileApp {
+    fn check_out(&self, room: u32) {
+        self.bill.close(room);
+        // Anahtar kartını kapatmak burada unutulmuş
+        self.cleaning.request(room);
+    }
+}

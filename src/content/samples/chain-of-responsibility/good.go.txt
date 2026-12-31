@@ -1,0 +1,24 @@
+package expenses
+
+// Her halka ya onaylar ya da isteği bir sonrakine verir
+type Approver struct {
+	Title string
+	Limit int
+	Next  *Approver
+}
+
+func (a *Approver) Approve(amount int) string {
+	if a == nil {
+		return "nobody"
+	}
+	if amount <= a.Limit {
+		return a.Title
+	}
+	return a.Next.Approve(amount)
+}
+
+var director = &Approver{"director", 100_000, nil}
+var manager = &Approver{"manager", 20_000, director}
+var first = &Approver{"team lead", 1_000, manager}
+
+var who = first.Approve(50_000) // director

@@ -1,0 +1,34 @@
+package mail
+
+import "fmt"
+
+type Attachment interface{ Open() }
+
+type ServerFile struct{ Name string }
+
+func Download(name string) *ServerFile {
+	fmt.Println("İndiriliyor:", name)
+	return &ServerFile{Name: name}
+}
+
+func (f *ServerFile) Open() { fmt.Println("Açıldı:", f.Name) }
+
+// Proxy: aynı arayüz, ama indirmeyi ilk açılışa bırakır
+type LazyFile struct {
+	Name string
+	file *ServerFile
+}
+
+func (l *LazyFile) Open() {
+	if l.file == nil {
+		l.file = Download(l.Name)
+	}
+	l.file.Open()
+}
+
+type Mail struct{ Files []Attachment }
+
+func Demo() {
+	mail := Mail{Files: []Attachment{&LazyFile{Name: "plan.pdf"}, &LazyFile{Name: "film.mp4"}}}
+	mail.Files[0].Open()
+}

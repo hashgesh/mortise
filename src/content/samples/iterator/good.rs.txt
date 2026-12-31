@@ -1,0 +1,21 @@
+struct Contacts {
+    pages: Vec<Vec<&'static str>>,
+}
+
+impl Contacts {
+    // Iterator: sayfaları kendisi gezer, dışarıya tek tek kişi verir
+    fn iter(&self) -> impl Iterator<Item = &str> {
+        self.pages.iter().flatten().copied()
+    }
+}
+
+fn invite<'a>(names: impl Iterator<Item = &'a str>) {
+    for name in names {
+        println!("Invite {name}");
+    }
+}
+
+fn demo() {
+    let contacts = Contacts { pages: vec![vec!["Ada", "Deniz"], vec!["Can", "Elif"], vec!["Mert"]] };
+    invite(contacts.iter()); // 5 kişinin hepsi
+}

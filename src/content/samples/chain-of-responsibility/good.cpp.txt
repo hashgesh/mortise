@@ -1,0 +1,24 @@
+#include <iostream>
+#include <string>
+
+// Her halka ya onaylar ya da isteği bir sonrakine verir
+class Approver {
+    std::string title;
+    int limit;
+    const Approver* next;
+
+public:
+    Approver(std::string t, int l, const Approver* n = nullptr) : title(std::move(t)), limit(l), next(n) {}
+
+    std::string approve(int amount) const {
+        if (amount <= limit) return title;
+        return next ? next->approve(amount) : "nobody";
+    }
+};
+
+void demo() {
+    const Approver director("director", 100'000);
+    const Approver manager("manager", 20'000, &director);
+    const Approver first("team lead", 1'000, &manager);
+    std::cout << first.approve(50'000) << "\n"; // director
+}

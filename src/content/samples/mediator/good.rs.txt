@@ -1,0 +1,36 @@
+use std::collections::HashMap;
+
+struct Device {
+    name: &'static str,
+    watts: u32,
+}
+
+// Mediator: cihazların ortak kuralı yalnızca burada
+struct Panel {
+    limit: u32,
+    running: HashMap<&'static str, u32>,
+}
+
+// Rust'ta cihazların panoyu tutması zordur, panoyu yöneten kod cihazı ona verir
+impl Panel {
+    fn start(&mut self, device: &Device) -> bool {
+        let used: u32 = self.running.values().sum();
+        if used + device.watts > self.limit {
+            return false;
+        }
+        self.running.insert(device.name, device.watts);
+        true
+    }
+
+    fn stop(&mut self, device: &Device) { self.running.remove(device.name); }
+}
+
+fn demo() {
+    let mut panel = Panel { limit: 3500, running: HashMap::new() };
+    let washer = Device { name: "Washer", watts: 2200 };
+    let kettle = Device { name: "Kettle", watts: 2000 };
+    println!("{}", panel.start(&washer)); // true
+    println!("{}", panel.start(&kettle)); // false
+    panel.stop(&washer);
+    println!("{}", panel.start(&kettle)); // true
+}

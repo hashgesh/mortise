@@ -1,0 +1,37 @@
+#include <iostream>
+#include <memory>
+#include <stdexcept>
+
+// State: her durum, kendisinde neyin mümkün olduğunu bilir
+struct State {
+    virtual ~State() = default;
+    virtual std::unique_ptr<State> ship() = 0;
+    virtual std::unique_ptr<State> cancel() = 0;
+};
+
+struct Cancelled : State {
+    std::unique_ptr<State> ship() override { throw std::logic_error("Order is cancelled"); }
+    std::unique_ptr<State> cancel() override { throw std::logic_error("Already cancelled"); }
+};
+
+struct Shipped : State {
+    std::unique_ptr<State> ship() override { throw std::logic_error("Already shipped"); }
+    std::unique_ptr<State> cancel() override { throw std::logic_error("On its way, return it instead"); }
+};
+
+struct Paid : State {
+    std::unique_ptr<State> ship() override { return std::make_unique<Shipped>(); }
+    std::unique_ptr<State> cancel() override {
+        std::cout << "Refund 900\n";
+        return std::make_unique<Cancelled>();
+    }
+};
+
+// Sipariş aynı anda yalnızca tek bir durumda olabilir
+class Order {
+    std::unique_ptr<State> state = std::make_unique<Paid>();
+
+public:
+    void ship() { state = state->ship(); }
+    void cancel() { state = state->cancel(); }
+};

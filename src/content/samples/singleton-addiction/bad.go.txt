@@ -1,0 +1,18 @@
+package chat
+
+import "fmt"
+
+// Her yerden erişilen tek "şu anki kullanıcı"
+var CurrentUser string
+
+func Send(text string) (uploaded func()) {
+	// Yükleme bitince çalışır, bu sırada başkası giriş yapabilir
+	return func() { fmt.Println(CurrentUser+":", text) }
+}
+
+func Demo() {
+	CurrentUser = "Ada"
+	uploaded := Send("I quit!")
+	CurrentUser = "Deniz" // Aynı bilgisayarda Deniz giriş yaptı
+	uploaded()            // Deniz: I quit!
+}

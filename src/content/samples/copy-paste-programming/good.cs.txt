@@ -1,0 +1,17 @@
+// Kural tek yerde, iki sayfa da ona soruyor
+static class Shipping
+{
+    private const int FreeFrom = 750;
+
+    public static int Cost(int total) => total >= FreeFrom ? 0 : 40;
+}
+
+class CartPage
+{
+    public string Show(int total) => $"Shipping: {Shipping.Cost(total)}";
+}
+
+class PaymentPage
+{
+    public int Charge(int total) => total + Shipping.Cost(total);
+}

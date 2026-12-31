@@ -1,0 +1,25 @@
+#include <functional>
+#include <iostream>
+#include <string>
+
+// Her yerden erişilen tek "şu anki kullanıcı"
+struct Session {
+    std::string user;
+
+    static Session& instance() {
+        static Session session;
+        return session;
+    }
+};
+
+std::function<void()> send(const std::string& text) {
+    // Yükleme bitince çalışır, bu sırada başkası giriş yapabilir
+    return [text] { std::cout << Session::instance().user << ": " << text << "\n"; };
+}
+
+void demo() {
+    Session::instance().user = "Ada";
+    const auto uploaded = send("I quit!");
+    Session::instance().user = "Deniz"; // Aynı bilgisayarda Deniz giriş yaptı
+    uploaded(); // Deniz: I quit!
+}

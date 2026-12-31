@@ -1,0 +1,52 @@
+// Command: işlem ve onun geri alınışı aynı nesnede
+trait Command {
+    fn run(&mut self, items: &mut Vec<String>);
+    fn undo(&mut self, items: &mut Vec<String>);
+}
+
+struct Add(String);
+
+impl Command for Add {
+    fn run(&mut self, items: &mut Vec<String>) { items.push(self.0.clone()); }
+    fn undo(&mut self, items: &mut Vec<String>) { items.pop(); }
+}
+
+struct Remove {
+    index: usize,
+    text: Option<String>,
+}
+
+impl Command for Remove {
+    fn run(&mut self, items: &mut Vec<String>) { self.text = Some(items.remove(self.index)); }
+
+    fn undo(&mut self, items: &mut Vec<String>) {
+        if let Some(text) = self.text.take() {
+            items.insert(self.index, text);
+        }
+    }
+}
+
+// Listenin sahibi geçmiştir. Rust'ta her komut listeyi kendi içinde tutamaz
+struct History {
+    items: Vec<String>,
+    done: Vec<Box<dyn Command>>,
+}
+
+impl History {
+    fn run(&mut self, mut command: Box<dyn Command>) {
+        command.run(&mut self.items);
+        self.done.push(command);
+    }
+
+    fn undo(&mut self) {
+        if let Some(mut command) = self.done.pop() {
+            command.undo(&mut self.items);
+        }
+    }
+}
+
+fn demo() {
+    let mut history = History { items: vec!["Milk".into(), "Bread".into()], done: vec![] };
+    history.run(Box::new(Remove { index: 0, text: None }));
+    history.undo(); // Milk geri geldi
+}

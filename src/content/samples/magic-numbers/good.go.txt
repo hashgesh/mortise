@@ -1,0 +1,13 @@
+package order
+
+import "fmt"
+
+// İki sayı eskiden aynıydı ama anlamları hep farklıydı
+const (
+	returnDays   = 30
+	deliveryDays = 14
+)
+
+func CanReturn(days int) bool { return days <= returnDays }
+
+func DeliveryText() string { return fmt.Sprintf("Arrives within %d days", deliveryDays) }

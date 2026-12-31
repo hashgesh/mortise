@@ -1,0 +1,19 @@
+#include <iostream>
+#include <set>
+#include <string>
+#include <vector>
+
+using Tags = std::set<std::string>;
+
+// Yalnızca "and" biliniyor, "not dog" diye bir etiket aranıyor
+bool matches(std::string query, const Tags& tags) {
+    for (std::size_t at; (at = query.find(" and ")) != std::string::npos; query = query.substr(at + 5))
+        if (!tags.count(query.substr(0, at))) return false;
+    return tags.count(query) > 0;
+}
+
+void demo() {
+    int found = 0;
+    for (const Tags& tags : std::vector<Tags>{{"cat"}, {"cat", "dog"}, {"cat", "sofa"}}) found += matches("cat and not dog", tags);
+    std::cout << found << "\n"; // 0
+}

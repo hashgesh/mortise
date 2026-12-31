@@ -1,0 +1,19 @@
+class Notes
+{
+    public List<string> Items { get; } = [];
+    private string? lastAdded;
+
+    public void Add(string text)
+    {
+        Items.Add(text);
+        lastAdded = text;
+    }
+
+    public void Remove(string text) => Items.Remove(text);
+
+    // Geri alma yalnızca eklemeyi biliyor, silineni geri getiremiyor
+    public void Undo()
+    {
+        if (Items.Count > 0 && Items[^1] == lastAdded) Items.RemoveAt(Items.Count - 1);
+    }
+}

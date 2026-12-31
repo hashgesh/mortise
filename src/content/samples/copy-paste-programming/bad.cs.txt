@@ -1,0 +1,10 @@
+class CartPage
+{
+    public int Shipping(int total) => total >= 750 ? 0 : 40;
+}
+
+class PaymentPage
+{
+    // Kopyalanmış: sınır 750'ye çıktı ama burası 500'de kaldı
+    public int Shipping(int total) => total >= 500 ? 0 : 40;
+}

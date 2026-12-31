@@ -1,0 +1,17 @@
+package expenses
+
+// Sınırlar ve sıraları tek fonksiyonda, araya giren yanlış sıra fark edilmiyor
+func Approve(amount int) string {
+	if amount <= 1_000 {
+		return "team lead"
+	}
+	if amount > 1_000 {
+		return "manager"
+	}
+	if amount > 20_000 {
+		return "director" // Buraya hiç gelinmez
+	}
+	return "nobody"
+}
+
+var who = Approve(50_000) // manager

@@ -1,0 +1,14 @@
+class Account {
+  private entries: number[] = [];
+
+  add(amount: number) { this.entries.push(amount); }
+
+  // Sade ve doğru. Yavaş olduğu ölçülürse o zaman hızlandırılır
+  balance() { return this.entries.reduce((sum, entry) => sum + entry, 0); }
+}
+
+const account = new Account();
+account.add(1000);
+account.balance();
+account.add(500);
+console.log(account.balance()); // 1500

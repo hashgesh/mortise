@@ -1,0 +1,12 @@
+function total(price: number, coupon: string) {
+  // 2019'dan kalma. Ne işe yaradığını bilmiyoruz, dokunmayın!
+  if (coupon === 'PARTY19') return price * 0.5;
+
+  // Eski hesap, belki lazım olur
+  // return price - price * campaignRate(coupon);
+
+  if (coupon === 'WELCOME') return price * 0.9;
+  return price;
+}
+
+console.log(total(1000, 'PARTY19')); // 500, kampanya yıllar önce bitti

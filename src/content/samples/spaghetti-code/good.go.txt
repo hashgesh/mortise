@@ -1,0 +1,19 @@
+package ticket
+
+func when(applies bool, amount int) int {
+	if applies {
+		return amount
+	}
+	return 0
+}
+
+// Her kural kendi satırında, hiçbiri diğerinin içinde değil
+func Price(member, coupon, weekend bool) int {
+	total := 100
+	total -= when(member, 20)
+	total -= when(coupon, 10)
+	total += when(weekend, 15)
+	return total
+}
+
+var paid = Price(true, true, false) // 70

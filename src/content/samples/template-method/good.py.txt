@@ -1,0 +1,32 @@
+from abc import ABC, abstractmethod
+from typing import final
+
+
+class Backup(ABC):
+    # Template method: adımlar ve sıraları burada, alt sınıf değiştiremez
+    @final
+    def run(self, photos: list[str]) -> None:
+        copied = self.copy(photos)
+        if copied != len(photos):
+            raise OSError("Copy failed, nothing was deleted")
+        print(f"delete {len(photos)} from phone")
+
+    # Alt sınıfın doldurduğu tek adım
+    @abstractmethod
+    def copy(self, photos: list[str]) -> int: ...
+
+
+class CardBackup(Backup):
+    def copy(self, photos: list[str]) -> int:
+        return len(photos)
+
+
+class CloudBackup(Backup):
+    def copy(self, photos: list[str]) -> int:
+        return 1  # Bağlantı koptu
+
+
+try:
+    CloudBackup().run(["beach", "sunset", "family"])
+except OSError as error:
+    print(error)  # Fotoğraflar telefonda duruyor

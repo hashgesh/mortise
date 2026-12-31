@@ -1,0 +1,14 @@
+#include <string>
+
+constexpr int freeFrom = 750;
+
+// Kural tek yerde, iki sayfa da ona soruyor
+constexpr int shipping(int total) { return total >= freeFrom ? 0 : 40; }
+
+struct CartPage {
+    std::string show(int total) const { return "Shipping: " + std::to_string(shipping(total)); }
+};
+
+struct PaymentPage {
+    int charge(int total) const { return total + shipping(total); }
+};

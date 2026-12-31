@@ -1,0 +1,24 @@
+// Her halka ya onaylar ya da isteği bir sonrakine verir
+class Approver(string title, int limit)
+{
+    private Approver? next;
+
+    public Approver Then(Approver approver)
+    {
+        next = approver;
+        return approver;
+    }
+
+    public string Approve(int amount) =>
+        amount <= limit ? title : next?.Approve(amount) ?? "nobody";
+}
+
+class Demo
+{
+    public static void Run()
+    {
+        var first = new Approver("team lead", 1_000);
+        first.Then(new Approver("manager", 20_000)).Then(new Approver("director", 100_000));
+        Console.WriteLine(first.Approve(50_000)); // director
+    }
+}

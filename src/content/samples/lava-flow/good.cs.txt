@@ -1,0 +1,15 @@
+record Coupon(string Code, decimal Rate, DateOnly Until);
+
+static class Cart
+{
+    // Yalnızca bugün kullanılan kod. Eskisi git geçmişinde duruyor
+    private static readonly Coupon[] Coupons = [new("WELCOME", 0.9m, new DateOnly(2030, 12, 31))];
+
+    public static decimal Total(decimal price, string code, DateOnly today)
+    {
+        var coupon = Coupons.FirstOrDefault(c => c.Code == code && today <= c.Until);
+        return price * (coupon?.Rate ?? 1);
+    }
+
+    public static void Demo() => Console.WriteLine(Total(1000, "PARTY19", new DateOnly(2026, 6, 1))); // 1000
+}

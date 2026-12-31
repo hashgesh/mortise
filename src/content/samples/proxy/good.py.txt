@@ -1,0 +1,37 @@
+from typing import Protocol
+
+
+class Attachment(Protocol):
+    name: str
+
+    def open(self) -> None: ...
+
+
+class ServerFile:
+    def __init__(self, name: str):
+        self.name = name
+        print(f"İndiriliyor: {name}")
+
+    def open(self) -> None:
+        print(f"Açıldı: {self.name}")
+
+
+# Proxy: aynı arayüz, ama indirmeyi ilk açılışa bırakır
+class LazyFile:
+    def __init__(self, name: str):
+        self.name = name
+        self._file: ServerFile | None = None
+
+    def open(self) -> None:
+        if self._file is None:
+            self._file = ServerFile(self.name)
+        self._file.open()
+
+
+class Mail:
+    def __init__(self, files: list[Attachment]):
+        self.files = files
+
+
+mail = Mail([LazyFile("plan.pdf"), LazyFile("film.mp4")])
+mail.files[0].open()

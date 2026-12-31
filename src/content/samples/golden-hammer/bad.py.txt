@@ -1,0 +1,9 @@
+import re
+
+
+# Ekip her işi regex ile çözüyor: yazının biçimine bakıyor, takvime değil
+def is_date(text: str) -> bool:
+    return re.fullmatch(r"(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])\.\d{4}", text) is not None
+
+
+print(is_date("31.02.2026"))  # True, ama 31 Şubat yok

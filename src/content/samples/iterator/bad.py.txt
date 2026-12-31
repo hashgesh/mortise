@@ -1,0 +1,12 @@
+class Contacts:
+    # Sunucu kişileri sayfa sayfa veriyor
+    pages = [["Ada", "Deniz"], ["Can", "Elif"], ["Mert"]]
+
+
+def invite(contacts: Contacts) -> None:
+    # Sayfaları bilmek çağırana kalmış, yalnızca ilki geziliyor
+    for name in contacts.pages[0]:
+        print(f"Invite {name}")
+
+
+invite(Contacts())  # 5 kişiden 2'si

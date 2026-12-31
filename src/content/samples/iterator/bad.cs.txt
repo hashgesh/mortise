@@ -1,0 +1,16 @@
+class Contacts
+{
+    // Sunucu kişileri sayfa sayfa veriyor
+    public string[][] Pages { get; } = [["Ada", "Deniz"], ["Can", "Elif"], ["Mert"]];
+}
+
+static class Party
+{
+    public static void Invite(Contacts contacts)
+    {
+        // Sayfaları bilmek çağırana kalmış, yalnızca ilki geziliyor
+        foreach (var name in contacts.Pages[0]) Console.WriteLine($"Invite {name}");
+    }
+
+    public static void Demo() => Invite(new Contacts()); // 5 kişiden 2'si
+}

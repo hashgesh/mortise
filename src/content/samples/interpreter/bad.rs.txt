@@ -1,0 +1,9 @@
+// Yalnızca "and" biliniyor, "not dog" diye bir etiket aranıyor
+fn matches(query: &str, tags: &[&str]) -> bool {
+    query.split(" and ").all(|word| tags.contains(&word))
+}
+
+fn demo() {
+    let photos: [&[&str]; 3] = [&["cat"], &["cat", "dog"], &["cat", "sofa"]];
+    println!("{}", photos.iter().filter(|tags| matches("cat and not dog", tags)).count()); // 0
+}

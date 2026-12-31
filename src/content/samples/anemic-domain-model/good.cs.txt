@@ -1,0 +1,21 @@
+// Veri ve kuralı bir arada: dolu derse kimse kişi ekleyemez
+class YogaClass(int capacity)
+{
+    private readonly List<string> people = [];
+
+    public void Book(string name)
+    {
+        if (people.Count >= capacity) throw new InvalidOperationException("Class is full");
+        people.Add(name);
+    }
+}
+
+class PhoneBooking
+{
+    public void Book(YogaClass yoga, string name) => yoga.Book(name);
+}
+
+class WebBooking
+{
+    public void Book(YogaClass yoga, string name) => yoga.Book(name);
+}

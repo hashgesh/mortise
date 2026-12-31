@@ -1,0 +1,17 @@
+class ServerFile:
+    # Nesne kurulurken iner, hiç açılmasa bile
+    def __init__(self, name: str):
+        self.name = name
+        print(f"İndiriliyor: {name}")
+
+    def open(self) -> None:
+        print(f"Açıldı: {self.name}")
+
+
+class Mail:
+    def __init__(self, names: list[str]):
+        self.files = [ServerFile(name) for name in names]
+
+
+mail = Mail(["plan.pdf", "film.mp4"])
+mail.files[0].open()

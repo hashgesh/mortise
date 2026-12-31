@@ -6,14 +6,15 @@ A desktop app for learning, practising and testing your knowledge of SOLID princ
 
 ## Features
 
-- **Lessons** on the five SOLID principles, nine design patterns and the God Object antipattern. More topics are planned.
+- **Lessons** on the five SOLID principles, all 23 classic design patterns and nine antipatterns. More topics are planned.
   - Creational: Factory Method, Abstract Factory, Builder, Prototype, Singleton
-  - Structural: Adapter, Decorator
-  - Behavioral: Strategy, Observer
+  - Structural: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy
+  - Behavioral: Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor
+  - Antipatterns: God Object, Spaghetti Code, Golden Hammer, Lava Flow, Copy-Paste Programming, Singleton Addiction, Premature Optimization, Anemic Domain Model, Magic Numbers
 - **Drawn examples** for every topic: the same request met by a bad design and by the right one, side by side.
 - **Code samples** for every lesson, before and after, in Java, C#, TypeScript, Python, Go, C++ and Rust.
 - **Quizzes** for each lesson.
-- **Hands-on exercises** in TypeScript for the Open/Closed Principle and seven of the design patterns: refactor the code, then handle a new feature request. Your code is compiled, tested and checked for structure inside the app.
+- **Hands-on exercises** in TypeScript for all five SOLID principles, all 23 design patterns and all nine antipatterns: refactor the code, then handle a new feature request. Your code is compiled, tested and checked for structure inside the app.
 - **Interface in English and Turkish.**
 - **Themes:** system, light, dark, sepia, high contrast, or your own JSON file.
 

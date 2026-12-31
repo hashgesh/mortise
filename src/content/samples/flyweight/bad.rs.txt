@@ -1,0 +1,20 @@
+fn load(name: &str) -> Vec<u8> {
+    println!("load {name}");
+    vec![0; 2_000]
+}
+
+struct Sticker {
+    image: Vec<u8>,
+    sender: String,
+}
+
+impl Sticker {
+    // Her mesaj aynı resmi yeniden belleğe yüklüyor
+    fn new(name: &str, sender: &str) -> Self {
+        Self { image: load(name), sender: sender.into() }
+    }
+}
+
+fn demo() -> Vec<Sticker> {
+    (0..1000).map(|_| Sticker::new("cat", "Ada")).collect() // 1000 resim
+}

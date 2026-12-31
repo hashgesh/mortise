@@ -1,7 +1,321 @@
 import type { Files } from '../content/types';
+import { solidSolutions } from './exercises.solutions.solid';
+import { antipatternSolutions } from './exercises.solutions.antipatterns';
+import { moreSolutions } from './exercises.solutions.more';
 
 /** Reference solutions for the tests: the files changed in each phase, on top of the previous ones. */
 export const solutions: Record<string, { first: Files; second: Files }> = {
+  'abstract-factory': {
+    first: {
+      'styles.ts': `export interface Style { greeting(name: string): string; closing(): string }
+export class Formal implements Style { greeting(name: string) { return \`Dear \${name},\`; } closing() { return 'Kind regards'; } }
+export class Friendly implements Style { greeting(name: string) { return \`Hi \${name}!\`; } closing() { return 'See you there'; } }
+`,
+      'invitation.ts': `import type { Style } from './styles';
+export class Invitation {
+  constructor(private style: Style) {}
+  invite(name: string) { return this.write(name, 'You are invited on Friday.'); }
+  remind(name: string) { return this.write(name, 'Do not forget Friday.'); }
+  private write(name: string, text: string) { return [this.style.greeting(name), text, this.style.closing()].join('\\n'); }
+}
+`,
+      'main.ts': `import { Invitation } from './invitation';
+import { Formal, Friendly } from './styles';
+export const createInvitations = () => ({ formal: new Invitation(new Formal()), friendly: new Invitation(new Friendly()) });
+`,
+    },
+    second: {
+      'kids.ts': `import type { Style } from './styles';
+export class Kids implements Style { greeting(name: string) { return \`Hey \${name}!!\`; } closing() { return 'Bring your toys'; } }
+`,
+      'main.ts': `import { Invitation } from './invitation';
+import { Kids } from './kids';
+import { Formal, Friendly } from './styles';
+export const createInvitations = () => ({ formal: new Invitation(new Formal()), friendly: new Invitation(new Friendly()), kids: new Invitation(new Kids()) });
+`,
+    },
+  },
+  prototype: {
+    first: {
+      'card.ts': `export interface Card { title: string; copy(): Card }
+`,
+      'board.ts': `import type { Card } from './card';
+export class Board {
+  constructor(readonly cards: Card[]) {}
+  duplicate(index: number) {
+    const card = this.cards[index];
+    if (!card) throw new Error('card');
+    this.cards.splice(index + 1, 0, card.copy());
+  }
+}
+`,
+      'cards.ts': `import type { Card } from './card';
+export class NoteCard implements Card {
+  constructor(public title: string, public text: string) {}
+  copy() { return new NoteCard(this.title, this.text); }
+}
+export interface Item { text: string; done: boolean }
+export class ChecklistCard implements Card {
+  constructor(public title: string, public items: Item[]) {}
+  add(text: string) { this.items.push({ text, done: false }); }
+  check(index: number) { this.items[index].done = true; }
+  copy() { return new ChecklistCard(this.title, this.items.map((item) => ({ ...item }))); }
+}
+`,
+    },
+    second: {
+      'poll.ts': `import type { Card } from './card';
+export class PollCard implements Card {
+  private counts = new Map<string, number>();
+  constructor(public title: string, private options: string[]) {}
+  vote(option: string) { if (this.options.includes(option)) this.counts.set(option, this.votes(option) + 1); }
+  votes(option: string) { return this.counts.get(option) ?? 0; }
+  copy() { return new PollCard(this.title, [...this.options]); }
+}
+`,
+      'main.ts': `import { Board } from './board';
+import { ChecklistCard, NoteCard } from './cards';
+import { PollCard } from './poll';
+export const createBoard = () => new Board([
+  new NoteCard('Idea', 'Paint the door'),
+  new ChecklistCard('Shopping', [{ text: 'Milk', done: false }, { text: 'Bread', done: false }]),
+  new PollCard('Lunch', ['Soup', 'Pizza']),
+]);
+`,
+    },
+  },
+  'god-object': {
+    first: {
+      'members.ts': `export class Members {
+  private emails = new Map<string, string>();
+  join(name: string, email: string) { if (this.emails.has(name)) throw new Error('exists'); this.emails.set(name, email); }
+  email(name: string) { const email = this.emails.get(name); if (!email) throw new Error('member'); return email; }
+}
+`,
+      'loans.ts': `export class Loans {
+  private borrowers = new Map<string, string>();
+  add(name: string, book: string) { if (this.borrowers.has(book)) throw new Error('taken'); this.borrowers.set(book, name); }
+  end(book: string) {
+    const name = this.borrowers.get(book);
+    if (name === undefined) throw new Error('loan');
+    this.borrowers.delete(book);
+    return name;
+  }
+}
+`,
+      'fees.ts': `export class Fees {
+  private debts = new Map<string, number>();
+  debt(name: string) { return this.debts.get(name) ?? 0; }
+  pay(name: string) { this.debts.delete(name); }
+  charge(name: string, days: number) {
+    const fee = Math.max(0, days - 14) * 2;
+    if (fee > 0) this.debts.set(name, this.debt(name) + fee);
+    return fee;
+  }
+}
+`,
+      'library.ts': `import type { Fees } from './fees';
+import type { Loans } from './loans';
+import type { Members } from './members';
+import type { Output } from './types';
+export class Library {
+  constructor(private members: Members, private loans: Loans, private fees: Fees, private output: Output) {}
+  join(name: string, email: string) { this.members.join(name, email); }
+  borrow(name: string, book: string) {
+    const email = this.members.email(name);
+    if (this.fees.debt(name) > 0) throw new Error('debt');
+    this.loans.add(name, book);
+    this.output(\`mail to \${email}: enjoy \${book}\`);
+  }
+  giveBack(book: string, days: number) {
+    const name = this.loans.end(book);
+    const fee = this.fees.charge(name, days);
+    if (fee > 0) this.output(\`mail to \${this.members.email(name)}: late fee \${fee}\`);
+  }
+  debt(name: string) { return this.fees.debt(name); }
+  pay(name: string) { this.fees.pay(name); }
+}
+`,
+      'main.ts': `import { Fees } from './fees';
+import { Library } from './library';
+import { Loans } from './loans';
+import { Members } from './members';
+import type { Output } from './types';
+export const createLibrary = (output: Output) => new Library(new Members(), new Loans(), new Fees(), output);
+`,
+    },
+    second: {
+      'fees.ts': `export class Fees {
+  private debts = new Map<string, number>();
+  debt(name: string) { return this.debts.get(name) ?? 0; }
+  pay(name: string) { this.debts.delete(name); }
+  charge(name: string, days: number) {
+    const fee = Math.min(20, Math.max(0, days - 14) * 2);
+    if (fee > 0) this.debts.set(name, this.debt(name) + fee);
+    return fee;
+  }
+}
+`,
+    },
+  },
+  composite: {
+    first: {
+      'item.ts': `export interface Item { hours(): number; outline(): string[] }
+`,
+      'items.ts': `import type { Item } from './item';
+export class Task implements Item {
+  constructor(private name: string, private time: number) {}
+  hours() { return this.time; }
+  outline() { return [\`\${this.name} \${this.time}h\`]; }
+}
+export class Group implements Item {
+  constructor(private name: string, private items: Item[]) {}
+  hours() { return this.items.reduce((total, item) => total + item.hours(), 0); }
+  outline() { return [\`\${this.name} \${this.hours()}h\`, ...this.items.flatMap((item) => item.outline()).map((line) => '  ' + line)]; }
+}
+`,
+      'plan.ts': `import type { Item } from './item';
+export class Plan {
+  constructor(private items: Item[]) {}
+  hours() { return this.items.reduce((total, item) => total + item.hours(), 0); }
+  outline() { return this.items.flatMap((item) => item.outline()); }
+}
+`,
+    },
+    second: {
+      'milestone.ts': `import type { Item } from './item';
+export class Milestone implements Item {
+  constructor(private name: string) {}
+  hours() { return 0; }
+  outline() { return ['* ' + this.name]; }
+}
+`,
+      'main.ts': `import { Group, Task } from './items';
+import { Milestone } from './milestone';
+import { Plan } from './plan';
+export const createPlan = () => new Plan([
+  new Task('Paint', 3),
+  new Group('Kitchen', [new Task('Tiles', 5), new Group('Electric', [new Task('Cables', 4)])]),
+  new Milestone('Handover'),
+]);
+`,
+    },
+  },
+  facade: {
+    first: {
+      'boxOffice.ts': `import type { Mailer, Payments, Seats } from './services';
+export class BoxOffice {
+  constructor(private seats: Seats, private payments: Payments, private mailer: Mailer) {}
+  sell(seat: string, card: string, email: string) {
+    this.seats.hold(seat);
+    if (!this.payments.charge(card, 200)) { this.seats.release(seat); return false; }
+    this.mailer.send(email, seat);
+    return true;
+  }
+}
+`,
+      'screens.ts': `import type { BoxOffice } from './boxOffice';
+export class Web {
+  constructor(private office: BoxOffice) {}
+  buy(seat: string, card: string, email: string) { return this.office.sell(seat, card, email); }
+}
+export class Kiosk {
+  constructor(private office: BoxOffice) {}
+  buy(seat: string, card: string, email: string) { return this.office.sell(seat, card, email); }
+}
+`,
+      'main.ts': `import { BoxOffice } from './boxOffice';
+import { Kiosk, Web } from './screens';
+import { Mailer, Payments, Seats } from './services';
+import type { Output } from './types';
+export function createTicketing(output: Output) {
+  const office = new BoxOffice(new Seats(), new Payments(output), new Mailer(output));
+  return { web: new Web(office), kiosk: new Kiosk(office) };
+}
+`,
+    },
+    second: {
+      'boxOffice.ts': `import type { Points } from './points';
+import type { Mailer, Payments, Seats } from './services';
+export class BoxOffice {
+  constructor(private seats: Seats, private payments: Payments, private mailer: Mailer, private points: Points) {}
+  sell(seat: string, card: string, email: string) {
+    this.seats.hold(seat);
+    if (!this.payments.charge(card, 200)) { this.seats.release(seat); return false; }
+    this.mailer.send(email, seat);
+    this.points.add(email, 10);
+    return true;
+  }
+}
+`,
+      'main.ts': `import { BoxOffice } from './boxOffice';
+import { Points } from './points';
+import { Kiosk, Web } from './screens';
+import { Mailer, Payments, Seats } from './services';
+import type { Output } from './types';
+export function createTicketing(output: Output) {
+  const office = new BoxOffice(new Seats(), new Payments(output), new Mailer(output), new Points(output));
+  return { web: new Web(office), kiosk: new Kiosk(office) };
+}
+`,
+    },
+  },
+  proxy: {
+    first: {
+      'archive.ts': `import type { Output } from './types';
+const documents: Record<string, string> = { menu: 'Soup, Pizza', 'opening-hours': '9-18', 'private/salaries': 'Ada 100' };
+export interface Documents { list(): string[]; read(name: string): string }
+export class Archive implements Documents {
+  constructor(private output: Output) {}
+  list() { return Object.keys(documents); }
+  read(name: string) {
+    this.output(\`disk: \${name}\`);
+    const text = documents[name];
+    if (text === undefined) throw new Error('missing');
+    return text;
+  }
+}
+`,
+      'guest.ts': `import type { Documents } from './archive';
+const secret = (name: string) => name.startsWith('private/');
+export class GuestArchive implements Documents {
+  constructor(private inner: Documents) {}
+  list() { return this.inner.list().filter((name) => !secret(name)); }
+  read(name: string) {
+    if (secret(name)) throw new Error('denied');
+    return this.inner.read(name);
+  }
+}
+`,
+      'main.ts': `import { Archive } from './archive';
+import { GuestArchive } from './guest';
+import type { Output } from './types';
+export function createArchives(output: Output) {
+  const admin = new Archive(output);
+  return { admin, guest: new GuestArchive(admin) };
+}
+`,
+    },
+    second: {
+      'audit.ts': `import type { Documents } from './archive';
+import type { Output } from './types';
+export class AuditedArchive implements Documents {
+  constructor(private inner: Documents, private output: Output) {}
+  list() { return this.inner.list(); }
+  read(name: string) { this.output(\`audit: \${name}\`); return this.inner.read(name); }
+}
+`,
+      'main.ts': `import { Archive } from './archive';
+import { AuditedArchive } from './audit';
+import { GuestArchive } from './guest';
+import type { Output } from './types';
+export function createArchives(output: Output) {
+  const admin = new Archive(output);
+  return { admin, guest: new GuestArchive(admin), auditor: new AuditedArchive(admin, output) };
+}
+`,
+    },
+  },
   'factory-method': {
     first: {
       'level.ts': `import type { Enemy, Output } from './types';
@@ -245,4 +559,7 @@ export const createTranslators = (output: Output) => ({
 `,
     },
   },
+  ...antipatternSolutions,
+  ...moreSolutions,
+  ...solidSolutions,
 };

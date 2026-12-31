@@ -1,0 +1,37 @@
+import java.util.List;
+
+class Item {}
+
+class Document extends Item {
+    final int mb;
+
+    Document(int mb) { this.mb = mb; }
+}
+
+class Folder extends Item {
+    final List<Item> items;
+
+    Folder(Item... items) { this.items = List.of(items); }
+}
+
+class Storage {
+    // Dosya mı, klasör mü? Kullanan her kod bunu soruyor
+    static int size(Folder folder) {
+        int total = 0;
+        for (Item item : folder.items) {
+            if (item instanceof Document document) total += document.mb;
+            else if (item instanceof Folder child) {
+                // Daha derindeki klasörler unutulmuş
+                for (Item inner : child.items) {
+                    if (inner instanceof Document document) total += document.mb;
+                }
+            }
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        Folder holiday = new Folder(new Document(12), new Folder(new Folder(new Document(800))));
+        System.out.println(size(holiday)); // 12
+    }
+}

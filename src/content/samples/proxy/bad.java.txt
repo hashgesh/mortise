@@ -1,0 +1,26 @@
+import java.util.List;
+
+class ServerFile {
+    final String name;
+
+    // Nesne kurulurken iner, hiç açılmasa bile
+    ServerFile(String name) {
+        this.name = name;
+        System.out.println("İndiriliyor: " + name);
+    }
+
+    void open() { System.out.println("Açıldı: " + name); }
+}
+
+class Mail {
+    final List<ServerFile> files;
+
+    Mail(List<String> names) { files = names.stream().map(ServerFile::new).toList(); }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Mail mail = new Mail(List.of("plan.pdf", "film.mp4"));
+        mail.files.get(0).open();
+    }
+}

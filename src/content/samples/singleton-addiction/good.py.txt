@@ -1,0 +1,16 @@
+from collections.abc import Callable
+
+
+# Kullanıcı gizlice alınmıyor, sohbete baştan veriliyor
+class Chat:
+    def __init__(self, user: str):
+        self.user = user
+
+    def send(self, text: str) -> Callable[[], None]:
+        return lambda: print(f"{self.user}: {text}")
+
+
+uploaded = Chat("Ada").send("I quit!")
+other = Chat("Deniz")
+uploaded()  # Ada: I quit!
+other.send("Hi")()  # Deniz: Hi

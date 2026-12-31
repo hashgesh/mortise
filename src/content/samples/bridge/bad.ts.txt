@@ -1,0 +1,8 @@
+class AlarmSms { send(text: string) { console.log(`SMS: ALARM! ${text}`); } }
+class AlarmEmail { send(text: string) { console.log(`Email: ALARM! ${text}`); } }
+class AlarmApp { send(text: string) { console.log(`App: ALARM! ${text}`); } }
+
+// Her tür ile her kanal için ayrı bir sınıf gerekiyor
+class ReminderSms { send(text: string) { console.log(`SMS: Reminder: ${text}`); } }
+class ReminderEmail { send(text: string) { console.log(`Email: Reminder: ${text}`); } }
+// ReminderApp unutulmuş

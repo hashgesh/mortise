@@ -1,0 +1,15 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+struct Contacts {
+    // Sunucu kişileri sayfa sayfa veriyor
+    std::vector<std::vector<std::string>> pages{{"Ada", "Deniz"}, {"Can", "Elif"}, {"Mert"}};
+};
+
+void invite(const Contacts& contacts) {
+    // Sayfaları bilmek çağırana kalmış, yalnızca ilki geziliyor
+    for (const auto& name : contacts.pages.front()) std::cout << "Invite " << name << "\n";
+}
+
+void demo() { invite(Contacts{}); } // 5 kişiden 2'si

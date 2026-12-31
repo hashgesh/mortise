@@ -1,0 +1,24 @@
+fn price(member: bool, coupon: bool, weekend: bool) -> i32 {
+    let mut total = 100;
+    if coupon {
+        if !weekend {
+            total -= 10;
+        } else {
+            if !member {
+                total -= 10;
+            }
+        }
+    } else {
+        if member {
+            total -= 20; // Kuponu olan üye buraya hiç gelmiyor
+        }
+    }
+    if weekend {
+        total += 15;
+    }
+    total
+}
+
+fn demo() {
+    println!("{}", price(true, true, false)); // 90, doğrusu 70
+}

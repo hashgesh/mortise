@@ -1,0 +1,26 @@
+static class Ticket
+{
+    public static int Price(bool member, bool coupon, bool weekend)
+    {
+        var total = 100;
+        if (coupon)
+        {
+            if (!weekend)
+            {
+                total -= 10;
+            }
+            else
+            {
+                if (!member) total -= 10;
+            }
+        }
+        else
+        {
+            if (member) total -= 20; // Kuponu olan üye buraya hiç gelmiyor
+        }
+        if (weekend) total += 15;
+        return total;
+    }
+
+    public static void Demo() => Console.WriteLine(Price(true, true, false)); // 90, doğrusu 70
+}

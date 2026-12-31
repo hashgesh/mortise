@@ -1,0 +1,48 @@
+// Visitor: her parça türü için bir metot. Biri eksikse kod derlenmez
+interface IVisitor
+{
+    void Step(string text);
+    void Timer(int minutes);
+    void Allergy(string food);
+}
+
+interface IPart { void Accept(IVisitor visitor); }
+
+record Step(string Text) : IPart
+{
+    public void Accept(IVisitor visitor) => visitor.Step(Text);
+}
+
+record Timer(int Minutes) : IPart
+{
+    public void Accept(IVisitor visitor) => visitor.Timer(Minutes);
+}
+
+record Allergy(string Food) : IPart
+{
+    public void Accept(IVisitor visitor) => visitor.Allergy(Food);
+}
+
+class Printer : IVisitor
+{
+    public void Step(string text) => Console.WriteLine(text);
+    public void Timer(int minutes) => Console.WriteLine($"{minutes} min");
+    public void Allergy(string food) => Console.WriteLine($"! {food}");
+}
+
+class Reader : IVisitor
+{
+    public void Step(string text) => Console.WriteLine($"say: {text}");
+    public void Timer(int minutes) => Console.WriteLine($"say: wait {minutes} minutes");
+    public void Allergy(string food) => Console.WriteLine($"say: careful, contains {food}");
+}
+
+class Demo
+{
+    public static void Run()
+    {
+        IPart[] recipe = [new Allergy("peanuts"), new Step("Mix"), new Timer(20)];
+        var reader = new Reader();
+        foreach (var part in recipe) part.Accept(reader);
+    }
+}

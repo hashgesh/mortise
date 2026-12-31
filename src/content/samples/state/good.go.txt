@@ -1,0 +1,45 @@
+package shop
+
+import (
+	"errors"
+	"fmt"
+)
+
+// State: her durum, kendisinde neyin mümkün olduğunu bilir
+type State interface {
+	Ship() (State, error)
+	Cancel() (State, error)
+}
+
+type Paid struct{}
+
+func (Paid) Ship() (State, error) { return Shipped{}, nil }
+func (Paid) Cancel() (State, error) {
+	fmt.Println("Refund 900")
+	return Cancelled{}, nil
+}
+
+type Shipped struct{}
+
+func (s Shipped) Ship() (State, error)   { return s, errors.New("already shipped") }
+func (s Shipped) Cancel() (State, error) { return s, errors.New("on its way, return it instead") }
+
+type Cancelled struct{}
+
+func (c Cancelled) Ship() (State, error)   { return c, errors.New("order is cancelled") }
+func (c Cancelled) Cancel() (State, error) { return c, errors.New("already cancelled") }
+
+// Sipariş aynı anda yalnızca tek bir durumda olabilir
+type Order struct{ state State }
+
+func NewOrder() *Order { return &Order{state: Paid{}} }
+
+func (o *Order) Ship() (err error) {
+	o.state, err = o.state.Ship()
+	return err
+}
+
+func (o *Order) Cancel() (err error) {
+	o.state, err = o.state.Cancel()
+	return err
+}

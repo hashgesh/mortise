@@ -1,0 +1,36 @@
+#include <iostream>
+#include <map>
+#include <memory>
+#include <string>
+#include <vector>
+
+using Image = std::vector<char>;
+
+Image load(const std::string& name) {
+    std::cout << "load " << name << "\n";
+    return Image(2'000);
+}
+
+// Flyweight: ortak ve hiç değişmeyen kısım bir kez yüklenir
+class Images {
+    std::map<std::string, std::shared_ptr<const Image>> loaded;
+
+public:
+    std::shared_ptr<const Image> get(const std::string& name) {
+        auto& image = loaded[name];
+        if (!image) image = std::make_shared<const Image>(load(name));
+        return image;
+    }
+};
+
+// Mesaja özel olan yalnızca gönderen
+struct Sticker {
+    std::shared_ptr<const Image> image;
+    std::string sender;
+};
+
+void demo() {
+    Images images;
+    std::vector<Sticker> chat;
+    for (int i = 0; i < 1000; i++) chat.push_back({images.get("cat"), "Ada"}); // 1 resim
+}

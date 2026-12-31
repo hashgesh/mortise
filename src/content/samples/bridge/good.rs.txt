@@ -1,0 +1,33 @@
+trait Channel {
+    fn deliver(&self, text: &str);
+}
+
+struct Sms;
+impl Channel for Sms {
+    fn deliver(&self, text: &str) { println!("SMS: {text}"); }
+}
+
+struct Email;
+impl Channel for Email {
+    fn deliver(&self, text: &str) { println!("Email: {text}"); }
+}
+
+struct App;
+impl Channel for App {
+    fn deliver(&self, text: &str) { println!("App: {text}"); }
+}
+
+// Bridge: mesajın türü, kanalı içinde taşır ve ondan ayrı büyür
+struct Alarm<C: Channel>(C);
+impl<C: Channel> Alarm<C> {
+    fn send(&self, text: &str) { self.0.deliver(&format!("ALARM! {text}")); }
+}
+
+struct Reminder<C: Channel>(C);
+impl<C: Channel> Reminder<C> {
+    fn send(&self, text: &str) { self.0.deliver(&format!("Reminder: {text}")); }
+}
+
+fn demo() {
+    Reminder(App).send("Dentist at 10");
+}

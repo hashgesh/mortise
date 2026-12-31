@@ -1,3 +1,4 @@
+import { NoErrorThrown } from './noError';
 import type { Topic } from './types';
 
 function near(actual: unknown, expected: number) {
@@ -149,7 +150,7 @@ export function createFeeCalculator() {
           } catch {
             threw = true;
           }
-          if (!threw) throw new Error('no error was thrown');
+          if (!threw) throw new NoErrorThrown();
         },
       },
     ],

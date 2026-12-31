@@ -1,0 +1,7 @@
+# Yalnızca "and" biliniyor, "not dog" diye bir etiket aranıyor
+def matches(query: str, tags: set[str]) -> bool:
+    return all(word in tags for word in query.split(" and "))
+
+
+photos = [{"cat"}, {"cat", "dog"}, {"cat", "sofa"}]
+print(sum(matches("cat and not dog", tags) for tags in photos))  # 0

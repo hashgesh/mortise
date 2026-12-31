@@ -1,0 +1,29 @@
+// Her halka ya onaylar ya da isteği bir sonrakine verir
+class Approver {
+    private final String title;
+    private final int limit;
+    private Approver next;
+
+    Approver(String title, int limit) {
+        this.title = title;
+        this.limit = limit;
+    }
+
+    Approver then(Approver next) {
+        this.next = next;
+        return next;
+    }
+
+    String approve(int amount) {
+        if (amount <= limit) return title;
+        return next == null ? "nobody" : next.approve(amount);
+    }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Approver first = new Approver("team lead", 1_000);
+        first.then(new Approver("manager", 20_000)).then(new Approver("director", 100_000));
+        System.out.println(first.approve(50_000)); // director
+    }
+}

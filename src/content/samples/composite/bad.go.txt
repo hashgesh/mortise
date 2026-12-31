@@ -1,0 +1,27 @@
+package storage
+
+type Document struct{ MB int }
+
+type Folder struct{ Items []any }
+
+// Dosya mı, klasör mü? Kullanan her kod bunu soruyor
+func Size(folder Folder) int {
+	total := 0
+	for _, item := range folder.Items {
+		switch item := item.(type) {
+		case Document:
+			total += item.MB
+		case Folder:
+			// Daha derindeki klasörler unutulmuş
+			for _, inner := range item.Items {
+				if document, ok := inner.(Document); ok {
+					total += document.MB
+				}
+			}
+		}
+	}
+	return total
+}
+
+var holiday = Folder{[]any{Document{12}, Folder{[]any{Folder{[]any{Document{800}}}}}}}
+var total = Size(holiday) // 12

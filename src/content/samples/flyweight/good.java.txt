@@ -1,0 +1,25 @@
+import java.util.HashMap;
+import java.util.Map;
+
+// Flyweight: ortak ve hiç değişmeyen kısım bir kez yüklenir
+class Images {
+    private final Map<String, byte[]> loaded = new HashMap<>();
+
+    byte[] get(String name) { return loaded.computeIfAbsent(name, Images::load); }
+
+    private static byte[] load(String name) {
+        System.out.println("load " + name);
+        return new byte[2_000];
+    }
+}
+
+// Mesaja özel olan yalnızca gönderen
+record Sticker(byte[] image, String sender) {}
+
+class Demo {
+    public static void main(String[] args) {
+        Images images = new Images();
+        Sticker[] chat = new Sticker[1000];
+        for (int i = 0; i < chat.length; i++) chat[i] = new Sticker(images.get("cat"), "Ada"); // 1 resim
+    }
+}

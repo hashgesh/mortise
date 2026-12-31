@@ -1,0 +1,21 @@
+class Order {
+  private paid = false;
+  private shipped = false;
+  private cancelled = false;
+
+  pay() { this.paid = true; }
+  ship() { if (this.paid) this.shipped = true; }
+
+  // shipped kontrolü unutulmuş: hem yolda hem iptal olabiliyor
+  cancel() {
+    this.cancelled = true;
+    if (this.paid) console.log('Refund 900');
+  }
+
+  status() { return `shipped: ${this.shipped}, cancelled: ${this.cancelled}`; }
+}
+
+const order = new Order();
+order.pay();
+order.ship();
+order.cancel(); // Refund 900, paket yolda

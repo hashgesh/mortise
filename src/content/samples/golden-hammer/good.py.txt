@@ -1,0 +1,13 @@
+from datetime import datetime
+
+
+# Takvimi bilen araç zaten dilde var
+def is_date(text: str) -> bool:
+    try:
+        datetime.strptime(text, "%d.%m.%Y")
+        return True
+    except ValueError:
+        return False
+
+
+print(is_date("31.02.2026"))  # False

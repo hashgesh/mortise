@@ -1,0 +1,10 @@
+package order
+
+import "fmt"
+
+// İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı
+func CanReturn(days int) bool { return days <= 30 }
+
+func DeliveryText() string {
+	return fmt.Sprintf("Arrives within %d days", 30) // Bu 14 iade değil, teslimat süresiydi
+}

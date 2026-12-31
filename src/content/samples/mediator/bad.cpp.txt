@@ -1,0 +1,22 @@
+struct Oven { bool on = false; };
+
+struct Washer { bool on = false; };
+
+// Su ısıtıcısı diğer cihazları tek tek tanıyor, sonradan gelen Washer unutulmuş
+class Kettle {
+    const Oven& oven;
+
+public:
+    bool on = false;
+
+    explicit Kettle(const Oven& o) : oven(o) {}
+    void start() { if (!oven.on) on = true; }
+};
+
+void demo() {
+    Oven oven;
+    Washer washer;
+    Kettle kettle(oven);
+    washer.on = true; // 2200 W
+    kettle.start(); // 2000 W daha: 3500 W sınırı aşıldı, sigorta attı
+}

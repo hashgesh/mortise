@@ -1,0 +1,23 @@
+#[derive(Default)]
+struct Notes {
+    items: Vec<String>,
+    last_added: Option<String>,
+}
+
+impl Notes {
+    fn add(&mut self, text: &str) {
+        self.items.push(text.into());
+        self.last_added = Some(text.into());
+    }
+
+    fn remove(&mut self, text: &str) {
+        self.items.retain(|item| item != text);
+    }
+
+    // Geri alma yalnızca eklemeyi biliyor, silineni geri getiremiyor
+    fn undo(&mut self) {
+        if self.items.last() == self.last_added.as_ref() {
+            self.items.pop();
+        }
+    }
+}

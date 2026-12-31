@@ -1,0 +1,42 @@
+import java.util.List;
+
+interface Attachment {
+    String name();
+    void open();
+}
+
+class ServerFile implements Attachment {
+    private final String name;
+
+    ServerFile(String name) {
+        this.name = name;
+        System.out.println("İndiriliyor: " + name);
+    }
+
+    public String name() { return name; }
+    public void open() { System.out.println("Açıldı: " + name); }
+}
+
+// Proxy: aynı arayüz, ama indirmeyi ilk açılışa bırakır
+class LazyFile implements Attachment {
+    private final String name;
+    private ServerFile file;
+
+    LazyFile(String name) { this.name = name; }
+
+    public String name() { return name; }
+
+    public void open() {
+        if (file == null) file = new ServerFile(name);
+        file.open();
+    }
+}
+
+record Mail(List<Attachment> files) {}
+
+class Demo {
+    public static void main(String[] args) {
+        Mail mail = new Mail(List.of(new LazyFile("plan.pdf"), new LazyFile("film.mp4")));
+        mail.files().get(0).open();
+    }
+}

@@ -1,0 +1,19 @@
+// Her yerden erişilen tek "şu anki kullanıcı"
+class Session {
+  static readonly instance = new Session();
+  user = '';
+}
+
+class Chat {
+  async send(text: string) {
+    await upload(text); // Bu sırada başkası giriş yapabilir
+    console.log(`${Session.instance.user}: ${text}`);
+  }
+}
+
+const upload = async (_text: string) => {};
+
+Session.instance.user = 'Ada';
+const sending = new Chat().send('I quit!');
+Session.instance.user = 'Deniz'; // Aynı bilgisayarda Deniz giriş yaptı
+await sending; // Deniz: I quit!

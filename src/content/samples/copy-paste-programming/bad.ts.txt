@@ -1,0 +1,10 @@
+class CartPage {
+  shipping(total: number) { return total >= 750 ? 0 : 40; }
+}
+
+class PaymentPage {
+  // Kopyalanmış: sınır 750'ye çıktı ama burası 500'de kaldı
+  shipping(total: number) { return total >= 500 ? 0 : 40; }
+}
+
+console.log(new CartPage().shipping(600), new PaymentPage().shipping(600)); // 40 0

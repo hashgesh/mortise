@@ -1,0 +1,57 @@
+#include <memory>
+#include <string>
+#include <vector>
+
+using Items = std::vector<std::string>;
+
+// Command: işlem ve onun geri alınışı aynı nesnede
+struct Command {
+    virtual ~Command() = default;
+    virtual void run() = 0;
+    virtual void undo() = 0;
+};
+
+class Add : public Command {
+    Items& items;
+    std::string text;
+
+public:
+    Add(Items& i, std::string t) : items(i), text(std::move(t)) {}
+    void run() override { items.push_back(text); }
+    void undo() override { items.pop_back(); }
+};
+
+class Remove : public Command {
+    Items& items;
+    std::size_t index;
+    std::string text;
+
+public:
+    Remove(Items& i, std::size_t n) : items(i), index(n), text(i.at(n)) {}
+    void run() override { items.erase(items.begin() + index); }
+    void undo() override { items.insert(items.begin() + index, text); }
+};
+
+// Geçmiş, komutların ne yaptığını bilmiyor
+class History {
+    std::vector<std::unique_ptr<Command>> done;
+
+public:
+    void run(std::unique_ptr<Command> command) {
+        command->run();
+        done.push_back(std::move(command));
+    }
+
+    void undo() {
+        if (done.empty()) return;
+        done.back()->undo();
+        done.pop_back();
+    }
+};
+
+void demo() {
+    Items items{"Milk", "Bread"};
+    History history;
+    history.run(std::make_unique<Remove>(items, 0));
+    history.undo(); // Milk geri geldi
+}

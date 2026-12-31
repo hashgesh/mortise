@@ -1,0 +1,13 @@
+// İki sayı eskiden aynıydı ama anlamları hep farklıydı
+const RETURN_DAYS = 30;
+const DELIVERY_DAYS = 14;
+
+function canReturn(days: number) {
+  return days <= RETURN_DAYS;
+}
+
+function deliveryText() {
+  return `Arrives within ${DELIVERY_DAYS} days`;
+}
+
+console.log(canReturn(20), deliveryText()); // true Arrives within 14 days

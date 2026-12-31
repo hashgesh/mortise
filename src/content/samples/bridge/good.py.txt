@@ -1,0 +1,43 @@
+from abc import ABC, abstractmethod
+from typing import Protocol
+
+
+class Channel(Protocol):
+    def deliver(self, text: str) -> None: ...
+
+
+class Sms:
+    def deliver(self, text: str) -> None:
+        print(f"SMS: {text}")
+
+
+class Email:
+    def deliver(self, text: str) -> None:
+        print(f"Email: {text}")
+
+
+class App:
+    def deliver(self, text: str) -> None:
+        print(f"App: {text}")
+
+
+# Bridge: mesajın türü, kanalı içinde taşır ve ondan ayrı büyür
+class Message(ABC):
+    def __init__(self, channel: Channel):
+        self.channel = channel
+
+    @abstractmethod
+    def send(self, text: str) -> None: ...
+
+
+class Alarm(Message):
+    def send(self, text: str) -> None:
+        self.channel.deliver(f"ALARM! {text}")
+
+
+class Reminder(Message):
+    def send(self, text: str) -> None:
+        self.channel.deliver(f"Reminder: {text}")
+
+
+Reminder(App()).send("Dentist at 10")

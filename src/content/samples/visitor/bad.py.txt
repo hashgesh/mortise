@@ -1,0 +1,41 @@
+from dataclasses import dataclass
+
+
+@dataclass
+class Step:
+    text: str
+
+
+@dataclass
+class Timer:
+    minutes: int
+
+
+@dataclass
+class Allergy:  # Sonradan eklendi
+    food: str
+
+
+Part = Step | Timer | Allergy
+
+
+def print_recipe(parts: list[Part]) -> None:
+    for part in parts:
+        if isinstance(part, Step):
+            print(part.text)
+        elif isinstance(part, Timer):
+            print(f"{part.minutes} min")
+        else:
+            print(f"! {part.food}")
+
+
+# Allergy burada unutulmuş, hata da vermiyor
+def read_aloud(parts: list[Part]) -> None:
+    for part in parts:
+        if isinstance(part, Step):
+            print(f"say: {part.text}")
+        elif isinstance(part, Timer):
+            print(f"say: wait {part.minutes} minutes")
+
+
+read_aloud([Allergy("peanuts"), Step("Mix"), Timer(20)])

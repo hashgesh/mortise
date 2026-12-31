@@ -1,0 +1,42 @@
+package recipe
+
+import "fmt"
+
+// Visitor: her parça türü için bir metot. Biri eksikse kod derlenmez
+type Visitor interface {
+	Step(text string)
+	Timer(minutes int)
+	Allergy(food string)
+}
+
+type Part interface{ Accept(v Visitor) }
+
+type Step struct{ Text string }
+
+func (s Step) Accept(v Visitor) { v.Step(s.Text) }
+
+type Timer struct{ Minutes int }
+
+func (t Timer) Accept(v Visitor) { v.Timer(t.Minutes) }
+
+type Allergy struct{ Food string }
+
+func (a Allergy) Accept(v Visitor) { v.Allergy(a.Food) }
+
+type Printer struct{}
+
+func (Printer) Step(text string)    { fmt.Println(text) }
+func (Printer) Timer(minutes int)   { fmt.Println(minutes, "min") }
+func (Printer) Allergy(food string) { fmt.Println("!", food) }
+
+type Reader struct{}
+
+func (Reader) Step(text string)    { fmt.Println("say:", text) }
+func (Reader) Timer(minutes int)   { fmt.Println("say: wait", minutes, "minutes") }
+func (Reader) Allergy(food string) { fmt.Println("say: careful, contains", food) }
+
+func Demo() {
+	for _, part := range []Part{Allergy{"peanuts"}, Step{"Mix"}, Timer{20}} {
+		part.Accept(Reader{})
+	}
+}

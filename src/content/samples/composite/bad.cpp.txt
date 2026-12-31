@@ -1,0 +1,30 @@
+#include <memory>
+#include <vector>
+
+struct Item {
+    virtual ~Item() = default;
+};
+
+struct Document : Item {
+    int mb;
+    explicit Document(int size) : mb(size) {}
+};
+
+struct Folder : Item {
+    std::vector<std::shared_ptr<Item>> items;
+    explicit Folder(std::vector<std::shared_ptr<Item>> i) : items(std::move(i)) {}
+};
+
+// Dosya mı, klasör mü? Kullanan her kod bunu soruyor
+int size(const Folder& folder) {
+    int total = 0;
+    for (const auto& item : folder.items) {
+        if (auto document = dynamic_cast<const Document*>(item.get())) total += document->mb;
+        else if (auto child = dynamic_cast<const Folder*>(item.get())) {
+            // Daha derindeki klasörler unutulmuş
+            for (const auto& inner : child->items)
+                if (auto deep = dynamic_cast<const Document*>(inner.get())) total += deep->mb;
+        }
+    }
+    return total;
+}

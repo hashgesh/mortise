@@ -1,0 +1,16 @@
+class CardBackup:
+    def run(self, photos: list[str]) -> None:
+        copied = [f"card/{photo}" for photo in photos]
+        if len(copied) != len(photos):
+            raise OSError("Copy failed")
+        print(f"delete {len(photos)} from phone")
+
+
+class CloudBackup:
+    def run(self, photos: list[str]) -> None:
+        copied = [f"cloud/{photo}" for photo in photos[:1]]  # Bağlantı koptu
+        # Kontrol adımı burada unutulmuş
+        print(f"{len(copied)} copied, delete {len(photos)} from phone")
+
+
+CloudBackup().run(["beach", "sunset", "family"])

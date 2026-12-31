@@ -1,0 +1,21 @@
+// Her halka ya onaylar ya da isteği bir sonrakine verir
+class Approver {
+  private next?: Approver;
+
+  constructor(private title: string, private limit: number) {}
+
+  then(next: Approver) {
+    this.next = next;
+    return next;
+  }
+
+  approve(amount: number): string {
+    if (amount <= this.limit) return this.title;
+    return this.next?.approve(amount) ?? 'nobody';
+  }
+}
+
+const first = new Approver('team lead', 1_000);
+first.then(new Approver('manager', 20_000)).then(new Approver('director', 100_000));
+
+console.log(first.approve(50_000)); // director

@@ -1,0 +1,31 @@
+// State: her durum, kendisinde neyin mümkün olduğunu bilir
+interface State {
+    State ship();
+    State cancel();
+}
+
+class Paid implements State {
+    public State ship() { return new Shipped(); }
+    public State cancel() {
+        System.out.println("Refund 900");
+        return new Cancelled();
+    }
+}
+
+class Shipped implements State {
+    public State ship() { throw new IllegalStateException("Already shipped"); }
+    public State cancel() { throw new IllegalStateException("On its way, return it instead"); }
+}
+
+class Cancelled implements State {
+    public State ship() { throw new IllegalStateException("Order is cancelled"); }
+    public State cancel() { throw new IllegalStateException("Already cancelled"); }
+}
+
+// Sipariş aynı anda yalnızca tek bir durumda olabilir
+class Order {
+    private State state = new Paid();
+
+    void ship() { state = state.ship(); }
+    void cancel() { state = state.cancel(); }
+}

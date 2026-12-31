@@ -1,0 +1,36 @@
+package hotel
+
+import "fmt"
+
+type Bill struct{}
+
+func (Bill) Close(room int) { fmt.Println("Hesap kapandı:", room) }
+
+type Keys struct{}
+
+func (Keys) Disable(room int) { fmt.Println("Kart kapandı:", room) }
+
+type Cleaning struct{}
+
+func (Cleaning) Request(room int) { fmt.Println("Temizlik istendi:", room) }
+
+// Facade: adımlar ve sıraları yalnızca burada
+type Hotel struct {
+	bill     Bill
+	keys     Keys
+	cleaning Cleaning
+}
+
+func (h Hotel) CheckOut(room int) {
+	h.bill.Close(room)
+	h.keys.Disable(room)
+	h.cleaning.Request(room)
+}
+
+type Reception struct{ Hotel Hotel }
+
+func (r Reception) Leave(room int) { r.Hotel.CheckOut(room) }
+
+type MobileApp struct{ Hotel Hotel }
+
+func (m MobileApp) Leave(room int) { m.Hotel.CheckOut(room) }

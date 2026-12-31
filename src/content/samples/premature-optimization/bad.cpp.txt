@@ -1,0 +1,26 @@
+#include <iostream>
+#include <numeric>
+#include <optional>
+#include <vector>
+
+class Account {
+    std::vector<int> entries;
+    std::optional<int> cached;
+
+public:
+    void add(int amount) { entries.push_back(amount); } // Önbelleği silmek unutulmuş
+
+    // Kimse ölçmedi ama "hızlı olsun" diye saklanıyor
+    int balance() {
+        if (!cached) cached = std::accumulate(entries.begin(), entries.end(), 0);
+        return *cached;
+    }
+};
+
+void demo() {
+    Account account;
+    account.add(1000);
+    account.balance();
+    account.add(500);
+    std::cout << account.balance() << "\n"; // 1000, doğrusu 1500
+}

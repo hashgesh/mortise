@@ -1,0 +1,33 @@
+// Dışarıya görünen yüzü boş: kaydın içini kimse okuyamaz
+interface ISave { }
+
+class Game
+{
+    private int level = 1;
+    private int coins;
+
+    public void Play() => (level, coins) = (7, 350);
+
+    // Memento: oyun kendi kaydını çıkarır
+    private record Snapshot(int Level, int Coins) : ISave;
+
+    public ISave Save() => new Snapshot(level, coins);
+
+    public void Load(ISave save)
+    {
+        if (save is Snapshot s) (level, coins) = (s.Level, s.Coins);
+    }
+}
+
+// Menü yalnızca kayıtları saklar
+class SaveMenu
+{
+    private readonly Stack<ISave> saves = new();
+
+    public void Save(Game game) => saves.Push(game.Save());
+
+    public void Load(Game game)
+    {
+        if (saves.TryPeek(out var save)) game.Load(save);
+    }
+}

@@ -1,0 +1,17 @@
+// Yalnızca veri: kendi kuralını bilmiyor
+class YogaClass {
+  capacity = 10;
+  people: string[] = [];
+}
+
+class PhoneBooking {
+  book(yoga: YogaClass, name: string) {
+    if (yoga.people.length >= yoga.capacity) throw new Error('Class is full');
+    yoga.people.push(name);
+  }
+}
+
+class WebBooking {
+  // Kural burada tekrar yazılmalıydı, unutulmuş
+  book(yoga: YogaClass, name: string) { yoga.people.push(name); }
+}

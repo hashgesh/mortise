@@ -1,0 +1,19 @@
+#[derive(Default)]
+struct Account {
+    entries: Vec<i32>,
+}
+
+impl Account {
+    fn add(&mut self, amount: i32) { self.entries.push(amount); }
+
+    // Sade ve doğru. Yavaş olduğu ölçülürse o zaman hızlandırılır
+    fn balance(&self) -> i32 { self.entries.iter().sum() }
+}
+
+fn demo() {
+    let mut account = Account::default();
+    account.add(1000);
+    account.balance();
+    account.add(500);
+    println!("{}", account.balance()); // 1500
+}

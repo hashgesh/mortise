@@ -1,0 +1,17 @@
+package party
+
+import "fmt"
+
+// Sunucu kişileri sayfa sayfa veriyor
+type Contacts struct{ Pages [][]string }
+
+func Invite(contacts Contacts) {
+	// Sayfaları bilmek çağırana kalmış, yalnızca ilki geziliyor
+	for _, name := range contacts.Pages[0] {
+		fmt.Println("Invite", name)
+	}
+}
+
+func Demo() {
+	Invite(Contacts{[][]string{{"Ada", "Deniz"}, {"Can", "Elif"}, {"Mert"}}}) // 5 kişiden 2'si
+}

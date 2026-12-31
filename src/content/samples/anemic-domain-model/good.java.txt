@@ -1,0 +1,23 @@
+import java.util.ArrayList;
+import java.util.List;
+
+// Veri ve kuralı bir arada: dolu derse kimse kişi ekleyemez
+class YogaClass {
+    private final int capacity;
+    private final List<String> people = new ArrayList<>();
+
+    YogaClass(int capacity) { this.capacity = capacity; }
+
+    void book(String name) {
+        if (people.size() >= capacity) throw new IllegalStateException("Class is full");
+        people.add(name);
+    }
+}
+
+class PhoneBooking {
+    void book(YogaClass yoga, String name) { yoga.book(name); }
+}
+
+class WebBooking {
+    void book(YogaClass yoga, String name) { yoga.book(name); }
+}

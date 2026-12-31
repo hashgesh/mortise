@@ -1,0 +1,24 @@
+class Bill { public void Close(int room) => Console.WriteLine($"Hesap kapandı: {room}"); }
+class Keys { public void Disable(int room) => Console.WriteLine($"Kart kapandı: {room}"); }
+class Cleaning { public void Request(int room) => Console.WriteLine($"Temizlik istendi: {room}"); }
+
+// Facade: adımlar ve sıraları yalnızca burada
+class Hotel(Bill bill, Keys keys, Cleaning cleaning)
+{
+    public void CheckOut(int room)
+    {
+        bill.Close(room);
+        keys.Disable(room);
+        cleaning.Request(room);
+    }
+}
+
+class Reception(Hotel hotel)
+{
+    public void Leave(int room) => hotel.CheckOut(room);
+}
+
+class MobileApp(Hotel hotel)
+{
+    public void Leave(int room) => hotel.CheckOut(room);
+}

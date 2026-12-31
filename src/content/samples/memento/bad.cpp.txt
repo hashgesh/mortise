@@ -1,0 +1,17 @@
+struct Game {
+    int level = 1;
+    int coins = 0; // Sonradan eklendi
+};
+
+class SaveMenu {
+    int level = 1;
+
+public:
+    // Menü oyunun alanlarını tek tek biliyor, coins unutulmuş
+    void save(const Game& game) { level = game.level; }
+
+    void load(Game& game) {
+        game.level = level;
+        game.coins = 0;
+    }
+};

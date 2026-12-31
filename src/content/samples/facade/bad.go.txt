@@ -1,0 +1,39 @@
+package hotel
+
+import "fmt"
+
+type Bill struct{}
+
+func (Bill) Close(room int) { fmt.Println("Hesap kapandı:", room) }
+
+type Keys struct{}
+
+func (Keys) Disable(room int) { fmt.Println("Kart kapandı:", room) }
+
+type Cleaning struct{}
+
+func (Cleaning) Request(room int) { fmt.Println("Temizlik istendi:", room) }
+
+// Adımlar her ekranda tekrar ediyor
+type Reception struct {
+	bill     Bill
+	keys     Keys
+	cleaning Cleaning
+}
+
+func (r Reception) CheckOut(room int) {
+	r.bill.Close(room)
+	r.keys.Disable(room)
+	r.cleaning.Request(room)
+}
+
+type MobileApp struct {
+	bill     Bill
+	cleaning Cleaning
+}
+
+func (m MobileApp) CheckOut(room int) {
+	m.bill.Close(room)
+	// Anahtar kartını kapatmak burada unutulmuş
+	m.cleaning.Request(room)
+}

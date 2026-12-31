@@ -1,0 +1,30 @@
+interface Channel { void deliver(String text); }
+
+class Sms implements Channel { public void deliver(String text) { System.out.println("SMS: " + text); } }
+class Email implements Channel { public void deliver(String text) { System.out.println("Email: " + text); } }
+class App implements Channel { public void deliver(String text) { System.out.println("App: " + text); } }
+
+// Bridge: mesajın türü, kanalı içinde taşır ve ondan ayrı büyür
+abstract class Message {
+    protected final Channel channel;
+
+    Message(Channel channel) { this.channel = channel; }
+
+    abstract void send(String text);
+}
+
+class Alarm extends Message {
+    Alarm(Channel channel) { super(channel); }
+    void send(String text) { channel.deliver("ALARM! " + text); }
+}
+
+class Reminder extends Message {
+    Reminder(Channel channel) { super(channel); }
+    void send(String text) { channel.deliver("Reminder: " + text); }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        new Reminder(new App()).send("Dentist at 10");
+    }
+}

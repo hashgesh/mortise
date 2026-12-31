@@ -1,0 +1,29 @@
+package bank
+
+type Account struct {
+	entries []int
+	cached  *int
+}
+
+// Önbelleği silmek unutulmuş
+func (a *Account) Add(amount int) { a.entries = append(a.entries, amount) }
+
+// Kimse ölçmedi ama "hızlı olsun" diye saklanıyor
+func (a *Account) Balance() int {
+	if a.cached == nil {
+		sum := 0
+		for _, entry := range a.entries {
+			sum += entry
+		}
+		a.cached = &sum
+	}
+	return *a.cached
+}
+
+func Demo() int {
+	account := &Account{}
+	account.Add(1000)
+	account.Balance()
+	account.Add(500)
+	return account.Balance() // 1000, doğrusu 1500
+}

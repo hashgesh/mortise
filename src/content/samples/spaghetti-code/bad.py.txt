@@ -1,0 +1,17 @@
+def price(member: bool, coupon: bool, weekend: bool) -> int:
+    total = 100
+    if coupon:
+        if not weekend:
+            total -= 10
+        else:
+            if not member:
+                total -= 10
+    else:
+        if member:
+            total -= 20  # Kuponu olan üye buraya hiç gelmiyor
+    if weekend:
+        total += 15
+    return total
+
+
+print(price(member=True, coupon=True, weekend=False))  # 90, doğrusu 70

@@ -1,0 +1,11 @@
+class Contacts {
+  // Sunucu kişileri sayfa sayfa veriyor
+  readonly pages = [['Ada', 'Deniz'], ['Can', 'Elif'], ['Mert']];
+}
+
+function invite(contacts: Contacts) {
+  // Sayfaları bilmek çağırana kalmış, yalnızca ilki geziliyor
+  for (const name of contacts.pages[0]) console.log(`Invite ${name}`);
+}
+
+invite(new Contacts()); // 5 kişiden 2'si

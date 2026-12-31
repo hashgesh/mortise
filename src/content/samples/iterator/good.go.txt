@@ -1,0 +1,32 @@
+package party
+
+import (
+	"fmt"
+	"iter"
+)
+
+type Contacts struct{ pages [][]string }
+
+// Iterator: sayfaları kendisi gezer, dışarıya tek tek kişi verir
+func (c Contacts) All() iter.Seq[string] {
+	return func(yield func(string) bool) {
+		for _, page := range c.pages {
+			for _, name := range page {
+				if !yield(name) {
+					return
+				}
+			}
+		}
+	}
+}
+
+func Invite(names iter.Seq[string]) {
+	for name := range names {
+		fmt.Println("Invite", name)
+	}
+}
+
+func Demo() {
+	contacts := Contacts{[][]string{{"Ada", "Deniz"}, {"Can", "Elif"}, {"Mert"}}}
+	Invite(contacts.All()) // 5 kişinin hepsi
+}

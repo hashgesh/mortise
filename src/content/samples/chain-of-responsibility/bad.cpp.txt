@@ -1,0 +1,12 @@
+#include <iostream>
+#include <string>
+
+// Sınırlar ve sıraları tek fonksiyonda, araya giren yanlış sıra fark edilmiyor
+std::string approve(int amount) {
+    if (amount <= 1'000) return "team lead";
+    if (amount > 1'000) return "manager";
+    if (amount > 20'000) return "director"; // Buraya hiç gelinmez
+    return "nobody";
+}
+
+void demo() { std::cout << approve(50'000) << "\n"; } // manager

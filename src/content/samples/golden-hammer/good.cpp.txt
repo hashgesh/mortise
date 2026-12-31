@@ -1,0 +1,19 @@
+#include <cstdio>
+#include <ctime>
+#include <iostream>
+#include <string>
+
+// Takvimi bilen araç mktime. Olmayan gün başka bir güne kayar, biz de bunu yakalarız
+bool isDate(const std::string& text) {
+    int day = 0, month = 0, year = 0;
+    if (std::sscanf(text.c_str(), "%d.%d.%d", &day, &month, &year) != 3) return false;
+    std::tm date{};
+    date.tm_mday = day;
+    date.tm_mon = month - 1;
+    date.tm_year = year - 1900;
+    date.tm_hour = 12;
+    std::mktime(&date);
+    return date.tm_mday == day && date.tm_mon == month - 1;
+}
+
+void demo() { std::cout << isDate("31.02.2026") << "\n"; } // 0

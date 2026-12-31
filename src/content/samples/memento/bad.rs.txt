@@ -1,0 +1,18 @@
+struct Game {
+    level: u32,
+    coins: u32, // Sonradan eklendi
+}
+
+struct SaveMenu {
+    level: u32,
+}
+
+impl SaveMenu {
+    // Menü oyunun alanlarını tek tek biliyor, coins unutulmuş
+    fn save(&mut self, game: &Game) { self.level = game.level; }
+
+    fn load(&self, game: &mut Game) {
+        game.level = self.level;
+        game.coins = 0;
+    }
+}

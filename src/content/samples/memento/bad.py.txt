@@ -1,0 +1,24 @@
+class Game:
+    def __init__(self) -> None:
+        self.level = 1
+        self.coins = 0  # Sonradan eklendi
+
+
+class SaveMenu:
+    def __init__(self) -> None:
+        self.level = 1
+
+    # Menü oyunun alanlarını tek tek biliyor, coins unutulmuş
+    def save(self, game: Game) -> None:
+        self.level = game.level
+
+    def load(self, game: Game) -> None:
+        game.level = self.level
+        game.coins = 0
+
+
+game, menu = Game(), SaveMenu()
+game.level, game.coins = 7, 350
+menu.save(game)
+menu.load(game)
+print(game.level, game.coins)  # 7 0

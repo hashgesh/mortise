@@ -1,0 +1,44 @@
+from dataclasses import dataclass
+from typing import Protocol
+
+
+# Interpreter: dilin her kuralı küçük bir sınıf
+class Rule(Protocol):
+    def matches(self, tags: set[str]) -> bool: ...
+
+
+@dataclass
+class Tag:
+    name: str
+
+    def matches(self, tags: set[str]) -> bool:
+        return self.name in tags
+
+
+@dataclass
+class Not:
+    rule: Rule
+
+    def matches(self, tags: set[str]) -> bool:
+        return not self.rule.matches(tags)
+
+
+@dataclass
+class And:
+    rules: list[Rule]
+
+    def matches(self, tags: set[str]) -> bool:
+        return all(rule.matches(tags) for rule in self.rules)
+
+
+# Yazıyı kurallara çevirir: "cat and not dog" → And(Tag, Not(Tag))
+def parse(query: str) -> Rule:
+    parts = query.split(" and ")
+    if len(parts) > 1:
+        return And([parse(part) for part in parts])
+    return Not(parse(query[4:])) if query.startswith("not ") else Tag(query)
+
+
+photos = [{"cat"}, {"cat", "dog"}, {"cat", "sofa"}]
+rule = parse("cat and not dog")
+print(sum(rule.matches(tags) for tags in photos))  # 2

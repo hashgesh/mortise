@@ -1,0 +1,24 @@
+#include <iostream>
+
+class Order {
+    bool paid = false, shipped = false, cancelled = false;
+
+public:
+    void pay() { paid = true; }
+    void ship() { if (paid) shipped = true; }
+
+    // shipped kontrolü unutulmuş: hem yolda hem iptal olabiliyor
+    void cancel() {
+        cancelled = true;
+        if (paid) std::cout << "Refund 900\n";
+    }
+
+    bool confused() const { return shipped && cancelled; }
+};
+
+void demo() {
+    Order order;
+    order.pay();
+    order.ship();
+    order.cancel(); // Refund 900, paket yolda
+}

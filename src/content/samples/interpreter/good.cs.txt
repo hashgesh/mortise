@@ -1,0 +1,34 @@
+// Interpreter: dilin her kuralı küçük bir sınıf
+interface IRule { bool Matches(string[] tags); }
+
+record Tag(string Name) : IRule
+{
+    public bool Matches(string[] tags) => tags.Contains(Name);
+}
+
+record Not(IRule Rule) : IRule
+{
+    public bool Matches(string[] tags) => !Rule.Matches(tags);
+}
+
+record And(IRule[] Rules) : IRule
+{
+    public bool Matches(string[] tags) => Rules.All(rule => rule.Matches(tags));
+}
+
+static class Search
+{
+    // Yazıyı kurallara çevirir: "cat and not dog" → And(Tag, Not(Tag))
+    public static IRule Parse(string query)
+    {
+        var parts = query.Split(" and ");
+        if (parts.Length > 1) return new And(parts.Select(Parse).ToArray());
+        return query.StartsWith("not ") ? new Not(Parse(query[4..])) : new Tag(query);
+    }
+
+    public static void Demo()
+    {
+        string[][] photos = [["cat"], ["cat", "dog"], ["cat", "sofa"]];
+        Console.WriteLine(photos.Count(Parse("cat and not dog").Matches)); // 2
+    }
+}

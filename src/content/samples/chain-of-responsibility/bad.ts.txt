@@ -1,0 +1,9 @@
+// Sınırlar ve sıraları tek fonksiyonda, araya giren yanlış sıra fark edilmiyor
+function approve(amount: number) {
+  if (amount <= 1_000) return 'team lead';
+  if (amount > 1_000) return 'manager';
+  if (amount > 20_000) return 'director'; // Buraya hiç gelinmez
+  return 'nobody';
+}
+
+console.log(approve(50_000)); // manager

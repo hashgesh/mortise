@@ -1,0 +1,13 @@
+def load_image(name: str) -> bytes:
+    print(f"load {name}")
+    return bytes(2_000)
+
+
+class Sticker:
+    # Her mesaj aynı resmi yeniden belleğe yüklüyor
+    def __init__(self, name: str, sender: str):
+        self.image = load_image(name)
+        self.sender = sender
+
+
+chat = [Sticker("cat", "Ada") for _ in range(1000)]  # 1000 resim

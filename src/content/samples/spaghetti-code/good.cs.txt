@@ -1,0 +1,12 @@
+static class Ticket
+{
+    // Her kural kendi satırında, hiçbiri diğerinin içinde değil
+    static int MemberDiscount(bool member) => member ? 20 : 0;
+    static int CouponDiscount(bool coupon) => coupon ? 10 : 0;
+    static int WeekendExtra(bool weekend) => weekend ? 15 : 0;
+
+    public static int Price(bool member, bool coupon, bool weekend) =>
+        100 - MemberDiscount(member) - CouponDiscount(coupon) + WeekendExtra(weekend);
+
+    public static void Demo() => Console.WriteLine(Price(true, true, false)); // 70
+}

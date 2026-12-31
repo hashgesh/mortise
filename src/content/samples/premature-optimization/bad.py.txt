@@ -1,0 +1,20 @@
+class Account:
+    def __init__(self) -> None:
+        self.entries: list[int] = []
+        self.cached: int | None = None
+
+    def add(self, amount: int) -> None:
+        self.entries.append(amount)  # Önbelleği silmek unutulmuş
+
+    # Kimse ölçmedi ama "hızlı olsun" diye saklanıyor
+    def balance(self) -> int:
+        if self.cached is None:
+            self.cached = sum(self.entries)
+        return self.cached
+
+
+account = Account()
+account.add(1000)
+account.balance()
+account.add(500)
+print(account.balance())  # 1000, doğrusu 1500

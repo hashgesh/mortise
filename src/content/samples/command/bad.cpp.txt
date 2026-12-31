@@ -1,0 +1,24 @@
+#include <algorithm>
+#include <string>
+#include <vector>
+
+class Notes {
+    std::string lastAdded;
+
+public:
+    std::vector<std::string> items;
+
+    void add(const std::string& text) {
+        items.push_back(text);
+        lastAdded = text;
+    }
+
+    void remove(const std::string& text) {
+        items.erase(std::remove(items.begin(), items.end(), text), items.end());
+    }
+
+    // Geri alma yalnızca eklemeyi biliyor, silineni geri getiremiyor
+    void undo() {
+        if (!items.empty() && items.back() == lastAdded) items.pop_back();
+    }
+};

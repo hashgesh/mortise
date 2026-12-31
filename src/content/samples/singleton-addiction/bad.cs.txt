@@ -1,0 +1,26 @@
+// Her yerden erişilen tek "şu anki kullanıcı"
+class Session
+{
+    public static readonly Session Instance = new();
+    public string User { get; set; } = "";
+}
+
+class Chat
+{
+    public async Task Send(string text)
+    {
+        await Task.Delay(10); // Yükleme sürüyor, bu sırada başkası giriş yapabilir
+        Console.WriteLine($"{Session.Instance.User}: {text}");
+    }
+}
+
+class Demo
+{
+    public static async Task Run()
+    {
+        Session.Instance.User = "Ada";
+        var sending = new Chat().Send("I quit!");
+        Session.Instance.User = "Deniz"; // Aynı bilgisayarda Deniz giriş yaptı
+        await sending; // Deniz: I quit!
+    }
+}

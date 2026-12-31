@@ -1,0 +1,44 @@
+#include <iostream>
+#include <set>
+#include <string>
+
+class Device;
+
+// Mediator: cihazların ortak kuralı yalnızca burada
+class Panel {
+    int limit;
+    std::set<const Device*> running;
+
+public:
+    explicit Panel(int l) : limit(l) {}
+    bool request(const Device& device);
+    void release(const Device& device) { running.erase(&device); }
+};
+
+// Cihaz diğerlerini değil, yalnızca panoyu tanıyor
+class Device {
+    std::string name;
+    Panel& panel;
+
+public:
+    const int watts;
+
+    Device(std::string n, int w, Panel& p) : name(std::move(n)), panel(p), watts(w) {}
+    void start() { std::cout << name << (panel.request(*this) ? " on" : " waiting") << "\n"; }
+    void stop() { panel.release(*this); }
+};
+
+bool Panel::request(const Device& device) {
+    int used = device.watts;
+    for (const Device* d : running) used += d->watts;
+    if (used > limit) return false;
+    running.insert(&device);
+    return true;
+}
+
+void demo() {
+    Panel panel(3500);
+    Device washer("Washer", 2200, panel), kettle("Kettle", 2000, panel);
+    washer.start(); // on
+    kettle.start(); // waiting
+}

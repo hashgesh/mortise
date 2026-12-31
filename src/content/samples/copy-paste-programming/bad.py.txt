@@ -1,0 +1,12 @@
+class CartPage:
+    def shipping(self, total: int) -> int:
+        return 0 if total >= 750 else 40
+
+
+class PaymentPage:
+    # Kopyalanmış: sınır 750'ye çıktı ama burası 500'de kaldı
+    def shipping(self, total: int) -> int:
+        return 0 if total >= 500 else 40
+
+
+print(CartPage().shipping(600), PaymentPage().shipping(600))  # 40 0

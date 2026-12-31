@@ -1,0 +1,22 @@
+class Sticker {
+    final byte[] image;
+    final String sender;
+
+    // Her mesaj aynı resmi yeniden belleğe yüklüyor
+    Sticker(String name, String sender) {
+        this.image = load(name);
+        this.sender = sender;
+    }
+
+    private static byte[] load(String name) {
+        System.out.println("load " + name);
+        return new byte[2_000];
+    }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Sticker[] chat = new Sticker[1000];
+        for (int i = 0; i < chat.length; i++) chat[i] = new Sticker("cat", "Ada"); // 1000 resim
+    }
+}

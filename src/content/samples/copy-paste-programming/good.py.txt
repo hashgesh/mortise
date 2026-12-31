@@ -1,0 +1,19 @@
+FREE_FROM = 750
+
+
+# Kural tek yerde, iki sayfa da ona soruyor
+def shipping(total: int) -> int:
+    return 0 if total >= FREE_FROM else 40
+
+
+class CartPage:
+    def show(self, total: int) -> str:
+        return f"Shipping: {shipping(total)}"
+
+
+class PaymentPage:
+    def charge(self, total: int) -> int:
+        return total + shipping(total)
+
+
+print(CartPage().show(600), PaymentPage().charge(600))  # Shipping: 40 640

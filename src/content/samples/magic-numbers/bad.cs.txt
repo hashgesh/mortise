@@ -1,0 +1,7 @@
+static class Order
+{
+    // İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı
+    public static bool CanReturn(int days) => days <= 30;
+
+    public static string DeliveryText() => $"Arrives within {30} days"; // Bu 14 iade değil, teslimat süresiydi
+}

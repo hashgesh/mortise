@@ -1,0 +1,19 @@
+// Veri ve kuralı bir arada: dolu derse kimse kişi ekleyemez
+class YogaClass {
+  private people: string[] = [];
+
+  constructor(private capacity: number) {}
+
+  book(name: string) {
+    if (this.people.length >= this.capacity) throw new Error('Class is full');
+    this.people.push(name);
+  }
+}
+
+class PhoneBooking {
+  book(yoga: YogaClass, name: string) { yoga.book(name); }
+}
+
+class WebBooking {
+  book(yoga: YogaClass, name: string) { yoga.book(name); }
+}

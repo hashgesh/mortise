@@ -1,0 +1,21 @@
+package storage
+
+type Item interface{ Size() int }
+
+type Document struct{ MB int }
+
+func (d Document) Size() int { return d.MB }
+
+// Klasör de bir Item: içindekilere sorar, türlerine bakmaz
+type Folder []Item
+
+func (f Folder) Size() int {
+	total := 0
+	for _, item := range f {
+		total += item.Size()
+	}
+	return total
+}
+
+var holiday = Folder{Document{12}, Folder{Folder{Document{800}}}}
+var total = holiday.Size() // 812

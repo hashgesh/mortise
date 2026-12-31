@@ -1,0 +1,31 @@
+interface Attachment {
+  readonly name: string;
+  open(): void;
+}
+
+class ServerFile implements Attachment {
+  constructor(readonly name: string) {
+    console.log(`İndiriliyor: ${name}`);
+  }
+
+  open() { console.log(`Açıldı: ${this.name}`); }
+}
+
+// Proxy: aynı arayüz, ama indirmeyi ilk açılışa bırakır
+class LazyFile implements Attachment {
+  private file?: ServerFile;
+
+  constructor(readonly name: string) {}
+
+  open() {
+    this.file ??= new ServerFile(this.name);
+    this.file.open();
+  }
+}
+
+class Mail {
+  constructor(readonly files: Attachment[]) {}
+}
+
+const mail = new Mail([new LazyFile('plan.pdf'), new LazyFile('film.mp4')]);
+mail.files[0].open();

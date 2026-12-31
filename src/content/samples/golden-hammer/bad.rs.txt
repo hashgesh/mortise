@@ -1,0 +1,9 @@
+// Ekip her işi yazı karşılaştırarak çözüyor: biçime bakıyor, takvime değil
+fn is_date(text: &str) -> bool {
+    let parts: Vec<&str> = text.split('.').collect();
+    parts.len() == 3 && ("01"..="31").contains(&parts[0]) && ("01"..="12").contains(&parts[1]) && parts[2].len() == 4
+}
+
+fn demo() {
+    println!("{}", is_date("31.02.2026")); // true, ama 31 Şubat yok
+}

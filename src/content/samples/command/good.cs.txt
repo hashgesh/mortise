@@ -1,0 +1,48 @@
+// Command: işlem ve onun geri alınışı aynı nesnede
+interface ICommand
+{
+    void Run();
+    void Undo();
+}
+
+class Add(List<string> items, string text) : ICommand
+{
+    public void Run() => items.Add(text);
+    public void Undo() => items.RemoveAt(items.Count - 1);
+}
+
+class Remove(List<string> items, string text) : ICommand
+{
+    private readonly int index = items.IndexOf(text);
+
+    public void Run() => items.RemoveAt(index);
+    public void Undo() => items.Insert(index, text);
+}
+
+// Geçmiş, komutların ne yaptığını bilmiyor
+class History
+{
+    private readonly Stack<ICommand> done = new();
+
+    public void Run(ICommand command)
+    {
+        command.Run();
+        done.Push(command);
+    }
+
+    public void Undo()
+    {
+        if (done.TryPop(out var command)) command.Undo();
+    }
+}
+
+class Demo
+{
+    public static void Run()
+    {
+        List<string> items = ["Milk", "Bread"];
+        var history = new History();
+        history.Run(new Remove(items, "Milk"));
+        history.Undo(); // Milk geri geldi
+    }
+}

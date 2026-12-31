@@ -1,0 +1,29 @@
+struct Oven {
+    on: bool,
+}
+
+struct Washer {
+    on: bool,
+}
+
+// Su ısıtıcısı diğer cihazları tek tek tanıyor, sonradan gelen Washer unutulmuş
+struct Kettle<'a> {
+    on: bool,
+    oven: &'a Oven,
+}
+
+impl Kettle<'_> {
+    fn start(&mut self) {
+        if !self.oven.on {
+            self.on = true;
+        }
+    }
+}
+
+fn demo() -> bool {
+    let oven = Oven { on: false };
+    let washer = Washer { on: true }; // 2200 W
+    let mut kettle = Kettle { on: false, oven: &oven };
+    kettle.start(); // 2000 W daha: 3500 W sınırı aşıldı, sigorta attı
+    washer.on && kettle.on
+}

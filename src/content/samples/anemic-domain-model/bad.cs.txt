@@ -1,0 +1,21 @@
+// Yalnızca veri: kendi kuralını bilmiyor
+class YogaClass
+{
+    public int Capacity { get; set; } = 10;
+    public List<string> People { get; set; } = [];
+}
+
+class PhoneBooking
+{
+    public void Book(YogaClass yoga, string name)
+    {
+        if (yoga.People.Count >= yoga.Capacity) throw new InvalidOperationException("Class is full");
+        yoga.People.Add(name);
+    }
+}
+
+class WebBooking
+{
+    // Kural burada tekrar yazılmalıydı, unutulmuş
+    public void Book(YogaClass yoga, string name) => yoga.People.Add(name);
+}

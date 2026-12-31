@@ -1,0 +1,24 @@
+class Bill { close(room: number) { console.log(`Hesap kapandı: ${room}`); } }
+class Keys { disable(room: number) { console.log(`Kart kapandı: ${room}`); } }
+class Cleaning { request(room: number) { console.log(`Temizlik istendi: ${room}`); } }
+
+// Facade: adımlar ve sıraları yalnızca burada
+class Hotel {
+  constructor(private bill: Bill, private keys: Keys, private cleaning: Cleaning) {}
+
+  checkOut(room: number) {
+    this.bill.close(room);
+    this.keys.disable(room);
+    this.cleaning.request(room);
+  }
+}
+
+class Reception {
+  constructor(private hotel: Hotel) {}
+  leave(room: number) { this.hotel.checkOut(room); }
+}
+
+class MobileApp {
+  constructor(private hotel: Hotel) {}
+  leave(room: number) { this.hotel.checkOut(room); }
+}

@@ -1,0 +1,29 @@
+#include <iostream>
+#include <string>
+#include <variant>
+#include <vector>
+
+struct Step { std::string text; };
+struct Timer { int minutes; };
+struct Allergy { std::string food; };
+
+// C++'ta variant ve std::visit, accept metotlarını yazmadan aynı işi görür
+using Part = std::variant<Step, Timer, Allergy>;
+
+// Visitor: her parça türü için bir metot. Biri eksikse kod derlenmez
+struct Printer {
+    void operator()(const Step& s) const { std::cout << s.text << "\n"; }
+    void operator()(const Timer& t) const { std::cout << t.minutes << " min\n"; }
+    void operator()(const Allergy& a) const { std::cout << "! " << a.food << "\n"; }
+};
+
+struct Reader {
+    void operator()(const Step& s) const { std::cout << "say: " << s.text << "\n"; }
+    void operator()(const Timer& t) const { std::cout << "say: wait " << t.minutes << " minutes\n"; }
+    void operator()(const Allergy& a) const { std::cout << "say: careful, contains " << a.food << "\n"; }
+};
+
+void demo() {
+    const std::vector<Part> recipe{Allergy{"peanuts"}, Step{"Mix"}, Timer{20}};
+    for (const Part& part : recipe) std::visit(Reader{}, part);
+}

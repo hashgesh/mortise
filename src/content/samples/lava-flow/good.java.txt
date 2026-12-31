@@ -1,0 +1,19 @@
+import java.time.LocalDate;
+import java.util.List;
+
+record Coupon(String code, double rate, LocalDate until) { }
+
+class Cart {
+    // Yalnızca bugün kullanılan kod. Eskisi git geçmişinde duruyor
+    private static final List<Coupon> COUPONS = List.of(new Coupon("WELCOME", 0.9, LocalDate.of(2030, 12, 31)));
+
+    static double total(double price, String code, LocalDate today) {
+        return COUPONS.stream()
+            .filter(c -> c.code().equals(code) && !today.isAfter(c.until()))
+            .findFirst().map(c -> price * c.rate()).orElse(price);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(total(1000, "PARTY19", LocalDate.of(2026, 6, 1))); // 1000
+    }
+}

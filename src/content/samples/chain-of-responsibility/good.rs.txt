@@ -1,0 +1,26 @@
+// Her halka ya onaylar ya da isteği bir sonrakine verir
+struct Approver {
+    title: String,
+    limit: u32,
+    next: Option<Box<Approver>>,
+}
+
+impl Approver {
+    fn new(title: &str, limit: u32, next: Option<Approver>) -> Self {
+        Self { title: title.into(), limit, next: next.map(Box::new) }
+    }
+
+    fn approve(&self, amount: u32) -> &str {
+        if amount <= self.limit {
+            return &self.title;
+        }
+        self.next.as_ref().map_or("nobody", |next| next.approve(amount))
+    }
+}
+
+fn demo() {
+    let director = Approver::new("director", 100_000, None);
+    let manager = Approver::new("manager", 20_000, Some(director));
+    let first = Approver::new("team lead", 1_000, Some(manager));
+    println!("{}", first.approve(50_000)); // director
+}

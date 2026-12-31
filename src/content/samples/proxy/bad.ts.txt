@@ -1,0 +1,19 @@
+class ServerFile {
+  // Nesne kurulurken iner, hiç açılmasa bile
+  constructor(readonly name: string) {
+    console.log(`İndiriliyor: ${name}`);
+  }
+
+  open() { console.log(`Açıldı: ${this.name}`); }
+}
+
+class Mail {
+  readonly files: ServerFile[];
+
+  constructor(names: string[]) {
+    this.files = names.map((name) => new ServerFile(name));
+  }
+}
+
+const mail = new Mail(['plan.pdf', 'film.mp4']);
+mail.files[0].open();

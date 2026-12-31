@@ -1,0 +1,19 @@
+class Account
+{
+    private readonly List<int> entries = [];
+    private int? cached;
+
+    public void Add(int amount) => entries.Add(amount); // Önbelleği silmek unutulmuş
+
+    // Kimse ölçmedi ama "hızlı olsun" diye saklanıyor
+    public int Balance() => cached ??= entries.Sum();
+
+    public static void Demo()
+    {
+        var account = new Account();
+        account.Add(1000);
+        account.Balance();
+        account.Add(500);
+        Console.WriteLine(account.Balance()); // 1000, doğrusu 1500
+    }
+}

@@ -1,0 +1,10 @@
+struct CartPage;
+impl CartPage {
+    fn shipping(&self, total: u32) -> u32 { if total >= 750 { 0 } else { 40 } }
+}
+
+struct PaymentPage;
+impl PaymentPage {
+    // Kopyalanmış: sınır 750'ye çıktı ama burası 500'de kaldı
+    fn shipping(&self, total: u32) -> u32 { if total >= 500 { 0 } else { 40 } }
+}

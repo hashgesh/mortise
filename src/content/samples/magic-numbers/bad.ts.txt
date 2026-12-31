@@ -1,0 +1,10 @@
+// İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı
+function canReturn(days: number) {
+  return days <= 30;
+}
+
+function deliveryText() {
+  return `Arrives within ${30} days`; // Bu 14 iade değil, teslimat süresiydi
+}
+
+console.log(canReturn(20), deliveryText()); // true Arrives within 30 days

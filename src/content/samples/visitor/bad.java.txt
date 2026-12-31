@@ -1,0 +1,24 @@
+import java.util.List;
+
+interface Part { }
+record Step(String text) implements Part { }
+record Timer(int minutes) implements Part { }
+record Allergy(String food) implements Part { } // Sonradan eklendi
+
+class Recipe {
+    static void print(List<Part> parts) {
+        for (Part part : parts) {
+            if (part instanceof Step s) System.out.println(s.text());
+            else if (part instanceof Timer t) System.out.println(t.minutes() + " min");
+            else if (part instanceof Allergy a) System.out.println("! " + a.food());
+        }
+    }
+
+    // Allergy burada unutulmuş, hata da vermiyor
+    static void readAloud(List<Part> parts) {
+        for (Part part : parts) {
+            if (part instanceof Step s) System.out.println("say: " + s.text());
+            else if (part instanceof Timer t) System.out.println("say: wait " + t.minutes() + " minutes");
+        }
+    }
+}

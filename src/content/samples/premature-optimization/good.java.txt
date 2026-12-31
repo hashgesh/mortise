@@ -1,0 +1,19 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Account {
+    private final List<Integer> entries = new ArrayList<>();
+
+    void add(int amount) { entries.add(amount); }
+
+    // Sade ve doğru. Yavaş olduğu ölçülürse o zaman hızlandırılır
+    int balance() { return entries.stream().mapToInt(Integer::intValue).sum(); }
+
+    public static void main(String[] args) {
+        Account account = new Account();
+        account.add(1000);
+        account.balance();
+        account.add(500);
+        System.out.println(account.balance()); // 1500
+    }
+}

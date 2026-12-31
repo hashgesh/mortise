@@ -1,0 +1,8 @@
+class AlarmSms { void send(String text) { System.out.println("SMS: ALARM! " + text); } }
+class AlarmEmail { void send(String text) { System.out.println("Email: ALARM! " + text); } }
+class AlarmApp { void send(String text) { System.out.println("App: ALARM! " + text); } }
+
+// Her tür ile her kanal için ayrı bir sınıf gerekiyor
+class ReminderSms { void send(String text) { System.out.println("SMS: Reminder: " + text); } }
+class ReminderEmail { void send(String text) { System.out.println("Email: Reminder: " + text); } }
+// ReminderApp unutulmuş

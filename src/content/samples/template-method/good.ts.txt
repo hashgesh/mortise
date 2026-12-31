@@ -1,0 +1,25 @@
+abstract class Backup {
+  // Template method: adımlar ve sıraları burada, alt sınıf değiştiremez
+  run(photos: string[]) {
+    const copied = this.copy(photos);
+    if (copied !== photos.length) throw new Error('Copy failed, nothing was deleted');
+    console.log(`delete ${photos.length} from phone`);
+  }
+
+  // Alt sınıfın doldurduğu tek adım
+  protected abstract copy(photos: string[]): number;
+}
+
+class CardBackup extends Backup {
+  protected copy(photos: string[]) { return photos.length; }
+}
+
+class CloudBackup extends Backup {
+  protected copy() { return 1; } // Bağlantı koptu
+}
+
+try {
+  new CloudBackup().run(['beach', 'sunset', 'family']);
+} catch (error) {
+  console.log(error); // Fotoğraflar telefonda duruyor
+}

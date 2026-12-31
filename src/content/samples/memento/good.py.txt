@@ -1,0 +1,43 @@
+from dataclasses import dataclass
+
+
+# Memento: oluştuktan sonra değişmez
+@dataclass(frozen=True)
+class Save:
+    _level: int
+    _coins: int
+
+
+class Game:
+    def __init__(self) -> None:
+        self._level = 1
+        self._coins = 0
+
+    def play(self) -> None:
+        self._level, self._coins = 7, 350
+
+    def save(self) -> Save:
+        return Save(self._level, self._coins)
+
+    def load(self, save: Save) -> None:
+        self._level, self._coins = save._level, save._coins
+
+
+# Menü yalnızca kayıtları saklar
+class SaveMenu:
+    def __init__(self) -> None:
+        self.saves: list[Save] = []
+
+    def save(self, game: Game) -> None:
+        self.saves.append(game.save())
+
+    def load(self, game: Game) -> None:
+        if self.saves:
+            game.load(self.saves[-1])
+
+
+game, menu = Game(), SaveMenu()
+game.play()
+menu.save(game)
+menu.load(game)
+print(vars(game))  # level 7, coins 350

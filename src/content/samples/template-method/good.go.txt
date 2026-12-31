@@ -1,0 +1,28 @@
+package backup
+
+import (
+	"errors"
+	"fmt"
+)
+
+// Go'da kalıtım yok: değişen adım bir arayüzle dışarıdan verilir
+type Copier interface {
+	Copy(photos []string) int
+}
+
+// Template method: adımlar ve sıraları yalnızca burada
+func Run(target Copier, photos []string) error {
+	if target.Copy(photos) != len(photos) {
+		return errors.New("copy failed, nothing was deleted")
+	}
+	fmt.Println("delete", len(photos), "from phone")
+	return nil
+}
+
+type Card struct{}
+
+func (Card) Copy(photos []string) int { return len(photos) }
+
+type Cloud struct{}
+
+func (Cloud) Copy([]string) int { return 1 } // Bağlantı koptu

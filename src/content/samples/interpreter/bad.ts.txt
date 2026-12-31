@@ -1,0 +1,7 @@
+// Yalnızca "and" biliniyor, "not dog" diye bir etiket aranıyor
+function matches(query: string, tags: string[]) {
+  return query.split(' and ').every((word) => tags.includes(word));
+}
+
+const photos = [['cat'], ['cat', 'dog'], ['cat', 'sofa']];
+console.log(photos.filter((tags) => matches('cat and not dog', tags)).length); // 0

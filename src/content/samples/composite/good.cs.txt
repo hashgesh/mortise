@@ -1,0 +1,21 @@
+interface IItem { int Size(); }
+
+class Document(int mb) : IItem
+{
+    public int Size() => mb;
+}
+
+// Klasör de bir Item: içindekilere sorar, türlerine bakmaz
+class Folder(params IItem[] items) : IItem
+{
+    public int Size() => items.Sum(item => item.Size());
+}
+
+class Demo
+{
+    public static void Run()
+    {
+        var holiday = new Folder(new Document(12), new Folder(new Folder(new Document(800))));
+        Console.WriteLine(holiday.Size()); // 812
+    }
+}

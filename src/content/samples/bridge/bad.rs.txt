@@ -1,0 +1,26 @@
+struct AlarmSms;
+impl AlarmSms {
+    fn send(&self, text: &str) { println!("SMS: ALARM! {text}"); }
+}
+
+struct AlarmEmail;
+impl AlarmEmail {
+    fn send(&self, text: &str) { println!("Email: ALARM! {text}"); }
+}
+
+struct AlarmApp;
+impl AlarmApp {
+    fn send(&self, text: &str) { println!("App: ALARM! {text}"); }
+}
+
+// Her tür ile her kanal için ayrı bir tip gerekiyor
+struct ReminderSms;
+impl ReminderSms {
+    fn send(&self, text: &str) { println!("SMS: Reminder: {text}"); }
+}
+
+struct ReminderEmail;
+impl ReminderEmail {
+    fn send(&self, text: &str) { println!("Email: Reminder: {text}"); }
+}
+// ReminderApp unutulmuş

@@ -1,0 +1,43 @@
+interface IAttachment
+{
+    string Name { get; }
+    void Open();
+}
+
+class ServerFile : IAttachment
+{
+    public string Name { get; }
+
+    public ServerFile(string name)
+    {
+        Name = name;
+        Console.WriteLine($"İndiriliyor: {name}");
+    }
+
+    public void Open() => Console.WriteLine($"Açıldı: {Name}");
+}
+
+// Proxy: aynı arayüz, ama indirmeyi ilk açılışa bırakır
+class LazyFile(string name) : IAttachment
+{
+    private ServerFile? file;
+
+    public string Name => name;
+
+    public void Open()
+    {
+        file ??= new ServerFile(name);
+        file.Open();
+    }
+}
+
+record Mail(List<IAttachment> Files);
+
+class Demo
+{
+    public static void Run()
+    {
+        var mail = new Mail([new LazyFile("plan.pdf"), new LazyFile("film.mp4")]);
+        mail.Files[0].Open();
+    }
+}

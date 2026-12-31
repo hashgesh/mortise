@@ -1,5 +1,6 @@
 import ts from 'typescript';
 import { messages, type Locale, type Messages } from '../i18n';
+import { NoErrorThrown } from '../content/noError';
 import type { Exercise, Files, StructureCheck, TestCase } from '../content/types';
 
 export type Phase = 1 | 2;
@@ -120,7 +121,7 @@ function runTests(files: Files, exercise: Exercise, cases: TestCase[], t: Messag
       run(subject, output);
       return { name, ok: true };
     } catch (e) {
-      return { name, ok: false, detail: message(e) };
+      return { name, ok: false, detail: e instanceof NoErrorThrown ? t.noErrorThrown : message(e) };
     }
   });
   return { tests, usesCore };
@@ -137,7 +138,22 @@ function findNodes<T extends ts.Node>(files: Files, file: string, test: (node: t
   return found;
 }
 
-/** What breaks the rule: names of files, classes or identifiers. Empty if it holds. */
+/** How many `if`s of the same function surround this one, itself included. `else if` stays on the same level. */
+function ifDepth(node: ts.IfStatement): number {
+  let depth = 1;
+  for (let child: ts.Node = node, parent = node.parent; parent && !ts.isFunctionLike(parent); child = parent, parent = parent.parent) {
+    if (ts.isIfStatement(parent) && !(parent.elseStatement === child && ts.isIfStatement(child))) depth++;
+  }
+  return depth;
+}
+
+/** Whether a number is the value of a constant, a class field, an object property, a parameter default or an enum member. */
+function isNamed(number: ts.NumericLiteral): boolean {
+  const { parent } = number;
+  return ts.isVariableDeclaration(parent) || ts.isPropertyDeclaration(parent) || ts.isPropertyAssignment(parent) || ts.isParameter(parent) || ts.isEnumMember(parent);
+}
+
+/** What breaks the rule: names of files, classes, identifiers or numbers. Empty if it holds. */
 function findProblems(check: StructureCheck, exercise: Exercise, files: Files): string[] {
   const { file, className } = exercise.core;
   switch (check.kind) {
@@ -155,6 +171,16 @@ function findProblems(check: StructureCheck, exercise: Exercise, files: Files): 
     case 'mentions': {
       const used = findNodes(files, file, ts.isIdentifier).map((n) => n.text);
       return check.names.filter((name) => used.includes(name));
+    }
+    case 'nested':
+      return Object.keys(files).filter((f) => findNodes(files, f, ts.isIfStatement).some((node) => ifDepth(node) > check.depth));
+    case 'repeated': {
+      const numbers = Object.keys(files).flatMap((f) => findNodes(files, f, ts.isNumericLiteral)).map((n) => n.text);
+      return check.values.filter((value) => numbers.filter((n) => n === value).length > 1);
+    }
+    case 'unnamed': {
+      const bare = findNodes(files, file, ts.isNumericLiteral).filter((n) => !['0', '1'].includes(n.text) && !isNamed(n));
+      return [...new Set(bare.map((n) => n.text))];
     }
     case 'untouched': {
       const given: Files = { ...exercise.files, ...exercise.change.files };

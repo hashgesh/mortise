@@ -1,0 +1,12 @@
+#include <iostream>
+
+// Her kural kendi satırında, hiçbiri diğerinin içinde değil
+int memberDiscount(bool member) { return member ? 20 : 0; }
+int couponDiscount(bool coupon) { return coupon ? 10 : 0; }
+int weekendExtra(bool weekend) { return weekend ? 15 : 0; }
+
+int price(bool member, bool coupon, bool weekend) {
+    return 100 - memberDiscount(member) - couponDiscount(coupon) + weekendExtra(weekend);
+}
+
+void demo() { std::cout << price(true, true, false) << "\n"; } // 70

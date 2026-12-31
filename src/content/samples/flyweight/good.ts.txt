@@ -1,0 +1,23 @@
+function loadImage(name: string) {
+  console.log(`load ${name}`);
+  return new Uint8Array(2_000);
+}
+
+// Flyweight: ortak ve hiç değişmeyen kısım bir kez yüklenir
+class Images {
+  private loaded = new Map<string, Uint8Array>();
+
+  get(name: string) {
+    let image = this.loaded.get(name);
+    if (!image) this.loaded.set(name, (image = loadImage(name)));
+    return image;
+  }
+}
+
+// Mesaja özel olan yalnızca gönderen
+class Sticker {
+  constructor(readonly image: Uint8Array, readonly sender: string) {}
+}
+
+const images = new Images();
+const chat = Array.from({ length: 1000 }, () => new Sticker(images.get('cat'), 'Ada')); // 1 resim

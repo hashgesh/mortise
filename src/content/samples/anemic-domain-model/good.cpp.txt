@@ -1,0 +1,25 @@
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+// Veri ve kuralı bir arada: dolu derse kimse kişi ekleyemez
+class YogaClass {
+    std::size_t capacity;
+    std::vector<std::string> people;
+
+public:
+    explicit YogaClass(std::size_t c) : capacity(c) {}
+
+    void book(const std::string& name) {
+        if (people.size() >= capacity) throw std::logic_error("Class is full");
+        people.push_back(name);
+    }
+};
+
+struct PhoneBooking {
+    void book(YogaClass& yoga, const std::string& name) { yoga.book(name); }
+};
+
+struct WebBooking {
+    void book(YogaClass& yoga, const std::string& name) { yoga.book(name); }
+};

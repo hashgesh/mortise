@@ -1,0 +1,17 @@
+interface Item {
+  size(): number;
+}
+
+class Document implements Item {
+  constructor(private mb: number) {}
+  size() { return this.mb; }
+}
+
+// Klasör de bir Item: içindekilere sorar, türlerine bakmaz
+class Folder implements Item {
+  constructor(private items: Item[]) {}
+  size() { return this.items.reduce((total, item) => total + item.size(), 0); }
+}
+
+const holiday = new Folder([new Document(12), new Folder([new Folder([new Document(800)])])]);
+console.log(holiday.size()); // 812

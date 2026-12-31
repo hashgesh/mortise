@@ -1,0 +1,25 @@
+class Oven { public bool On { get; set; } }
+
+class Washer { public bool On { get; set; } }
+
+// Su ısıtıcısı diğer cihazları tek tek tanıyor, sonradan gelen Washer unutulmuş
+class Kettle(Oven oven)
+{
+    public bool On { get; private set; }
+
+    public void Start()
+    {
+        if (!oven.On) On = true;
+    }
+}
+
+class Demo
+{
+    public static void Run()
+    {
+        var washer = new Washer();
+        var kettle = new Kettle(new Oven());
+        washer.On = true; // 2200 W
+        kettle.Start(); // 2000 W daha: 3500 W sınırı aşıldı, sigorta attı
+    }
+}

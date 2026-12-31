@@ -1,0 +1,20 @@
+// Kullanıcı gizlice alınmıyor, sohbete baştan veriliyor
+struct Chat {
+    user: String,
+}
+
+impl Chat {
+    fn new(user: &str) -> Self { Self { user: user.into() } }
+
+    fn send<'a>(&'a self, text: &'a str) -> impl Fn() + 'a {
+        move || println!("{}: {text}", self.user)
+    }
+}
+
+fn demo() {
+    let ada = Chat::new("Ada");
+    let uploaded = ada.send("I quit!");
+    let deniz = Chat::new("Deniz");
+    uploaded(); // Ada: I quit!
+    deniz.send("Hi")(); // Deniz: Hi
+}

@@ -1,0 +1,16 @@
+function price(member: boolean, coupon: boolean, weekend: boolean) {
+  let total = 100;
+  if (coupon) {
+    if (!weekend) {
+      total -= 10;
+    } else {
+      if (!member) total -= 10;
+    }
+  } else {
+    if (member) total -= 20; // Kuponu olan üye buraya hiç gelmiyor
+  }
+  if (weekend) total += 15;
+  return total;
+}
+
+console.log(price(true, true, false)); // 90, doğrusu 70

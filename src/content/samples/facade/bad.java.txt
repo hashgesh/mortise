@@ -1,0 +1,27 @@
+class Bill { void close(int room) { System.out.println("Hesap kapandı: " + room); } }
+class Keys { void disable(int room) { System.out.println("Kart kapandı: " + room); } }
+class Cleaning { void request(int room) { System.out.println("Temizlik istendi: " + room); } }
+
+// Adımlar her ekranda tekrar ediyor
+class Reception {
+    private final Bill bill = new Bill();
+    private final Keys keys = new Keys();
+    private final Cleaning cleaning = new Cleaning();
+
+    void checkOut(int room) {
+        bill.close(room);
+        keys.disable(room);
+        cleaning.request(room);
+    }
+}
+
+class MobileApp {
+    private final Bill bill = new Bill();
+    private final Cleaning cleaning = new Cleaning();
+
+    void checkOut(int room) {
+        bill.close(room);
+        // Anahtar kartını kapatmak burada unutulmuş
+        cleaning.request(room);
+    }
+}

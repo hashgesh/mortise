@@ -1,0 +1,32 @@
+// Mediator: cihazların ortak kuralı yalnızca burada
+class Panel(int limit)
+{
+    private readonly HashSet<Device> running = [];
+
+    public bool Request(Device device)
+    {
+        if (running.Sum(d => d.Watts) + device.Watts > limit) return false;
+        return running.Add(device);
+    }
+
+    public void Release(Device device) => running.Remove(device);
+}
+
+// Cihaz diğerlerini değil, yalnızca panoyu tanıyor
+class Device(string name, int watts, Panel panel)
+{
+    public int Watts => watts;
+
+    public void Start() => Console.WriteLine($"{name} {(panel.Request(this) ? "on" : "waiting")}");
+    public void Stop() => panel.Release(this);
+}
+
+class Demo
+{
+    public static void Run()
+    {
+        var panel = new Panel(3500);
+        new Device("Washer", 2200, panel).Start(); // on
+        new Device("Kettle", 2000, panel).Start(); // waiting
+    }
+}

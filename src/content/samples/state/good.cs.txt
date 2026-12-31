@@ -1,0 +1,37 @@
+// State: her durum, kendisinde neyin mümkün olduğunu bilir
+interface IState
+{
+    IState Ship();
+    IState Cancel();
+}
+
+class Paid : IState
+{
+    public IState Ship() => new Shipped();
+    public IState Cancel()
+    {
+        Console.WriteLine("Refund 900");
+        return new Cancelled();
+    }
+}
+
+class Shipped : IState
+{
+    public IState Ship() => throw new InvalidOperationException("Already shipped");
+    public IState Cancel() => throw new InvalidOperationException("On its way, return it instead");
+}
+
+class Cancelled : IState
+{
+    public IState Ship() => throw new InvalidOperationException("Order is cancelled");
+    public IState Cancel() => throw new InvalidOperationException("Already cancelled");
+}
+
+// Sipariş aynı anda yalnızca tek bir durumda olabilir
+class Order
+{
+    private IState state = new Paid();
+
+    public void Ship() => state = state.Ship();
+    public void Cancel() => state = state.Cancel();
+}

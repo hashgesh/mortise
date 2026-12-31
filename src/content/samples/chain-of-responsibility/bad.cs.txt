@@ -1,0 +1,13 @@
+static class Expenses
+{
+    // Sınırlar ve sıraları tek fonksiyonda, araya giren yanlış sıra fark edilmiyor
+    public static string Approve(int amount)
+    {
+        if (amount <= 1_000) return "team lead";
+        if (amount > 1_000) return "manager";
+        if (amount > 20_000) return "director"; // Buraya hiç gelinmez
+        return "nobody";
+    }
+
+    public static void Demo() => Console.WriteLine(Approve(50_000)); // manager
+}

@@ -1,0 +1,31 @@
+// Rust'ta durumlar ayrı tipler olabilir: yanlış adım derlenmez bile
+struct Paid;
+struct Shipped;
+struct Cancelled;
+
+struct Order<State> {
+    number: u32,
+    state: State,
+}
+
+impl Order<Paid> {
+    fn new(number: u32) -> Self { Self { number, state: Paid } }
+
+    // self alındığı için eski durum bir daha kullanılamaz
+    fn ship(self) -> Order<Shipped> { Order { number: self.number, state: Shipped } }
+
+    fn cancel(self) -> Order<Cancelled> {
+        println!("Refund 900");
+        Order { number: self.number, state: Cancelled }
+    }
+}
+
+impl Order<Shipped> {
+    fn start_return(&self) { println!("Return label for {}", self.number); }
+}
+
+fn demo() {
+    let order = Order::new(42).ship();
+    // order.cancel(); derlenmez: Order<Shipped> için cancel yok
+    order.start_return();
+}

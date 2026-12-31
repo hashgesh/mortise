@@ -1,0 +1,11 @@
+// Yalnızca bugün kullanılan kod. Eskisi git geçmişinde duruyor
+const coupons = [
+  { code: 'WELCOME', rate: 0.9, until: '2030-12-31' },
+];
+
+function total(price: number, code: string, today: string) {
+  const coupon = coupons.find((c) => c.code === code && today <= c.until);
+  return coupon ? price * coupon.rate : price;
+}
+
+console.log(total(1000, 'PARTY19', '2026-06-01')); // 1000

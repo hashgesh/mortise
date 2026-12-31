@@ -1,0 +1,31 @@
+use std::collections::HashMap;
+use std::rc::Rc;
+
+fn load(name: &str) -> Rc<[u8]> {
+    println!("load {name}");
+    vec![0; 2_000].into()
+}
+
+// Flyweight: ortak ve hiç değişmeyen kısım bir kez yüklenir
+#[derive(Default)]
+struct Images {
+    loaded: HashMap<String, Rc<[u8]>>,
+}
+
+impl Images {
+    // Rc::clone resmi kopyalamaz, yalnızca bir sahip daha ekler
+    fn get(&mut self, name: &str) -> Rc<[u8]> {
+        Rc::clone(self.loaded.entry(name.into()).or_insert_with(|| load(name)))
+    }
+}
+
+// Mesaja özel olan yalnızca gönderen
+struct Sticker {
+    image: Rc<[u8]>,
+    sender: String,
+}
+
+fn demo() -> Vec<Sticker> {
+    let mut images = Images::default();
+    (0..1000).map(|_| Sticker { image: images.get("cat"), sender: "Ada".into() }).collect() // 1 resim
+}

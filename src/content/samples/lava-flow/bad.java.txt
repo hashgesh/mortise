@@ -1,0 +1,16 @@
+class Cart {
+    static double total(double price, String coupon) {
+        // 2019'dan kalma. Ne işe yaradığını bilmiyoruz, dokunmayın!
+        if (coupon.equals("PARTY19")) return price * 0.5;
+
+        // Eski hesap, belki lazım olur
+        // return price - price * campaignRate(coupon);
+
+        if (coupon.equals("WELCOME")) return price * 0.9;
+        return price;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(total(1000, "PARTY19")); // 500, kampanya yıllar önce bitti
+    }
+}

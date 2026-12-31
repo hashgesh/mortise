@@ -1,0 +1,12 @@
+from datetime import date
+
+# Yalnızca bugün kullanılan kod. Eskisi git geçmişinde duruyor
+COUPONS = {"WELCOME": (0.9, date(2030, 12, 31))}
+
+
+def total(price: float, code: str, today: date) -> float:
+    rate, until = COUPONS.get(code, (1, date.max))
+    return price * rate if today <= until else price
+
+
+print(total(1000, "PARTY19", date(2026, 6, 1)))  # 1000

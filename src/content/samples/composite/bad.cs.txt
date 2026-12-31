@@ -1,0 +1,29 @@
+class Item { }
+class Document(int mb) : Item { public int Mb => mb; }
+class Folder(params Item[] items) : Item { public Item[] Items => items; }
+
+static class Storage
+{
+    // Dosya mı, klasör mü? Kullanan her kod bunu soruyor
+    public static int Size(Folder folder)
+    {
+        int total = 0;
+        foreach (var item in folder.Items)
+        {
+            if (item is Document document) total += document.Mb;
+            else if (item is Folder child)
+            {
+                // Daha derindeki klasörler unutulmuş
+                foreach (var inner in child.Items)
+                    if (inner is Document deep) total += deep.Mb;
+            }
+        }
+        return total;
+    }
+
+    public static void Demo()
+    {
+        var holiday = new Folder(new Document(12), new Folder(new Folder(new Document(800))));
+        Console.WriteLine(Size(holiday)); // 12
+    }
+}
