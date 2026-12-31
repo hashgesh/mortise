@@ -1,0 +1,18 @@
+from collections.abc import Callable
+
+
+# Her yerden erişilen tek "şu anki kullanıcı"
+class Session:
+    user = ""
+
+
+class Chat:
+    def send(self, text: str) -> Callable[[], None]:
+        # Yükleme bitince çalışır, bu sırada başkası giriş yapabilir
+        return lambda: print(f"{Session.user}: {text}")
+
+
+Session.user = "Ada"
+uploaded = Chat().send("I quit!")
+Session.user = "Deniz"  # Aynı bilgisayarda Deniz giriş yaptı
+uploaded()  # Deniz: I quit!

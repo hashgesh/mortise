@@ -1,0 +1,15 @@
+// Kullanıcı gizlice alınmıyor, sohbete baştan veriliyor
+record Chat(String user) {
+    Runnable send(String text) {
+        return () -> System.out.println(user + ": " + text);
+    }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Runnable uploaded = new Chat("Ada").send("I quit!");
+        Chat other = new Chat("Deniz");
+        uploaded.run(); // Ada: I quit!
+        other.send("Hi").run(); // Deniz: Hi
+    }
+}

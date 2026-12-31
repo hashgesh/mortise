@@ -1,0 +1,9 @@
+class Order {
+    // İki sayı eskiden aynıydı ama anlamları hep farklıydı
+    private static final int RETURN_DAYS = 30;
+    private static final int DELIVERY_DAYS = 14;
+
+    static boolean canReturn(int days) { return days <= RETURN_DAYS; }
+
+    static String deliveryText() { return "Arrives within " + DELIVERY_DAYS + " days"; }
+}

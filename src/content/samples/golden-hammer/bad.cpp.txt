@@ -1,0 +1,11 @@
+#include <iostream>
+#include <regex>
+#include <string>
+
+// Ekip her işi regex ile çözüyor: yazının biçimine bakıyor, takvime değil
+bool isDate(const std::string& text) {
+    static const std::regex pattern(R"((0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])\.\d{4})");
+    return std::regex_match(text, pattern);
+}
+
+void demo() { std::cout << isDate("31.02.2026") << "\n"; } // 1, ama 31 Şubat yok

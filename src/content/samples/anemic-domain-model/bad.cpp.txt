@@ -1,0 +1,21 @@
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+// Yalnızca veri: kendi kuralını bilmiyor
+struct YogaClass {
+    std::size_t capacity = 10;
+    std::vector<std::string> people;
+};
+
+struct PhoneBooking {
+    void book(YogaClass& yoga, const std::string& name) {
+        if (yoga.people.size() >= yoga.capacity) throw std::logic_error("Class is full");
+        yoga.people.push_back(name);
+    }
+};
+
+struct WebBooking {
+    // Kural burada tekrar yazılmalıydı, unutulmuş
+    void book(YogaClass& yoga, const std::string& name) { yoga.people.push_back(name); }
+};

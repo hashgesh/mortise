@@ -1,0 +1,13 @@
+// Kural tek yerde, iki sayfa da ona soruyor
+const freeFrom = 750;
+const shipping = (total: number) => (total >= freeFrom ? 0 : 40);
+
+class CartPage {
+  show(total: number) { return `Shipping: ${shipping(total)}`; }
+}
+
+class PaymentPage {
+  charge(total: number) { return total + shipping(total); }
+}
+
+console.log(new CartPage().show(600), new PaymentPage().charge(600)); // Shipping: 40 640

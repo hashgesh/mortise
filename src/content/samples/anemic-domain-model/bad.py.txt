@@ -1,0 +1,21 @@
+from dataclasses import dataclass, field
+
+
+# Yalnızca veri: kendi kuralını bilmiyor
+@dataclass
+class YogaClass:
+    capacity: int = 10
+    people: list[str] = field(default_factory=list)
+
+
+class PhoneBooking:
+    def book(self, yoga: YogaClass, name: str) -> None:
+        if len(yoga.people) >= yoga.capacity:
+            raise ValueError("Class is full")
+        yoga.people.append(name)
+
+
+class WebBooking:
+    # Kural burada tekrar yazılmalıydı, unutulmuş
+    def book(self, yoga: YogaClass, name: str) -> None:
+        yoga.people.append(name)

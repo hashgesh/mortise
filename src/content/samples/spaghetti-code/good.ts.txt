@@ -1,0 +1,10 @@
+// Her kural kendi satırında, hiçbiri diğerinin içinde değil
+const memberDiscount = (member: boolean) => (member ? 20 : 0);
+const couponDiscount = (coupon: boolean) => (coupon ? 10 : 0);
+const weekendExtra = (weekend: boolean) => (weekend ? 15 : 0);
+
+function price(member: boolean, coupon: boolean, weekend: boolean) {
+  return 100 - memberDiscount(member) - couponDiscount(coupon) + weekendExtra(weekend);
+}
+
+console.log(price(true, true, false)); // 70

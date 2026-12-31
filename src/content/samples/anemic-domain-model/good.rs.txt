@@ -1,0 +1,25 @@
+mod studio {
+    // Veri ve kuralı bir arada: dolu derse kimse kişi ekleyemez
+    pub struct YogaClass {
+        capacity: usize,
+        people: Vec<String>,
+    }
+
+    impl YogaClass {
+        pub fn new(capacity: usize) -> Self { Self { capacity, people: vec![] } }
+
+        pub fn book(&mut self, name: &str) -> Result<(), String> {
+            if self.people.len() >= self.capacity {
+                return Err("Class is full".into());
+            }
+            self.people.push(name.into());
+            Ok(())
+        }
+    }
+}
+
+use studio::YogaClass;
+
+fn book_by_phone(yoga: &mut YogaClass, name: &str) -> Result<(), String> { yoga.book(name) }
+
+fn book_on_web(yoga: &mut YogaClass, name: &str) -> Result<(), String> { yoga.book(name) }

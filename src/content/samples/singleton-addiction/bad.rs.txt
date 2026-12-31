@@ -1,0 +1,18 @@
+use std::sync::Mutex;
+
+// Her yerden erişilen tek "şu anki kullanıcı". Rust bunu Mutex istemeden yazdırmaz
+static CURRENT_USER: Mutex<String> = Mutex::new(String::new());
+
+fn log_in(user: &str) { *CURRENT_USER.lock().unwrap() = user.into(); }
+
+fn send(text: &str) -> impl Fn() + '_ {
+    // Yükleme bitince çalışır, bu sırada başkası giriş yapabilir
+    move || println!("{}: {text}", CURRENT_USER.lock().unwrap())
+}
+
+fn demo() {
+    log_in("Ada");
+    let uploaded = send("I quit!");
+    log_in("Deniz"); // Aynı bilgisayarda Deniz giriş yaptı
+    uploaded(); // Deniz: I quit!
+}

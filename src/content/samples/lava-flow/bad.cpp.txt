@@ -1,0 +1,15 @@
+#include <iostream>
+#include <string>
+
+double total(double price, const std::string& coupon) {
+    // 2019'dan kalma. Ne işe yaradığını bilmiyoruz, dokunmayın!
+    if (coupon == "PARTY19") return price * 0.5;
+
+    // Eski hesap, belki lazım olur
+    // return price - price * campaignRate(coupon);
+
+    if (coupon == "WELCOME") return price * 0.9;
+    return price;
+}
+
+void demo() { std::cout << total(1000, "PARTY19") << "\n"; } // 500, kampanya yıllar önce bitti

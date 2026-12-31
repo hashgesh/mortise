@@ -1,0 +1,16 @@
+// Kullanıcı gizlice alınmıyor, sohbete baştan veriliyor
+class Chat {
+  constructor(private user: string) {}
+
+  async send(text: string) {
+    await upload(text);
+    console.log(`${this.user}: ${text}`);
+  }
+}
+
+const upload = async (_text: string) => {};
+
+const sending = new Chat('Ada').send('I quit!');
+const other = new Chat('Deniz');
+await sending; // Ada: I quit!
+await other.send('Hi'); // Deniz: Hi

@@ -1,0 +1,8 @@
+struct CartPage {
+    int shipping(int total) const { return total >= 750 ? 0 : 40; }
+};
+
+struct PaymentPage {
+    // Kopyalanmış: sınır 750'ye çıktı ama burası 500'de kaldı
+    int shipping(int total) const { return total >= 500 ? 0 : 40; }
+};

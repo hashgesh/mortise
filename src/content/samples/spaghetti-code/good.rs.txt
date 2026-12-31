@@ -1,0 +1,12 @@
+// Her kural kendi satırında, hiçbiri diğerinin içinde değil
+fn member_discount(member: bool) -> i32 { if member { 20 } else { 0 } }
+fn coupon_discount(coupon: bool) -> i32 { if coupon { 10 } else { 0 } }
+fn weekend_extra(weekend: bool) -> i32 { if weekend { 15 } else { 0 } }
+
+fn price(member: bool, coupon: bool, weekend: bool) -> i32 {
+    100 - member_discount(member) - coupon_discount(coupon) + weekend_extra(weekend)
+}
+
+fn demo() {
+    println!("{}", price(true, true, false)); // 70
+}

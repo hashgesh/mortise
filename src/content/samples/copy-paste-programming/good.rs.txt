@@ -1,0 +1,14 @@
+const FREE_FROM: u32 = 750;
+
+// Kural tek yerde, iki sayfa da ona soruyor
+fn shipping(total: u32) -> u32 { if total >= FREE_FROM { 0 } else { 40 } }
+
+struct CartPage;
+impl CartPage {
+    fn show(&self, total: u32) -> String { format!("Shipping: {}", shipping(total)) }
+}
+
+struct PaymentPage;
+impl PaymentPage {
+    fn charge(&self, total: u32) -> u32 { total + shipping(total) }
+}

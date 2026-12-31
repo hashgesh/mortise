@@ -1,0 +1,11 @@
+package calendar
+
+import "time"
+
+// Takvimi bilen araç zaten dilde var
+func IsDate(text string) bool {
+	_, err := time.Parse("02.01.2006", text)
+	return err == nil
+}
+
+var accepted = IsDate("31.02.2026") // false

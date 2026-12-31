@@ -1,0 +1,20 @@
+import java.util.ArrayList;
+import java.util.List;
+
+// Yalnızca veri: kendi kuralını bilmiyor
+class YogaClass {
+    int capacity = 10;
+    List<String> people = new ArrayList<>();
+}
+
+class PhoneBooking {
+    void book(YogaClass yoga, String name) {
+        if (yoga.people.size() >= yoga.capacity) throw new IllegalStateException("Class is full");
+        yoga.people.add(name);
+    }
+}
+
+class WebBooking {
+    // Kural burada tekrar yazılmalıydı, unutulmuş
+    void book(YogaClass yoga, String name) { yoga.people.add(name); }
+}

@@ -1,0 +1,10 @@
+using System.Globalization;
+
+static class Calendar
+{
+    // Takvimi bilen araç zaten dilde var
+    public static bool IsDate(string text) =>
+        DateOnly.TryParseExact(text, "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
+
+    public static void Demo() => Console.WriteLine(IsDate("31.02.2026")); // False
+}

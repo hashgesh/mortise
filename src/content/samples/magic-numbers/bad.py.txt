@@ -1,0 +1,10 @@
+# İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı
+def can_return(days: int) -> bool:
+    return days <= 30
+
+
+def delivery_text() -> str:
+    return f"Arrives within {30} days"  # Bu 14 iade değil, teslimat süresiydi
+
+
+print(can_return(20), delivery_text())  # True Arrives within 30 days

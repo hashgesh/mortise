@@ -1,0 +1,9 @@
+#include <string>
+
+// İki sayı eskiden aynıydı ama anlamları hep farklıydı
+constexpr int returnDays = 30;
+constexpr int deliveryDays = 14;
+
+bool canReturn(int days) { return days <= returnDays; }
+
+std::string deliveryText() { return "Arrives within " + std::to_string(deliveryDays) + " days"; }

@@ -1,0 +1,8 @@
+// Takvimi bilen araç Date. Olmayan gün başka bir güne kayar, biz de bunu yakalarız
+function isDate(text: string) {
+  const [day, month, year] = text.split('.').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCDate() === day && date.getUTCMonth() === month - 1;
+}
+
+console.log(isDate('31.02.2026')); // false

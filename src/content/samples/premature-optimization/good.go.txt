@@ -1,0 +1,21 @@
+package bank
+
+type Account struct{ entries []int }
+
+func (a *Account) Add(amount int) { a.entries = append(a.entries, amount) }
+
+// Sade ve doğru. Yavaş olduğu ölçülürse o zaman hızlandırılır
+func (a *Account) Balance() (sum int) {
+	for _, entry := range a.entries {
+		sum += entry
+	}
+	return sum
+}
+
+func Demo() int {
+	account := &Account{}
+	account.Add(1000)
+	account.Balance()
+	account.Add(500)
+	return account.Balance() // 1500
+}

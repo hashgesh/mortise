@@ -1,0 +1,10 @@
+package calendar
+
+import "regexp"
+
+var pattern = regexp.MustCompile(`^(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])\.\d{4}$`)
+
+// Ekip her işi regex ile çözüyor: yazının biçimine bakıyor, takvime değil
+func IsDate(text string) bool { return pattern.MatchString(text) }
+
+var accepted = IsDate("31.02.2026") // true, ama 31 Şubat yok

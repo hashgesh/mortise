@@ -606,3 +606,174 @@ export const interpreter: Lesson = {
   ],
   further: [{ label: 'Refactoring Guru: tüm katalog (Interpreter’ı anlatmıyor)', url: 'https://refactoring.guru/design-patterns/catalog' }],
 };
+
+export const spaghettiCode: Lesson = {
+  problem: 'Sinema bileti 100 lira. Üyeye 20, kuponu olana 10 lira indirim var. Hem üye hem kuponlu müşteri 70 lira ödemeliydi, 90 ödedi. Üyelik indirimi, “kupon yoksa” dalının içinde kalmıştı ve bunu iç içe altı koşulun arasında kimse görmedi.',
+  idea: [
+    'Adı, birbirine dolanmış makarnadan gelir: bir ucu çekersin, nereden çıkacağını bilemezsin. Bir günde olmaz, her istekte araya bir if daha eklenerek oluşur.',
+    'Asıl sorun, birbirinden bağımsız kuralların iç içe girmesidir. Üyelik indirimi kupona bağlı değildi ama kodda onun altına yazılmıştı.',
+    'Çözmek için önce bugünkü davranışı testlerle sabitle. Sonra her kuralı adıyla ayrı bir fonksiyona çıkar. İstenmeyen durumları en başta eleyip çıkmak da iç içe koşulları azaltır.',
+  ],
+  bad: 'Üç bağımsız kural iç içe girmiş. Kuponu olan üye, üyelik satırına hiç ulaşmıyor.',
+  good: 'Her kural kendi fonksiyonunda. Toplam tek satırda okunuyor.',
+  avoidWhen: [
+    'Uzun ama düz bir fonksiyon spagetti değildir. Yukarıdan aşağı okunuyorsa bölmek zorunda değilsin.',
+    'Bir kere çalışıp atılacak bir betik için düzenlemeye vakit harcama.',
+  ],
+  quiz: [
+    { question: 'Spagetti kodun en belirgin işareti nedir?', options: ['Dosyada çok yorum olması', 'Bağımsız kuralların birbirinin içine yazılması', 'Fonksiyonun beş satırdan uzun olması'], answer: 1, why: 'Bir kuralı anlamak için diğerlerini de izlemek gerekiyorsa kod dolanmıştır.' },
+    { question: 'Böyle bir fonksiyonu düzeltmeye nereden başlarsın?', options: ['Bugünkü davranışı testlerle sabitlemekten', 'Hepsini silip baştan yazmaktan', 'Değişken adlarını kısaltmaktan'], answer: 0, why: 'Test yoksa düzeltirken neyi bozduğunu göremezsin.' },
+    { question: 'Kuralları ayrı fonksiyonlara çıkarmanın kazancı nedir?', options: ['Program her zaman hızlanır', 'Kod satırı kesinlikle azalır', 'Her kural tek başına okunur ve test edilir'], answer: 2, why: 'Üyelik indirimini kuponu düşünmeden deneyebilirsin.' },
+  ],
+  further: [
+    { label: 'Refactoring Guru: Long Method', url: 'https://refactoring.guru/smells/long-method' },
+    { label: 'Refactoring Guru: Replace Nested Conditional with Guard Clauses', url: 'https://refactoring.guru/replace-nested-conditional-with-guard-clauses' },
+  ],
+};
+
+export const goldenHammer: Lesson = {
+  problem: 'Ekip metin kontrollerini regex ile yapmayı çok iyi biliyordu. Randevu tarihini de regex ile kontrol etti. Regex yazının biçimine bakar, takvimi bilmez. 31.02.2026 biçim olarak doğruydu ve randevu olmayan bir güne kaydedildi.',
+  idea: [
+    'Elinde tek alet çekiçse her şey çivi gibi görünür. İyi bildiğin araç her sorunun aracı değildir.',
+    'Bu tuzağa genellikle başarılı bir işten sonra düşülür: aynı veritabanı, aynı framework, aynı pattern her yere uygulanır. Bu uygulamadaki pattern’ler de buna dâhil.',
+    'Araca değil soruna bak. “Bu işi zaten bilen bir şey var mı?” diye sor. Tarihi, dilin kendi tarih türü bilir.',
+  ],
+  bad: 'Tarih, yazı gibi kontrol ediliyor. Biçim doğru olduğu için 31 Şubat geçiyor.',
+  good: 'Tarihi, takvimi bilen kod kontrol ediyor. Olmayan gün reddediliyor.',
+  avoidWhen: [
+    'Bildiğin araç işi gerçekten çözüyorsa. Yalnızca yenisini denemek için değiştirmek de ayrı bir tuzaktır.',
+    'Farkın önemi yoksa. Küçük bir iç araçta ekibin bildiği yol yeterli olabilir.',
+  ],
+  quiz: [
+    { question: 'Regex burada neden yetmedi?', options: ['Yavaş olduğu için', 'Yanlış yazıldığı için', 'Biçimi kontrol eder, takvimi bilmez'], answer: 2, why: 'Hangi ayın kaç gün olduğunu bilmek yazı biçimiyle ilgili değildir.' },
+    { question: 'Hangisi golden hammer’dır?', options: ['Üç satırlık bir hesap için Factory, Strategy ve Observer kurmak', 'Listeyi sıralamak için dilin sıralama fonksiyonunu kullanmak', 'Tarih için tarih kütüphanesi kullanmak'], answer: 0, why: 'Yeni öğrenilen pattern’ler de çekice dönüşebilir. Önce sorun, sonra pattern.' },
+    { question: 'Bu tuzaktan nasıl korunursun?', options: ['Her projede yeni bir dil kullanarak', 'Aracı seçmeden önce sorunu ve en az bir başka seçeneği yazarak', 'Hiç hazır araç kullanmayarak'], answer: 1, why: 'İkinci bir seçenek yazmak, alışkanlıkla değil karşılaştırarak seçmeni sağlar.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Criticism of Patterns', url: 'https://refactoring.guru/design-patterns/criticism' }],
+};
+
+export const lavaFlow: Lesson = {
+  problem: 'Kodda “2019’dan kalma, dokunmayın” diyen bir satır vardı. Ne işe yaradığını bilen kalmamıştı, silmeye kimse cesaret edemedi. Bir müşteri internette eski PARTY19 kuponunu buldu ve yıllar önce biten kampanyadan yarı fiyata alışveriş yaptı.',
+  idea: [
+    'Lav akarken sıcaktır, sonra donup taş olur. Aceleyle yazılan deneme kodu da projede donup kalır. Zamanla kimse neden orada olduğunu bilmez.',
+    'Ölü kod zararsız görünür ama okunur, derlenir, taşınır ve bazen buradaki gibi hâlâ çalışır.',
+    'Silmek geri dönülmez değildir, eski hâli git’te durur. Emin değilsen önce kullanılıp kullanılmadığını ölç, sonra küçük bir PR ile kaldır.',
+  ],
+  bad: 'Eski kampanya kodu korkudan silinmemiş. Kupon hâlâ geçiyor.',
+  good: 'Yalnızca bugünkü kuponlar var ve her birinin bitiş tarihi belli. Eskisi git geçmişinde.',
+  avoidWhen: [
+    'Garip görünen kod her zaman ölü değildir. Yılda bir çalışan bir rapor da olabilir, önce ölç.',
+    'Neden orada olduğunu açıklayan bir yorumu veya testi varsa. O kod donmuş değil, belgelenmiştir.',
+  ],
+  quiz: [
+    { question: 'Yoruma alınmış eski kodu ne yaparsın?', options: ['Silerim, gerekirse git’ten bulurum', 'Lazım olur diye bırakırım', 'Başka bir dosyaya taşırım'], answer: 0, why: 'Yorumdaki kod test edilmez ve hızla eskir. Geçmişi saklamak git’in işidir.' },
+    { question: 'Kullanılıp kullanılmadığından emin olmadığın bir fonksiyon buldun. İlk adım?', options: ['Hemen silmek', 'Üstüne “dokunmayın” yazmak', 'Kimin çağırdığını aramak ve gerekirse kayıt tutup izlemek'], answer: 2, why: 'Karar bilgiyle verilir. “Dokunmayın” notu lavı bir kat daha kalınlaştırır.' },
+    { question: 'Yeni bir kampanya kodunun lava dönüşmesini ne önler?', options: ['Uzun bir isim', 'Bitiş tarihi koymak ve o gün silmek', 'Ayrı bir sınıfa yazmak'], answer: 1, why: 'Geçici kodun ne zaman gideceği baştan belli olursa unutulmaz.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Dead Code', url: 'https://refactoring.guru/smells/dead-code' }],
+};
+
+export const copyPasteProgramming: Lesson = {
+  problem: 'Ücretsiz kargo sınırı 500 liraydı ve hesap iki sayfaya kopyalanmıştı. Sınır 750’ye çıktı, yalnızca sepet sayfası değişti. 600 liralık alışverişte sepet “kargo 40 lira” dedi, ödeme sayfası kargo almadı.',
+  idea: [
+    'Kopyalamak o an hızlıdır. Bedeli ilk değişiklikte ödenir: bütün kopyaları bulman gerekir ve hiçbiri diğerlerinin varlığını söylemez.',
+    'Kopyalanan asıl şey satırlar değil, bilgidir. “Kargo kaç liradan sonra ücretsiz?” sorusunun tek bir cevabı ve tek bir yeri olmalı.',
+    'Birbirine benzeyen her kod tekrar değildir. İki satır bugün aynı ama farklı nedenlerle değişiyorsa birleştirmek onları birbirine kilitler.',
+  ],
+  bad: 'Aynı kural iki sayfada yazılı. Biri değişti, diğeri eski sınırda kaldı.',
+  good: 'Kural tek fonksiyonda. Sınır değişince iki sayfa da aynı anda değişiyor.',
+  avoidWhen: [
+    'İki kod yalnızca tesadüfen benziyorsa. Farklı kişilerin isteğiyle değişen kuralları ayrı tut.',
+    'Ortak yapının ne olacağı henüz belli değilse. Üçüncü tekrarı beklemek çoğu zaman daha iyi bir çözüm gösterir.',
+  ],
+  quiz: [
+    { question: 'Kopyalanan kodun asıl bedeli ne zaman ortaya çıkar?', options: ['Kural değiştiğinde', 'Kod yazılırken', 'Program açılırken'], answer: 0, why: 'Bir kopya unutulur ve uygulamanın iki yeri farklı cevap verir.' },
+    { question: 'Hangisini birleştirmemelisin?', options: ['Aynı kargo kuralının iki kopyasını', 'Aynı KDV hesabının üç kopyasını', 'Bugün ikisi de 18 olan yaş sınırı ve ekran boşluğunu'], answer: 2, why: 'Sayılar aynı ama anlamları farklı. Birini değiştirmek diğerini bozar.' },
+    { question: 'Kopyaları birleştirmeden önce ne yaparsın?', options: ['Hepsini silerim', 'Aralarında fark var mı diye karşılaştırırım', 'Yalnızca en uzununu bırakırım'], answer: 1, why: 'Kopyalar zamanla ayrışır. Küçük bir fark bilerek yapılmış veya bir hata olabilir.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Duplicate Code', url: 'https://refactoring.guru/smells/duplicate-code' }],
+};
+
+export const singletonAddiction: Lesson = {
+  problem: 'Uygulamada her yerden erişilen tek bir “şu anki kullanıcı” vardı. Ada iş grubuna bir mesaj yazdı. Mesaj yüklenirken aynı bilgisayarda Deniz giriş yaptı. Mesaj, gönderildiği andaki kullanıcıya baktı ve Deniz’in adıyla gitti.',
+  idea: [
+    'Singleton’a her yerden ulaşılır, bu yüzden parametre geçirmekten kolay gelir. Biri yetmez, ikincisi, onuncusu eklenir.',
+    'Zararı gizli bağımlılıktır. send(text) imzasına bakınca kullanıcıya bağlı olduğunu göremezsin. Değeri de başka herhangi bir yer değiştirebilir.',
+    'Çözüm sıradandır: ihtiyacın olanı constructor’dan veya parametreden al. Nesneyi programın başında bir kez oluşturup vermek, tek olmasını da sağlar.',
+  ],
+  bad: 'Mesaj, kullanıcıyı gizlice ortak bir yerden okuyor. O arada kullanıcı değişince yanlış isimle gidiyor.',
+  good: 'Sohbet kime ait olduğunu baştan biliyor. Başkasının giriş yapması onu etkilemiyor.',
+  avoidWhen: [
+    'Gerçekten değişmeyen bir değer her yerden okunabilir. Pi sayısını parametre olarak taşımak gereksizdir.',
+    'Kayıt tutma gibi programın sonucunu etkilemeyen işlerde ortak bir nesne çoğu ekipte kabul görür.',
+  ],
+  quiz: [
+    { question: 'Her yerden erişilen değişken bir nesnenin en büyük zararı nedir?', options: ['Bellekte yer kaplaması', 'Fonksiyonun neye bağlı olduğunun görünmemesi', 'Adının uzun olması'], answer: 1, why: 'İmzada görünmeyen bağımlılık, okuyan için sürpriz, test eden için engeldir.' },
+    { question: 'Mesaj hatasını en sağlam hangisi çözer?', options: ['Göndermeden önce biraz beklemek', 'Session’a ikinci bir alan eklemek', 'Kullanıcıyı Chat’e baştan vermek'], answer: 2, why: 'Mesajın sahibi oluştuğu anda bellidir. Sonradan ortak bir yere bakmaya gerek kalmaz.' },
+    { question: 'Tek bir veritabanı bağlantısı istiyorsun. Singleton şart mı?', options: ['Hayır, başta bir kez oluşturup ihtiyacı olanlara veririm', 'Evet, başka yolu yok', 'Evet, bağlantı her zaman her yerden görünmeli'], answer: 0, why: 'Tek nesne olması ile her yerden ulaşılması ayrı şeylerdir. İhtiyacın olan yalnızca ilki.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Singleton', url: 'https://refactoring.guru/design-patterns/singleton' }],
+};
+
+export const prematureOptimization: Lesson = {
+  problem: 'Biri, bakiyeyi her seferinde toplamak yavaş olur diye sonucu sakladı. Kimse ölçmemişti, hesapta yalnızca birkaç hareket vardı. Yeni para gelince saklanan sonucu silmek unutuldu. Hesaba 500 lira yattı ama ekranda hâlâ 1.000 lira yazıyordu.',
+  idea: [
+    'Hızlandırmak bedava değildir. Saklanan her sonuç, güncel tutulması gereken ikinci bir gerçektir.',
+    'Tahminler çoğu zaman yanılır. Programın zamanı genellikle beklemediğin küçük bir yerde geçer. Önce ölç, en yavaş yeri bul, yalnızca orayı değiştir.',
+    'Sade kod sonradan hızlandırılabilir. Karmaşık kodu sonradan sadeleştirmek çok daha zordur.',
+  ],
+  bad: 'Ölçülmemiş bir yavaşlık için önbellek eklenmiş. Önbellek eskiyince bakiye yanlış görünüyor.',
+  good: 'Bakiye her seferinde hareketlerden hesaplanıyor. Birkaç hareket için bu fark edilmez ve hep doğrudur.',
+  avoidWhen: [
+    'Ölçtün ve yavaş olduğunu gördün. O zaman hızlandırmak erken değildir.',
+    'Baştan bilinen büyük kararlar. Milyonlarca kaydı tek tek sormamak iyi tasarımdır, erken optimizasyon değil.',
+  ],
+  quiz: [
+    { question: 'Bir sayfanın yavaş olduğunu düşünüyorsun. İlk adım?', options: ['Her yere önbellek eklemek', 'Daha hızlı bir dile geçmek', 'Zamanın nerede geçtiğini ölçmek'], answer: 2, why: 'Ölçmeden hızlandırılan yer çoğu zaman yavaşlığın sebebi değildir.' },
+    { question: 'Önbellek neden risklidir?', options: ['Asıl veri değişince eski sonucu göstermeye devam edebilir', 'Programın açılmasını engeller', 'Yalnızca sayılarla çalışır'], answer: 0, why: 'Artık iki yerde aynı bilgi var ve ikisini eşit tutmak senin işin.' },
+    { question: 'Hangisi erken optimizasyon değildir?', options: ['Üç elemanlı listede özel bir sıralama yazmak', 'Ölçümde 4 saniye süren sorguya indeks eklemek', 'Belki lazım olur diye bakiyeyi saklamak'], answer: 1, why: 'Ölçülmüş ve hissedilen bir yavaşlık var. Değişikliğin işe yaradığı da tekrar ölçülebilir.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Speculative Generality (yakın bir konu)', url: 'https://refactoring.guru/smells/speculative-generality' }],
+};
+
+export const anemicDomainModel: Lesson = {
+  problem: '10 kişilik yoga dersine 11 kişi geldi. Telefonla kayıt alan kod, dersin dolu olup olmadığına bakıyordu. Sonradan yazılan internet kaydı bakmıyordu. YogaClass yalnızca bilgi tutuyordu, kendi kuralını bilmiyordu.',
+  idea: [
+    'Anemik, kansız demektir. Sınıfın verisi vardır ama davranışı yoktur, bütün kurallar onu kullanan servislere dağılmıştır.',
+    'Kural verinin yanında durursa atlanamaz. YogaClass kişileri dışarıya açmaz, eklemenin tek yolu book() olur.',
+    'Servisler yine olur: e-posta göndermek veya veritabanına yazmak onların işidir. “Ders dolu mu?” ise dersin kendi kuralıdır.',
+  ],
+  bad: 'Ders yalnızca veri. Kuralı her servis hatırlamak zorunda, internet kaydı unutmuş.',
+  good: 'Kural dersin içinde. Hangi yoldan gelirse gelsin 11. kişi kabul edilmiyor.',
+  avoidWhen: [
+    'Veri yalnızca taşınıyorsa. Ekrandan sunucuya giden bir kaydın davranışa ihtiyacı yoktur.',
+    'Uygulamada kural yoksa. Yalnızca kaydet ve göster yapan bir araçta düz veri yeterlidir.',
+  ],
+  quiz: [
+    { question: 'YogaClass’taki people listesi neden dışarıya kapalı olmalı?', options: ['Listeyi daha hızlı yapmak için', 'Kuralı atlayıp doğrudan ekleyen kod yazılamasın diye', 'Bellekte daha az yer tutsun diye'], answer: 1, why: 'Liste açık kalırsa book() yalnızca bir öneri olur.' },
+    { question: 'Hangisi YogaClass’ın içinde olmamalı?', options: ['Dersin dolu olup olmadığı', 'Aynı kişinin iki kez yazılamaması', 'Onay e-postasının gönderilmesi'], answer: 2, why: 'E-posta göndermek dersin kuralı değil, dış dünyayla ilgili bir iştir.' },
+    { question: 'Anemik modelin en tipik işareti nedir?', options: ['Yalnızca get ve set metotları olan sınıflar ve kurallarla dolu servisler', 'Çok kısa sınıf adları', 'Sınıfın interface kullanması'], answer: 0, why: 'Veri bir yerde, onu koruyan kurallar başka yerlerdeyse biri er geç unutulur.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Data Class', url: 'https://refactoring.guru/smells/data-class' }],
+};
+
+export const magicNumbers: Lesson = {
+  problem: 'İade süresi 14 günden 30 güne çıkarıldı. Kodda ad verilmemiş 14’ler vardı, hepsi bul ve değiştir ile 30 yapıldı. Biri iade değil teslimat süresiydi. Müşteriler siparişlerinin 30 günde geleceğini gördü.',
+  idea: [
+    'Koddaki çıplak bir 14, neden 14 olduğunu söylemez. Yazan kişi bilir, altı ay sonra okuyan bilmez.',
+    'Sayıya anlamını veren bir ad ver: RETURN_DAYS. Ad, sayının değerini değil amacını söylemeli. FOURTEEN bir şey kazandırmaz.',
+    'Aynı değerde olan iki sayı aynı şey değildir. Anlamları farklıysa iki ayrı ad gerekir. Bu kural yazılar için de geçerlidir: kodun içindeki “A3” durumu da sihirli bir değerdir.',
+  ],
+  bad: 'Aynı görünen iki sayının anlamı farklıydı. Biri değişince diğeri de değişti.',
+  good: 'Her sayının adı var. İade süresi değişince teslimat yerinde kalıyor.',
+  avoidWhen: [
+    'Anlamı yanında belli olan sayılar. Bir listede 0 ilk eleman, yüzde hesabında 100 herkesin bildiği sayılardır.',
+    'Testlerdeki örnek değerler. Orada sayının kendisini görmek okumayı kolaylaştırır.',
+  ],
+  quiz: [
+    { question: 'Hangisi daha iyi bir ad?', options: ['THIRTY = 30', 'RETURN_DAYS = 30', 'N = 30'], answer: 1, why: 'Ad amacı anlatmalı. Süre 45’e çıkarsa THIRTY adı yalan söylemeye başlar.' },
+    { question: 'İade ve teslimat süresi ikisi de 14 gün olsaydı tek sabit yeter miydi?', options: ['Hayır, anlamları farklı, ayrı ayrı değişebilirler', 'Evet, aynı sayı', 'Evet, dosya kısalır'], answer: 0, why: 'Bugün eşit olmaları tesadüf. Tek ad onları birbirine bağlardı.' },
+    { question: 'Hangisi sihirli sayı sayılmaz?', options: ['if (status == 7)', 'wait(86400)', 'items[0]'], answer: 2, why: 'Listenin ilk elemanı herkesçe bilinir. 7 ve 86400 ise açıklama ister.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Replace Magic Number with Symbolic Constant', url: 'https://refactoring.guru/replace-magic-number-with-symbolic-constant' }],
+};

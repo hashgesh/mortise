@@ -1,0 +1,20 @@
+// Kullanıcı gizlice alınmıyor, sohbete baştan veriliyor
+class Chat(string user)
+{
+    public async Task Send(string text)
+    {
+        await Task.Delay(10);
+        Console.WriteLine($"{user}: {text}");
+    }
+}
+
+class Demo
+{
+    public static async Task Run()
+    {
+        var sending = new Chat("Ada").Send("I quit!");
+        var other = new Chat("Deniz");
+        await sending; // Ada: I quit!
+        await other.Send("Hi"); // Deniz: Hi
+    }
+}

@@ -1,0 +1,6 @@
+// İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı
+fn can_return(days: u32) -> bool { days <= 30 }
+
+fn delivery_text() -> String {
+    format!("Arrives within {} days", 30) // Bu 14 iade değil, teslimat süresiydi
+}

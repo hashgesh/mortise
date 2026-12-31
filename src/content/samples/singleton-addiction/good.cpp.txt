@@ -1,0 +1,22 @@
+#include <functional>
+#include <iostream>
+#include <string>
+
+// Kullanıcı gizlice alınmıyor, sohbete baştan veriliyor
+class Chat {
+    std::string user;
+
+public:
+    explicit Chat(std::string u) : user(std::move(u)) {}
+
+    std::function<void()> send(const std::string& text) const {
+        return [user = user, text] { std::cout << user << ": " << text << "\n"; };
+    }
+};
+
+void demo() {
+    const auto uploaded = Chat("Ada").send("I quit!");
+    const Chat other("Deniz");
+    uploaded(); // Ada: I quit!
+    other.send("Hi")(); // Deniz: Hi
+}

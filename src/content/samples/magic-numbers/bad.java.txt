@@ -1,0 +1,8 @@
+class Order {
+    // İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı
+    static boolean canReturn(int days) { return days <= 30; }
+
+    static String deliveryText() {
+        return "Arrives within " + 30 + " days"; // Bu 14 iade değil, teslimat süresiydi
+    }
+}

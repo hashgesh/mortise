@@ -1,0 +1,23 @@
+package studio
+
+import "errors"
+
+// Veri ve kuralı bir arada: dolu derse kimse kişi ekleyemez
+type YogaClass struct {
+	capacity int
+	people   []string
+}
+
+func NewYogaClass(capacity int) *YogaClass { return &YogaClass{capacity: capacity} }
+
+func (y *YogaClass) Book(name string) error {
+	if len(y.people) >= y.capacity {
+		return errors.New("class is full")
+	}
+	y.people = append(y.people, name)
+	return nil
+}
+
+func BookByPhone(yoga *YogaClass, name string) error { return yoga.Book(name) }
+
+func BookOnWeb(yoga *YogaClass, name string) error { return yoga.Book(name) }

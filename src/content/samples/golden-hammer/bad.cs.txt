@@ -1,0 +1,10 @@
+using System.Text.RegularExpressions;
+
+static class Calendar
+{
+    // Ekip her işi regex ile çözüyor: yazının biçimine bakıyor, takvime değil
+    public static bool IsDate(string text) =>
+        Regex.IsMatch(text, @"^(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])\.\d{4}$");
+
+    public static void Demo() => Console.WriteLine(IsDate("31.02.2026")); // True, ama 31 Şubat yok
+}

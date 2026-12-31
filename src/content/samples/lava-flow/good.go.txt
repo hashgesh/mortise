@@ -1,0 +1,23 @@
+package cart
+
+import "time"
+
+type Coupon struct {
+	Rate  float64
+	Until time.Time
+}
+
+// Yalnızca bugün kullanılan kod. Eskisi git geçmişinde duruyor
+var coupons = map[string]Coupon{
+	"WELCOME": {0.9, time.Date(2030, 12, 31, 0, 0, 0, 0, time.UTC)},
+}
+
+func Total(price float64, code string, today time.Time) float64 {
+	coupon, found := coupons[code]
+	if !found || today.After(coupon.Until) {
+		return price
+	}
+	return price * coupon.Rate
+}
+
+var paid = Total(1000, "PARTY19", time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC)) // 1000

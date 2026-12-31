@@ -1,0 +1,17 @@
+struct Coupon {
+    code: &'static str,
+    rate: f64,
+    until: &'static str,
+}
+
+// Yalnızca bugün kullanılan kod. Eskisi git geçmişinde duruyor
+const COUPONS: [Coupon; 1] = [Coupon { code: "WELCOME", rate: 0.9, until: "2030-12-31" }];
+
+fn total(price: f64, code: &str, today: &str) -> f64 {
+    let coupon = COUPONS.iter().find(|c| c.code == code && today <= c.until);
+    coupon.map_or(price, |c| price * c.rate)
+}
+
+fn demo() {
+    println!("{}", total(1000.0, "PARTY19", "2026-06-01")); // 1000
+}

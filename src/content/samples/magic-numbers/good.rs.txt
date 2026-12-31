@@ -1,0 +1,7 @@
+// İki sayı eskiden aynıydı ama anlamları hep farklıydı
+const RETURN_DAYS: u32 = 30;
+const DELIVERY_DAYS: u32 = 14;
+
+fn can_return(days: u32) -> bool { days <= RETURN_DAYS }
+
+fn delivery_text() -> String { format!("Arrives within {DELIVERY_DAYS} days") }

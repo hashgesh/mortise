@@ -1,0 +1,8 @@
+#include <string>
+
+// İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı
+bool canReturn(int days) { return days <= 30; }
+
+std::string deliveryText() {
+    return "Arrives within " + std::to_string(30) + " days"; // Bu 14 iade değil, teslimat süresiydi
+}

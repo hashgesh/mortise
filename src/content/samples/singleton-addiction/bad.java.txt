@@ -1,0 +1,21 @@
+// Her yerden erişilen tek "şu anki kullanıcı"
+class Session {
+    static final Session INSTANCE = new Session();
+    String user = "";
+}
+
+class Chat {
+    Runnable send(String text) {
+        // Yükleme bitince çalışır, bu sırada başkası giriş yapabilir
+        return () -> System.out.println(Session.INSTANCE.user + ": " + text);
+    }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Session.INSTANCE.user = "Ada";
+        Runnable uploaded = new Chat().send("I quit!");
+        Session.INSTANCE.user = "Deniz"; // Aynı bilgisayarda Deniz giriş yaptı
+        uploaded.run(); // Deniz: I quit!
+    }
+}

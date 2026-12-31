@@ -1,0 +1,20 @@
+package shop
+
+type CartPage struct{}
+
+func (CartPage) Shipping(total int) int {
+	if total >= 750 {
+		return 0
+	}
+	return 40
+}
+
+type PaymentPage struct{}
+
+// Kopyalanmış: sınır 750'ye çıktı ama burası 500'de kaldı
+func (PaymentPage) Shipping(total int) int {
+	if total >= 500 {
+		return 0
+	}
+	return 40
+}

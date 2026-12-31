@@ -1,0 +1,18 @@
+class Account {
+  private entries: number[] = [];
+  private cached?: number;
+
+  add(amount: number) { this.entries.push(amount); } // Önbelleği silmek unutulmuş
+
+  // Kimse ölçmedi ama "hızlı olsun" diye saklanıyor
+  balance() {
+    this.cached ??= this.entries.reduce((sum, entry) => sum + entry, 0);
+    return this.cached;
+  }
+}
+
+const account = new Account();
+account.add(1000);
+account.balance();
+account.add(500);
+console.log(account.balance()); // 1000, doğrusu 1500

@@ -1,0 +1,18 @@
+# Her kural kendi satırında, hiçbiri diğerinin içinde değil
+def member_discount(member: bool) -> int:
+    return 20 if member else 0
+
+
+def coupon_discount(coupon: bool) -> int:
+    return 10 if coupon else 0
+
+
+def weekend_extra(weekend: bool) -> int:
+    return 15 if weekend else 0
+
+
+def price(member: bool, coupon: bool, weekend: bool) -> int:
+    return 100 - member_discount(member) - coupon_discount(coupon) + weekend_extra(weekend)
+
+
+print(price(member=True, coupon=True, weekend=False))  # 70

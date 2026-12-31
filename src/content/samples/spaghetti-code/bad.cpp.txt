@@ -1,0 +1,18 @@
+#include <iostream>
+
+int price(bool member, bool coupon, bool weekend) {
+    int total = 100;
+    if (coupon) {
+        if (!weekend) {
+            total -= 10;
+        } else {
+            if (!member) total -= 10;
+        }
+    } else {
+        if (member) total -= 20; // Kuponu olan üye buraya hiç gelmiyor
+    }
+    if (weekend) total += 15;
+    return total;
+}
+
+void demo() { std::cout << price(true, true, false) << "\n"; } // 90, doğrusu 70

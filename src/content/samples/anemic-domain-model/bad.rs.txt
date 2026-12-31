@@ -1,0 +1,19 @@
+// Yalnızca veri: kendi kuralını bilmiyor
+struct YogaClass {
+    capacity: usize,
+    people: Vec<String>,
+}
+
+fn book_by_phone(yoga: &mut YogaClass, name: &str) -> Result<(), String> {
+    if yoga.people.len() >= yoga.capacity {
+        return Err("Class is full".into());
+    }
+    yoga.people.push(name.into());
+    Ok(())
+}
+
+// Kural burada tekrar yazılmalıydı, unutulmuş
+fn book_on_web(yoga: &mut YogaClass, name: &str) -> Result<(), String> {
+    yoga.people.push(name.into());
+    Ok(())
+}

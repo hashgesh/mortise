@@ -1,0 +1,10 @@
+static class Order
+{
+    // İki sayı eskiden aynıydı ama anlamları hep farklıydı
+    private const int ReturnDays = 30;
+    private const int DeliveryDays = 14;
+
+    public static bool CanReturn(int days) => days <= ReturnDays;
+
+    public static string DeliveryText() => $"Arrives within {DeliveryDays} days";
+}

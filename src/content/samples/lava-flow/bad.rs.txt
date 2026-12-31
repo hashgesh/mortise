@@ -1,0 +1,18 @@
+fn total(price: f64, coupon: &str) -> f64 {
+    // 2019'dan kalma. Ne işe yaradığını bilmiyoruz, dokunmayın!
+    if coupon == "PARTY19" {
+        return price * 0.5;
+    }
+
+    // Eski hesap, belki lazım olur
+    // return price - price * campaign_rate(coupon);
+
+    if coupon == "WELCOME" {
+        return price * 0.9;
+    }
+    price
+}
+
+fn demo() {
+    println!("{}", total(1000.0, "PARTY19")); // 500, kampanya yıllar önce bitti
+}

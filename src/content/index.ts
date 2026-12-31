@@ -90,8 +90,16 @@ const turkish: Track[] = [
     summary: 'İyi niyetle başlayıp kodu kilitleyen alışkanlıklar.',
     topics: [
       topic('god-object', 'God Object', 'God Object', 'Her şeyi bilen ve yapan tek sınıf.', lessons.godObject, godObjectExercise),
+      topic('spaghetti-code', 'Spaghetti Code', 'Spaghetti Code', 'Birbirine dolanmış, takip edilemeyen kurallar.', lessons.spaghettiCode),
+      topic('golden-hammer', 'Golden Hammer', 'Golden Hammer', 'Bildiğin tek aracı her soruna uygulamak.', lessons.goldenHammer),
+      topic('lava-flow', 'Lava Flow', 'Lava Flow', 'Silmeye korkulduğu için duran eski kod.', lessons.lavaFlow),
+      topic('copy-paste-programming', 'Copy-Paste Programming', 'Copy-Paste Programming', 'Aynı kuralı kopyalayıp her yere yapıştırmak.', lessons.copyPasteProgramming),
+      topic('singleton-addiction', 'Singleton Addiction', 'Singleton Addiction', 'Her şeyi, her yerden erişilen nesnelere koymak.', lessons.singletonAddiction),
+      topic('premature-optimization', 'Premature Optimization', 'Premature Optimization', 'Ölçmeden hızlandırmaya çalışmak.', lessons.prematureOptimization),
+      topic('anemic-domain-model', 'Anemic Domain Model', 'Anemic Domain Model', 'Verisi olan ama kuralını bilmeyen sınıflar.', lessons.anemicDomainModel),
+      topic('magic-numbers', 'Magic Numbers', 'Magic Numbers', 'Ne anlama geldiği yazmayan sayılar.', lessons.magicNumbers),
     ],
-    upcoming: ['Spaghetti Code', 'Golden Hammer', 'Lava Flow', 'Copy-Paste Programming', 'Singleton bağımlılığı', 'Premature Optimization', 'Anemic Domain Model', 'Magic Numbers'],
+    upcoming: [],
   },
 ];
 
@@ -101,7 +109,6 @@ const englishTracks: Record<string, Partial<Track>> = {
   antipatterns: {
     name: 'Antipatterns',
     summary: 'Habits that start with good intentions and lock up the code.',
-    upcoming: ['Spaghetti Code', 'Golden Hammer', 'Lava Flow', 'Copy-Paste Programming', 'Singleton addiction', 'Premature Optimization', 'Anemic Domain Model', 'Magic Numbers'],
   },
 };
 const englishGroups: Record<string, string> = {
@@ -117,6 +124,8 @@ const englishLessons: Record<string, Topic['lesson']> = {
   interpreter: english.interpreter, iterator: english.iterator, mediator: english.mediator, memento: english.memento, state: english.state,
   'template-method': english.templateMethod, visitor: english.visitor,
   strategy: english.strategy, observer: english.observer, 'god-object': english.godObject,
+  'spaghetti-code': english.spaghettiCode, 'golden-hammer': english.goldenHammer, 'lava-flow': english.lavaFlow, 'copy-paste-programming': english.copyPasteProgramming,
+  'singleton-addiction': english.singletonAddiction, 'premature-optimization': english.prematureOptimization, 'anemic-domain-model': english.anemicDomainModel, 'magic-numbers': english.magicNumbers,
 };
 
 const toEnglishTopic = (t: Topic): Topic => ({

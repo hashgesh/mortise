@@ -1,0 +1,6 @@
+// Ekip her işi regex ile çözüyor: yazının biçimine bakıyor, takvime değil
+function isDate(text: string) {
+  return /^(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])\.\d{4}$/.test(text);
+}
+
+console.log(isDate('31.02.2026')); // true, ama 31 Şubat yok

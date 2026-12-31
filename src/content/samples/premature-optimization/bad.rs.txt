@@ -1,0 +1,22 @@
+#[derive(Default)]
+struct Account {
+    entries: Vec<i32>,
+    cached: Option<i32>,
+}
+
+impl Account {
+    fn add(&mut self, amount: i32) { self.entries.push(amount); } // Önbelleği silmek unutulmuş
+
+    // Kimse ölçmedi ama "hızlı olsun" diye saklanıyor
+    fn balance(&mut self) -> i32 {
+        *self.cached.get_or_insert_with(|| self.entries.iter().sum())
+    }
+}
+
+fn demo() {
+    let mut account = Account::default();
+    account.add(1000);
+    account.balance();
+    account.add(500);
+    println!("{}", account.balance()); // 1000, doğrusu 1500
+}

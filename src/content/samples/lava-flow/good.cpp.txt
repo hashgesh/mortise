@@ -1,0 +1,19 @@
+#include <iostream>
+#include <map>
+#include <string>
+
+struct Coupon {
+    double rate;
+    std::string until;
+};
+
+// Yalnızca bugün kullanılan kod. Eskisi git geçmişinde duruyor
+const std::map<std::string, Coupon> coupons{{"WELCOME", {0.9, "2030-12-31"}}};
+
+double total(double price, const std::string& code, const std::string& today) {
+    const auto found = coupons.find(code);
+    if (found == coupons.end() || today > found->second.until) return price;
+    return price * found->second.rate;
+}
+
+void demo() { std::cout << total(1000, "PARTY19", "2026-06-01") << "\n"; } // 1000

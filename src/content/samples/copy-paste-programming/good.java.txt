@@ -1,0 +1,14 @@
+// Kural tek yerde, iki sayfa da ona soruyor
+class Shipping {
+    private static final int FREE_FROM = 750;
+
+    static int cost(int total) { return total >= FREE_FROM ? 0 : 40; }
+}
+
+class CartPage {
+    String show(int total) { return "Shipping: " + Shipping.cost(total); }
+}
+
+class PaymentPage {
+    int charge(int total) { return total + Shipping.cost(total); }
+}

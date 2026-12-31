@@ -1,0 +1,16 @@
+static class Cart
+{
+    public static decimal Total(decimal price, string coupon)
+    {
+        // 2019'dan kalma. Ne işe yaradığını bilmiyoruz, dokunmayın!
+        if (coupon == "PARTY19") return price * 0.5m;
+
+        // Eski hesap, belki lazım olur
+        // return price - price * CampaignRate(coupon);
+
+        if (coupon == "WELCOME") return price * 0.9m;
+        return price;
+    }
+
+    public static void Demo() => Console.WriteLine(Total(1000, "PARTY19")); // 500, kampanya yıllar önce bitti
+}

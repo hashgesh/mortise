@@ -43,3 +43,21 @@ export const Cat = ({ x, y, size = 1 }: { x: number; y: number; size?: number })
     <path d="M-4 4q2 3 4 0q2 3 4 0" fill="none" stroke={ink} strokeWidth="1.5" strokeLinecap="round" />
   </g>
 );
+
+/** The coloured line at the bottom of a screen that says how it ended. */
+export const Banner = ({ ok, text }: { ok: boolean; text: string }) => (
+  <g>
+    <rect x="62" y="154" width="236" height="26" rx="5" fill={ok ? green : red} />
+    <text x="74" y="171.5" fontSize="13" fontWeight="700" fill="#fff">{text}</text>
+    <Mark x={284} y={167} ok={ok} />
+  </g>
+);
+
+/** A row with a name on the left and a value on the right. Wrong ones are red. */
+export const Row = ({ x = 62, y, w = 236, name, value, bad, good, bold }: { x?: number; y: number; w?: number; name: string; value: string; bad?: boolean; good?: boolean; bold?: boolean }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect width={w} height="26" rx="5" fill={bad ? '#ffe3e3' : good ? '#d8f3e3' : '#f1f4fa'} stroke={bad ? red : 'none'} strokeWidth="1.5" />
+    <text x="10" y="17.5" fontSize="12.5" fontWeight={bold ? 700 : 400} fill={ink}>{name}</text>
+    <text x={w - 10} y="17.5" textAnchor="end" fontSize="13" fontWeight="700" fill={bad ? red : good ? green : ink}>{value}</text>
+  </g>
+);

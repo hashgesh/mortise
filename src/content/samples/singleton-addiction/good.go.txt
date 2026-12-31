@@ -1,0 +1,17 @@
+package chat
+
+import "fmt"
+
+// Kullanıcı gizlice alınmıyor, sohbete baştan veriliyor
+type Chat struct{ User string }
+
+func (c Chat) Send(text string) (uploaded func()) {
+	return func() { fmt.Println(c.User+":", text) }
+}
+
+func Demo() {
+	uploaded := Chat{"Ada"}.Send("I quit!")
+	other := Chat{"Deniz"}
+	uploaded()         // Ada: I quit!
+	other.Send("Hi")() // Deniz: Hi
+}

@@ -1,0 +1,14 @@
+class Ticket {
+    // Her kural kendi satırında, hiçbiri diğerinin içinde değil
+    static int memberDiscount(boolean member) { return member ? 20 : 0; }
+    static int couponDiscount(boolean coupon) { return coupon ? 10 : 0; }
+    static int weekendExtra(boolean weekend) { return weekend ? 15 : 0; }
+
+    static int price(boolean member, boolean coupon, boolean weekend) {
+        return 100 - memberDiscount(member) - couponDiscount(coupon) + weekendExtra(weekend);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(price(true, true, false)); // 70
+    }
+}

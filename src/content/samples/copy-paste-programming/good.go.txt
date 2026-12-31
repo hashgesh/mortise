@@ -1,0 +1,21 @@
+package shop
+
+import "fmt"
+
+const freeFrom = 750
+
+// Kural tek yerde, iki sayfa da ona soruyor
+func Shipping(total int) int {
+	if total >= freeFrom {
+		return 0
+	}
+	return 40
+}
+
+type CartPage struct{}
+
+func (CartPage) Show(total int) string { return fmt.Sprint("Shipping: ", Shipping(total)) }
+
+type PaymentPage struct{}
+
+func (PaymentPage) Charge(total int) int { return total + Shipping(total) }

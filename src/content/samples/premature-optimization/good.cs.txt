@@ -1,0 +1,18 @@
+class Account
+{
+    private readonly List<int> entries = [];
+
+    public void Add(int amount) => entries.Add(amount);
+
+    // Sade ve doğru. Yavaş olduğu ölçülürse o zaman hızlandırılır
+    public int Balance() => entries.Sum();
+
+    public static void Demo()
+    {
+        var account = new Account();
+        account.Add(1000);
+        account.Balance();
+        account.Add(500);
+        Console.WriteLine(account.Balance()); // 1500
+    }
+}

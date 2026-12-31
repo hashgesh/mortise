@@ -1,0 +1,23 @@
+package studio
+
+import "errors"
+
+// Yalnızca veri: kendi kuralını bilmiyor
+type YogaClass struct {
+	Capacity int
+	People   []string
+}
+
+func BookByPhone(yoga *YogaClass, name string) error {
+	if len(yoga.People) >= yoga.Capacity {
+		return errors.New("class is full")
+	}
+	yoga.People = append(yoga.People, name)
+	return nil
+}
+
+// Kural burada tekrar yazılmalıydı, unutulmuş
+func BookOnWeb(yoga *YogaClass, name string) error {
+	yoga.People = append(yoga.People, name)
+	return nil
+}
