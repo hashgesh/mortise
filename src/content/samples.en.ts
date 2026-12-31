@@ -176,6 +176,9 @@ const phrases: [string, string][] = [
   ["İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı", 'The return period went from 14 to 30, and every 14 was turned into 30'], ['Bu 14 iade değil, teslimat süresiydi', 'This 14 was the delivery time, not the return period'],
   ['İki sayı eskiden aynıydı ama anlamları hep farklıydı', 'The two numbers used to be equal, but they always meant different things'],
   // Exercise
+  ['Salt okunur', 'Read-only'],
+  ['Kayıtlı koşu da yuvarlanıyor', 'The stored run gets rounded too'], ['Arşiv burada unutulmuş', 'The archive was forgotten here'], ['Arkadaşının paylaştığı klasör, yalnızca okunur', 'A folder your friend shared, read-only'],
+  ['Kapı kapatılmaz, kilitlenir', 'A door is not turned off, it is locked'], ['Nereye yazılacağı burada sabitleniyor', 'Where to write is fixed here'],
   ['Ses sınırı burada unutulmuş', 'The volume limit was forgotten here'], ['Aynı resim her nokta için yeniden yükleniyor', 'The same image is loaded again for every place'],
   ['Silinen metin hiçbir yerde saklanmıyor', 'The erased text is not kept anywhere'], ['Diğer kurallarla "not" unutulmuş', '"not" with other rules was forgotten'],
   ['Yalnızca ilk sayfa geziliyor', 'Only the first page is visited'], ["Sayfalar 1'den başlar, son sayfadan sonrası boştur", 'Pages start at 1, everything after the last page is empty'],

@@ -1,11 +1,13 @@
 import type { Locale } from '../i18n';
 import { englishExercises } from './exercise.en';
 import * as moreEnglish from './exercise.more.en';
+import * as solidEnglish from './exercise.solid.en';
 import {
   abstractFactoryExercise, adapterExercise, builderExercise, compositeExercise, decoratorExercise, facadeExercise, factoryMethodExercise, godObjectExercise, observerExercise, prototypeExercise,
   proxyExercise, singletonExercise, strategyExercise,
 } from './exercises';
 import * as more from './exercises.more';
+import * as solid from './exercises.solid';
 import * as lessons from './lessons';
 import * as english from './lessons.en';
 import { ocp } from './ocp';
@@ -70,11 +72,11 @@ const turkish: Track[] = [
     name: 'SOLID',
     summary: 'Değişikliğin etkisini küçük tutan beş prensip.',
     topics: [
-      topic('srp', 'SRP', 'Single Responsibility', 'Bir modülün değişmek için tek bir nedeni olması.', lessons.srp),
+      topic('srp', 'SRP', 'Single Responsibility', 'Bir modülün değişmek için tek bir nedeni olması.', lessons.srp, solid.srpExercise),
       ocp,
-      topic('lsp', 'LSP', 'Liskov Substitution', 'Alt türün, üst türün verdiği sözü tutması.', lessons.lsp),
-      topic('isp', 'ISP', 'Interface Segregation', 'Kullanılmayan metotlara bağımlı kalmamak.', lessons.isp),
-      topic('dip', 'DIP', 'Dependency Inversion', 'İş kurallarını teknik detaylardan ayırmak.', lessons.dip),
+      topic('lsp', 'LSP', 'Liskov Substitution', 'Alt türün, üst türün verdiği sözü tutması.', lessons.lsp, solid.lspExercise),
+      topic('isp', 'ISP', 'Interface Segregation', 'Kullanılmayan metotlara bağımlı kalmamak.', lessons.isp, solid.ispExercise),
+      topic('dip', 'DIP', 'Dependency Inversion', 'İş kurallarını teknik detaylardan ayırmak.', lessons.dip, solid.dipExercise),
     ],
     upcoming: [],
   },
@@ -131,6 +133,7 @@ const englishLessons: Record<string, Topic['lesson']> = {
 };
 
 const moreEnglishExercises: typeof englishExercises = {
+  srp: solidEnglish.srp, lsp: solidEnglish.lsp, isp: solidEnglish.isp, dip: solidEnglish.dip,
   bridge: moreEnglish.bridge, flyweight: moreEnglish.flyweight, 'chain-of-responsibility': moreEnglish.chain, command: moreEnglish.command,
   interpreter: moreEnglish.interpreter, iterator: moreEnglish.iterator, mediator: moreEnglish.mediator, memento: moreEnglish.memento,
   state: moreEnglish.state, 'template-method': moreEnglish.templateMethod, visitor: moreEnglish.visitor,

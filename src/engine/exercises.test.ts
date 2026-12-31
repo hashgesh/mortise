@@ -147,7 +147,7 @@ describe('Observer exercise', () => {
   });
 });
 
-describe('pattern exercises', () => {
+describe('principle and pattern exercises', () => {
   it.each(Object.keys(solutions))('%s accepts a good solution in both phases', (id) => {
     const { first, start, second } = solved(id);
     expect(typeErrors(first)).toEqual([]);
@@ -173,6 +173,10 @@ describe('pattern exercises', () => {
     ['composite', [0, 2, 3], [0]],
     ['facade', [4], [0]],
     ['proxy', [4], [0]],
+    ['srp', [3, 4], [0]],
+    ['lsp', [1, 2], [0]],
+    ['isp', [1], [0]],
+    ['dip', [], [0]],
     ['bridge', [4], [0]],
     ['flyweight', [1], [0]],
     ['chain-of-responsibility', [], [0]],
