@@ -1,0 +1,35 @@
+#include <vector>
+
+class Game {
+    int level = 1;
+    int coins = 0;
+
+public:
+    // Memento: içini yalnızca Game görebilir
+    class Save {
+        friend class Game;
+        int level, coins;
+        Save(int l, int c) : level(l), coins(c) {}
+    };
+
+    void play() {
+        level = 7;
+        coins = 350;
+    }
+
+    Save save() const { return Save(level, coins); }
+
+    void load(const Save& save) {
+        level = save.level;
+        coins = save.coins;
+    }
+};
+
+// Menü yalnızca kayıtları saklar
+class SaveMenu {
+    std::vector<Game::Save> saves;
+
+public:
+    void save(const Game& game) { saves.push_back(game.save()); }
+    void load(Game& game) const { if (!saves.empty()) game.load(saves.back()); }
+};

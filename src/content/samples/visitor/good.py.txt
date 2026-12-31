@@ -1,0 +1,65 @@
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+
+# Visitor: her parça türü için bir metot. Biri eksikse nesne kurulamaz
+class Visitor(ABC):
+    @abstractmethod
+    def step(self, text: str) -> None: ...
+
+    @abstractmethod
+    def timer(self, minutes: int) -> None: ...
+
+    @abstractmethod
+    def allergy(self, food: str) -> None: ...
+
+
+@dataclass
+class Step:
+    text: str
+
+    def accept(self, visitor: Visitor) -> None:
+        visitor.step(self.text)
+
+
+@dataclass
+class Timer:
+    minutes: int
+
+    def accept(self, visitor: Visitor) -> None:
+        visitor.timer(self.minutes)
+
+
+@dataclass
+class Allergy:
+    food: str
+
+    def accept(self, visitor: Visitor) -> None:
+        visitor.allergy(self.food)
+
+
+class Printer(Visitor):
+    def step(self, text: str) -> None:
+        print(text)
+
+    def timer(self, minutes: int) -> None:
+        print(f"{minutes} min")
+
+    def allergy(self, food: str) -> None:
+        print(f"! {food}")
+
+
+class Reader(Visitor):
+    def step(self, text: str) -> None:
+        print(f"say: {text}")
+
+    def timer(self, minutes: int) -> None:
+        print(f"say: wait {minutes} minutes")
+
+    def allergy(self, food: str) -> None:
+        print(f"say: careful, contains {food}")
+
+
+reader = Reader()
+for part in [Allergy("peanuts"), Step("Mix"), Timer(20)]:
+    part.accept(reader)

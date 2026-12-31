@@ -1,0 +1,32 @@
+class Game {
+  private level = 1;
+  private coins = 0;
+
+  play() {
+    this.level = 7;
+    this.coins = 350;
+  }
+
+  // Memento: oyun kendi kaydını çıkarır, dışarısı içini göremez
+  save() {
+    const { level, coins } = this;
+    return () => { this.level = level; this.coins = coins; };
+  }
+}
+
+type Save = ReturnType<Game['save']>;
+
+// Menü yalnızca kayıtları saklar
+class SaveMenu {
+  private saves: Save[] = [];
+
+  save(game: Game) { this.saves.push(game.save()); }
+  load() { this.saves.at(-1)?.(); }
+}
+
+const game = new Game();
+const menu = new SaveMenu();
+game.play();
+menu.save(game);
+menu.load();
+console.log(game); // level 7, coins 350

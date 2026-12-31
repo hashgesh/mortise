@@ -1,0 +1,37 @@
+// Command: işlem ve onun geri alınışı aynı nesnede
+interface Command {
+  run(): void;
+  undo(): void;
+}
+
+class Add implements Command {
+  constructor(private items: string[], private text: string) {}
+  run() { this.items.push(this.text); }
+  undo() { this.items.pop(); }
+}
+
+class Remove implements Command {
+  private index: number;
+  private text = '';
+
+  constructor(private items: string[], text: string) { this.index = items.indexOf(text); }
+  run() { [this.text] = this.items.splice(this.index, 1); }
+  undo() { this.items.splice(this.index, 0, this.text); }
+}
+
+// Geçmiş, komutların ne yaptığını bilmiyor
+class History {
+  private done: Command[] = [];
+
+  run(command: Command) {
+    command.run();
+    this.done.push(command);
+  }
+
+  undo() { this.done.pop()?.undo(); }
+}
+
+const items = ['Milk', 'Bread'];
+const history = new History();
+history.run(new Remove(items, 'Milk'));
+history.undo(); // Milk geri geldi

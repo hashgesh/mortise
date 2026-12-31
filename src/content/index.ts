@@ -32,22 +32,33 @@ const patternGroups: Group[] = [
     summary: 'Sınıf ve nesnelerin nasıl bir araya getirildiğiyle ilgilenir.',
     topics: [
       topic('adapter', 'Adapter', 'Adapter', 'Bir arayüzü ihtiyacın olana çevirmek.', lessons.adapter, adapterExercise),
+      topic('bridge', 'Bridge', 'Bridge', 'Ayrı ayrı çeşitlenen iki şeyi ayırıp bağlamak.', lessons.bridge),
       topic('composite', 'Composite', 'Composite', 'Tek parçayı ve grubu aynı şekilde kullanmak.', lessons.composite, compositeExercise),
       topic('decorator', 'Decorator', 'Decorator', 'Nesneyi değiştirmeden, sararak davranış eklemek.', lessons.decorator, decoratorExercise),
       topic('facade', 'Facade', 'Facade', 'Çok adımlı bir işe tek ve basit bir giriş açmak.', lessons.facade, facadeExercise),
+      topic('flyweight', 'Flyweight', 'Flyweight', 'Tekrar eden veriyi nesneler arasında paylaşmak.', lessons.flyweight),
       topic('proxy', 'Proxy', 'Proxy', 'Asıl nesneye erişimi bir vekille yönetmek.', lessons.proxy, proxyExercise),
     ],
-    upcoming: ['Bridge', 'Flyweight'],
+    upcoming: [],
   },
   {
     id: 'behavioral',
     name: 'Behavioral',
     summary: 'Nesnelerin nasıl haberleştiği ve işi nasıl paylaştığıyla ilgilenir.',
     topics: [
-      topic('strategy', 'Strategy', 'Strategy', 'Kuralları birbirinin yerine takılabilir yapmak.', lessons.strategy, strategyExercise),
+      topic('chain-of-responsibility', 'Chain of Responsibility', 'Chain of Responsibility', 'İsteği, yanıtlayabilen birini bulana kadar dolaştırmak.', lessons.chainOfResponsibility),
+      topic('command', 'Command', 'Command', 'Yapılan işi saklanabilen ve geri alınabilen bir nesneye çevirmek.', lessons.command),
+      topic('interpreter', 'Interpreter', 'Interpreter', 'Küçük bir dilin her kuralını bir nesne yapmak.', lessons.interpreter),
+      topic('iterator', 'Iterator', 'Iterator', 'Koleksiyonun içini bilmeden elemanlarını gezmek.', lessons.iterator),
+      topic('mediator', 'Mediator', 'Mediator', 'Nesnelerin birbirini etkilemesini tek yerden yönetmek.', lessons.mediator),
+      topic('memento', 'Memento', 'Memento', 'Nesnenin kendi kaydını çıkarması.', lessons.memento),
       topic('observer', 'Observer', 'Observer', 'Bir olayı, dinleyenleri tanımadan duyurmak.', lessons.observer, observerExercise),
+      topic('state', 'State', 'State', 'Nesnenin tek bir durumda olması ve ne yapılacağını onun bilmesi.', lessons.state),
+      topic('strategy', 'Strategy', 'Strategy', 'Kuralları birbirinin yerine takılabilir yapmak.', lessons.strategy, strategyExercise),
+      topic('template-method', 'Template Method', 'Template Method', 'Adımların sırasını sabitleyip boşlukları alt sınıfa bırakmak.', lessons.templateMethod),
+      topic('visitor', 'Visitor', 'Visitor', 'Yeni bir işi, her türü karşılayan ayrı bir sınıfa yazmak.', lessons.visitor),
     ],
-    upcoming: ['Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'State', 'Template Method', 'Visitor'],
+    upcoming: [],
   },
 ];
 
@@ -102,6 +113,9 @@ const englishLessons: Record<string, Topic['lesson']> = {
   srp: english.srp, ocp: english.ocp, lsp: english.lsp, isp: english.isp, dip: english.dip,
   'factory-method': english.factoryMethod, 'abstract-factory': english.abstractFactory, prototype: english.prototype, builder: english.builder, singleton: english.singleton,
   adapter: english.adapter, decorator: english.decorator, composite: english.composite, facade: english.facade, proxy: english.proxy,
+  bridge: english.bridge, flyweight: english.flyweight, 'chain-of-responsibility': english.chainOfResponsibility, command: english.command,
+  interpreter: english.interpreter, iterator: english.iterator, mediator: english.mediator, memento: english.memento, state: english.state,
+  'template-method': english.templateMethod, visitor: english.visitor,
   strategy: english.strategy, observer: english.observer, 'god-object': english.godObject,
 };
 

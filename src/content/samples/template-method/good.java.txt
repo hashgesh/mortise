@@ -1,0 +1,21 @@
+import java.util.List;
+
+abstract class Backup {
+    // Template method: adımlar ve sıraları burada, alt sınıf değiştiremez
+    final void run(List<String> photos) {
+        int copied = copy(photos);
+        if (copied != photos.size()) throw new IllegalStateException("Copy failed, nothing was deleted");
+        System.out.println("delete " + photos.size() + " from phone");
+    }
+
+    // Alt sınıfın doldurduğu tek adım
+    protected abstract int copy(List<String> photos);
+}
+
+class CardBackup extends Backup {
+    protected int copy(List<String> photos) { return photos.size(); }
+}
+
+class CloudBackup extends Backup {
+    protected int copy(List<String> photos) { return 1; } // Bağlantı koptu
+}

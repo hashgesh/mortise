@@ -1,0 +1,28 @@
+trait Backup {
+    // Her tipin doldurduğu tek adım
+    fn copy(&self, photos: &[&str]) -> usize;
+
+    // Template method: Rust'ta bunun yeri trait'in hazır metodudur
+    fn run(&self, photos: &[&str]) -> Result<(), String> {
+        if self.copy(photos) != photos.len() {
+            return Err("Copy failed, nothing was deleted".into());
+        }
+        println!("delete {} from phone", photos.len());
+        Ok(())
+    }
+}
+
+struct CardBackup;
+impl Backup for CardBackup {
+    fn copy(&self, photos: &[&str]) -> usize { photos.len() }
+}
+
+struct CloudBackup;
+impl Backup for CloudBackup {
+    fn copy(&self, _photos: &[&str]) -> usize { 1 } // Bağlantı koptu
+}
+
+fn demo() {
+    let result = CloudBackup.run(&["beach", "sunset", "family"]);
+    println!("{result:?}"); // Fotoğraflar telefonda duruyor
+}

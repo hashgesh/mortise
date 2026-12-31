@@ -1,0 +1,27 @@
+abstract record Part;
+record Step(string Text) : Part;
+record Timer(int Minutes) : Part;
+record Allergy(string Food) : Part; // Sonradan eklendi
+
+static class Recipe
+{
+    public static void Print(IEnumerable<Part> parts)
+    {
+        foreach (var part in parts)
+        {
+            if (part is Step s) Console.WriteLine(s.Text);
+            else if (part is Timer t) Console.WriteLine($"{t.Minutes} min");
+            else if (part is Allergy a) Console.WriteLine($"! {a.Food}");
+        }
+    }
+
+    // Allergy burada unutulmuş, hata da vermiyor
+    public static void ReadAloud(IEnumerable<Part> parts)
+    {
+        foreach (var part in parts)
+        {
+            if (part is Step s) Console.WriteLine($"say: {s.Text}");
+            else if (part is Timer t) Console.WriteLine($"say: wait {t.Minutes} minutes");
+        }
+    }
+}

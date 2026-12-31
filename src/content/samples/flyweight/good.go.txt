@@ -1,0 +1,34 @@
+package chat
+
+import "fmt"
+
+func load(name string) []byte {
+	fmt.Println("load", name)
+	return make([]byte, 2_000)
+}
+
+// Flyweight: ortak ve hiç değişmeyen kısım bir kez yüklenir
+type Images map[string][]byte
+
+func (loaded Images) Get(name string) []byte {
+	image, ok := loaded[name]
+	if !ok {
+		image = load(name)
+		loaded[name] = image
+	}
+	return image
+}
+
+// Mesaja özel olan yalnızca gönderen
+type Sticker struct {
+	Image  []byte
+	Sender string
+}
+
+func Demo() (chat []Sticker) {
+	images := Images{}
+	for i := 0; i < 1000; i++ {
+		chat = append(chat, Sticker{images.Get("cat"), "Ada"}) // 1 resim
+	}
+	return chat
+}

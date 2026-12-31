@@ -1,0 +1,32 @@
+package recipe
+
+import "fmt"
+
+type Step struct{ Text string }
+type Timer struct{ Minutes int }
+type Allergy struct{ Food string } // Sonradan eklendi
+
+func Print(parts []any) {
+	for _, part := range parts {
+		switch p := part.(type) {
+		case Step:
+			fmt.Println(p.Text)
+		case Timer:
+			fmt.Println(p.Minutes, "min")
+		case Allergy:
+			fmt.Println("!", p.Food)
+		}
+	}
+}
+
+// Allergy burada unutulmuş, hata da vermiyor
+func ReadAloud(parts []any) {
+	for _, part := range parts {
+		switch p := part.(type) {
+		case Step:
+			fmt.Println("say:", p.Text)
+		case Timer:
+			fmt.Println("say: wait", p.Minutes, "minutes")
+		}
+	}
+}

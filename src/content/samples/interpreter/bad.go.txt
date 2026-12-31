@@ -1,0 +1,25 @@
+package search
+
+import (
+	"slices"
+	"strings"
+)
+
+// Yalnızca "and" biliniyor, "not dog" diye bir etiket aranıyor
+func Matches(query string, tags []string) bool {
+	for _, word := range strings.Split(query, " and ") {
+		if !slices.Contains(tags, word) {
+			return false
+		}
+	}
+	return true
+}
+
+func Demo() (found int) {
+	for _, tags := range [][]string{{"cat"}, {"cat", "dog"}, {"cat", "sofa"}} {
+		if Matches("cat and not dog", tags) {
+			found++
+		}
+	}
+	return found // 0
+}

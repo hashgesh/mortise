@@ -1,0 +1,32 @@
+import java.util.HashSet;
+import java.util.Set;
+
+// Mediator: cihazların ortak kuralı yalnızca burada
+class Panel {
+    private final Set<Device> running = new HashSet<>();
+    private final int limit;
+
+    Panel(int limit) { this.limit = limit; }
+
+    boolean request(Device device) {
+        int used = running.stream().mapToInt(Device::watts).sum();
+        if (used + device.watts() > limit) return false;
+        return running.add(device);
+    }
+
+    void release(Device device) { running.remove(device); }
+}
+
+// Cihaz diğerlerini değil, yalnızca panoyu tanıyor
+record Device(String name, int watts, Panel panel) {
+    void start() { System.out.println(name + (panel.request(this) ? " on" : " waiting")); }
+    void stop() { panel.release(this); }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Panel panel = new Panel(3500);
+        new Device("Washer", 2200, panel).start(); // on
+        new Device("Kettle", 2000, panel).start(); // waiting
+    }
+}

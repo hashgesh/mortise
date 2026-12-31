@@ -1,0 +1,33 @@
+// Interpreter: dilin kuralları. Rust'ta her kural enum'un bir kolu olur
+enum Rule {
+    Tag(String),
+    Not(Box<Rule>),
+    And(Vec<Rule>),
+}
+
+impl Rule {
+    // Yazıyı kurallara çevirir: "cat and not dog" → And(Tag, Not(Tag))
+    fn parse(query: &str) -> Rule {
+        if query.contains(" and ") {
+            return Rule::And(query.split(" and ").map(Rule::parse).collect());
+        }
+        match query.strip_prefix("not ") {
+            Some(rest) => Rule::Not(Box::new(Rule::parse(rest))),
+            None => Rule::Tag(query.into()),
+        }
+    }
+
+    fn matches(&self, tags: &[&str]) -> bool {
+        match self {
+            Rule::Tag(name) => tags.contains(&name.as_str()),
+            Rule::Not(rule) => !rule.matches(tags),
+            Rule::And(rules) => rules.iter().all(|rule| rule.matches(tags)),
+        }
+    }
+}
+
+fn demo() {
+    let photos: [&[&str]; 3] = [&["cat"], &["cat", "dog"], &["cat", "sofa"]];
+    let rule = Rule::parse("cat and not dog");
+    println!("{}", photos.iter().filter(|tags| rule.matches(tags)).count()); // 2
+}

@@ -1,0 +1,53 @@
+from typing import Protocol
+
+
+# Command: işlem ve onun geri alınışı aynı nesnede
+class Command(Protocol):
+    def run(self) -> None: ...
+    def undo(self) -> None: ...
+
+
+class Add:
+    def __init__(self, items: list[str], text: str):
+        self.items = items
+        self.text = text
+
+    def run(self) -> None:
+        self.items.append(self.text)
+
+    def undo(self) -> None:
+        self.items.pop()
+
+
+class Remove:
+    def __init__(self, items: list[str], text: str):
+        self.items = items
+        self.index = items.index(text)
+        self.text = text
+
+    def run(self) -> None:
+        self.items.pop(self.index)
+
+    def undo(self) -> None:
+        self.items.insert(self.index, self.text)
+
+
+# Geçmiş, komutların ne yaptığını bilmiyor
+class History:
+    def __init__(self) -> None:
+        self.done: list[Command] = []
+
+    def run(self, command: Command) -> None:
+        command.run()
+        self.done.append(command)
+
+    def undo(self) -> None:
+        if self.done:
+            self.done.pop().undo()
+
+
+items = ["Milk", "Bread"]
+history = History()
+history.run(Remove(items, "Milk"))
+history.undo()  # Milk geri geldi
+print(items)

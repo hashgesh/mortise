@@ -1,0 +1,41 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Contacts {
+    using Pages = std::vector<std::vector<std::string>>;
+    Pages pages{{"Ada", "Deniz"}, {"Can", "Elif"}, {"Mert"}};
+
+public:
+    // Iterator: sayfaları kendisi gezer, dışarıya tek tek kişi verir
+    class Iterator {
+        const Pages* pages;
+        std::size_t page, index = 0;
+
+        void skipFinishedPages() {
+            while (page < pages->size() && index == (*pages)[page].size()) {
+                page++;
+                index = 0;
+            }
+        }
+
+    public:
+        Iterator(const Pages& p, std::size_t start) : pages(&p), page(start) { skipFinishedPages(); }
+        const std::string& operator*() const { return (*pages)[page][index]; }
+        Iterator& operator++() {
+            index++;
+            skipFinishedPages();
+            return *this;
+        }
+        bool operator!=(const Iterator& other) const { return page != other.page || index != other.index; }
+    };
+
+    Iterator begin() const { return {pages, 0}; }
+    Iterator end() const { return {pages, pages.size()}; }
+};
+
+void invite(const Contacts& contacts) {
+    for (const auto& name : contacts) std::cout << "Invite " << name << "\n";
+}
+
+void demo() { invite(Contacts{}); } // 5 kişinin hepsi

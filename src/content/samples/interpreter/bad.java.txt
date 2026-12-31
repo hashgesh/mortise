@@ -1,0 +1,14 @@
+import java.util.Arrays;
+import java.util.List;
+
+class Search {
+    // Yalnızca "and" biliniyor, "not dog" diye bir etiket aranıyor
+    static boolean matches(String query, List<String> tags) {
+        return Arrays.stream(query.split(" and ")).allMatch(tags::contains);
+    }
+
+    public static void main(String[] args) {
+        List<List<String>> photos = List.of(List.of("cat"), List.of("cat", "dog"), List.of("cat", "sofa"));
+        System.out.println(photos.stream().filter(tags -> matches("cat and not dog", tags)).count()); // 0
+    }
+}

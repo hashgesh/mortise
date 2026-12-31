@@ -1,0 +1,8 @@
+class AlarmSms { public void Send(string text) => Console.WriteLine($"SMS: ALARM! {text}"); }
+class AlarmEmail { public void Send(string text) => Console.WriteLine($"Email: ALARM! {text}"); }
+class AlarmApp { public void Send(string text) => Console.WriteLine($"App: ALARM! {text}"); }
+
+// Her tür ile her kanal için ayrı bir sınıf gerekiyor
+class ReminderSms { public void Send(string text) => Console.WriteLine($"SMS: Reminder: {text}"); }
+class ReminderEmail { public void Send(string text) => Console.WriteLine($"Email: Reminder: {text}"); }
+// ReminderApp unutulmuş

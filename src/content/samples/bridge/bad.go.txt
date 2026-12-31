@@ -1,0 +1,26 @@
+package notify
+
+import "fmt"
+
+type AlarmSMS struct{}
+
+func (AlarmSMS) Send(text string) { fmt.Println("SMS: ALARM!", text) }
+
+type AlarmEmail struct{}
+
+func (AlarmEmail) Send(text string) { fmt.Println("Email: ALARM!", text) }
+
+type AlarmApp struct{}
+
+func (AlarmApp) Send(text string) { fmt.Println("App: ALARM!", text) }
+
+// Her tür ile her kanal için ayrı bir tip gerekiyor
+type ReminderSMS struct{}
+
+func (ReminderSMS) Send(text string) { fmt.Println("SMS: Reminder:", text) }
+
+type ReminderEmail struct{}
+
+func (ReminderEmail) Send(text string) { fmt.Println("Email: Reminder:", text) }
+
+// ReminderApp unutulmuş

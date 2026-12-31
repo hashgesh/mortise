@@ -1,0 +1,23 @@
+class Oven:
+    on = False
+
+
+class Washer:
+    on = False
+
+
+# Su ısıtıcısı diğer cihazları tek tek tanıyor, sonradan gelen Washer unutulmuş
+class Kettle:
+    def __init__(self, oven: Oven):
+        self.oven = oven
+        self.on = False
+
+    def start(self) -> None:
+        if not self.oven.on:
+            self.on = True
+
+
+washer = Washer()
+kettle = Kettle(Oven())
+washer.on = True  # 2200 W
+kettle.start()  # 2000 W daha: 3500 W sınırı aşıldı, sigorta attı

@@ -1,0 +1,16 @@
+class Order
+{
+    private bool paid, shipped, cancelled;
+
+    public void Pay() => paid = true;
+    public void Ship() { if (paid) shipped = true; }
+
+    // shipped kontrolü unutulmuş: hem yolda hem iptal olabiliyor
+    public void Cancel()
+    {
+        cancelled = true;
+        if (paid) Console.WriteLine("Refund 900");
+    }
+
+    public string Status => $"shipped: {shipped}, cancelled: {cancelled}";
+}

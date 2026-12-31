@@ -1,0 +1,24 @@
+class Order:
+    def __init__(self) -> None:
+        self.paid = False
+        self.shipped = False
+        self.cancelled = False
+
+    def pay(self) -> None:
+        self.paid = True
+
+    def ship(self) -> None:
+        if self.paid:
+            self.shipped = True
+
+    # shipped kontrolü unutulmuş: hem yolda hem iptal olabiliyor
+    def cancel(self) -> None:
+        self.cancelled = True
+        if self.paid:
+            print("Refund 900")
+
+
+order = Order()
+order.pay()
+order.ship()
+order.cancel()  # Refund 900, paket yolda

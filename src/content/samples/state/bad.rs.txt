@@ -1,0 +1,31 @@
+#[derive(Default)]
+struct Order {
+    paid: bool,
+    shipped: bool,
+    cancelled: bool,
+}
+
+impl Order {
+    fn pay(&mut self) { self.paid = true; }
+
+    fn ship(&mut self) {
+        if self.paid {
+            self.shipped = true;
+        }
+    }
+
+    // shipped kontrolü unutulmuş: hem yolda hem iptal olabiliyor
+    fn cancel(&mut self) {
+        self.cancelled = true;
+        if self.paid {
+            println!("Refund 900");
+        }
+    }
+}
+
+fn demo() {
+    let mut order = Order::default();
+    order.pay();
+    order.ship();
+    order.cancel(); // Refund 900, paket yolda
+}

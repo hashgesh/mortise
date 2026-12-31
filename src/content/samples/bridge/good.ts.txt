@@ -1,0 +1,23 @@
+interface Channel {
+  deliver(text: string): void;
+}
+
+class Sms implements Channel { deliver(text: string) { console.log(`SMS: ${text}`); } }
+class Email implements Channel { deliver(text: string) { console.log(`Email: ${text}`); } }
+class App implements Channel { deliver(text: string) { console.log(`App: ${text}`); } }
+
+// Bridge: mesajın türü, kanalı içinde taşır ve ondan ayrı büyür
+abstract class Message {
+  constructor(protected channel: Channel) {}
+  abstract send(text: string): void;
+}
+
+class Alarm extends Message {
+  send(text: string) { this.channel.deliver(`ALARM! ${text}`); }
+}
+
+class Reminder extends Message {
+  send(text: string) { this.channel.deliver(`Reminder: ${text}`); }
+}
+
+new Reminder(new App()).send('Dentist at 10');

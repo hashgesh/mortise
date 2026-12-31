@@ -1,0 +1,20 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Notes {
+    final List<String> items = new ArrayList<>();
+    private String lastAdded;
+
+    void add(String text) {
+        items.add(text);
+        lastAdded = text;
+    }
+
+    void remove(String text) { items.remove(text); }
+
+    // Geri alma yalnızca eklemeyi biliyor, silineni geri getiremiyor
+    void undo() {
+        int last = items.size() - 1;
+        if (last >= 0 && items.get(last).equals(lastAdded)) items.remove(last);
+    }
+}

@@ -375,3 +375,234 @@ export const proxy: Lesson = {
   ],
   further: [{ label: 'Refactoring Guru: Proxy', url: 'https://refactoring.guru/design-patterns/proxy' }],
 };
+
+export const bridge: Lesson = {
+  problem: 'Uygulamada iki tür mesaj ve üç kanal var. Her birleşim için ayrı bir sınıf yazılmış: AlarmSms, AlarmEmail, AlarmApp, ReminderSms, ReminderEmail. Altıncısı unutulmuş. Hatırlatmasını uygulama bildirimi olarak isteyen kullanıcıya hiçbir şey gelmedi.',
+  idea: [
+    'Burada birbirinden bağımsız iki soru var: ne söyleniyor ve nereden gönderiliyor? İkisini aynı sınıfa yazarsan sayılar çarpılır, ayırırsan toplanır.',
+    'Mesaj, kanalı içinde taşır. Yeni bir kanal gelince mesajlara, yeni bir mesaj türü gelince kanallara dokunmazsın.',
+    'Strategy’ye benzer, çünkü ikisi de bir nesneyi içeride tutar. Strategy’de tek bir işin kuralı değişir. Bridge’de iki taraf da kendi başına çeşitlenir.',
+  ],
+  bad: 'Her tür ile her kanal için ayrı sınıf var. Altı birleşimden biri unutulmuş ve bunu kimse fark etmiyor.',
+  good: 'Türler ve kanallar ayrı. İki tür ve üç kanal, altı birleşimin hepsini kendiliğinden verir.',
+  avoidWhen: [
+    'Yalnızca bir taraf çeşitleniyorsa. Tek mesaj türün varsa kanalı değiştirebilmek yeter.',
+    'İki taraf birbirine sıkı bağlıysa. Her birleşim özel davranış istiyorsa ayırmak bir şey kazandırmaz.',
+  ],
+  quiz: [
+    { question: '4 mesaj türü ve 5 kanal var. Bridge ile kaç sınıf yazarsın?', options: ['20', '9', '5'], answer: 1, why: 'Dört tür ile beş kanal toplanır. Her birleşime sınıf yazsaydın 20 olurdu. Ortak arayüzleri saymadık.' },
+    { question: 'Uygulamaya WhatsApp kanalı geliyor. Bridge ile ne değişir?', options: ['Her mesaj türüne bir WhatsApp sınıfı eklenir', 'Mesaj türleri WhatsApp’ı tanıyacak şekilde düzenlenir', 'Yalnızca yeni bir kanal sınıfı eklenir'], answer: 2, why: 'Mesajlar kanalın yalnızca deliver() metodunu bilir. Yeni kanal onlar için diğerleriyle aynıdır.' },
+    { question: 'Hangisi Bridge için iyi bir işarettir?', options: ['Sınıf adlarının iki bağımsız özelliği birleştirmesi: PdfSalesReport, HtmlSalesReport, PdfStockReport', 'Bir sınıfın çok uzun olması', 'Başka bir kütüphanenin arayüzünün uymaması'], answer: 0, why: 'Biçim ve rapor konusu ayrı ayrı çeşitleniyor. Uymayan arayüz için Adapter kullanılır.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Bridge', url: 'https://refactoring.guru/design-patterns/bridge' }],
+};
+
+export const flyweight: Lesson = {
+  problem: 'Grup sohbetinde aynı kedi çıkartması 1000 kez gönderilmiş. Her mesaj 2 MB’lık resmi kendisi için yeniden yüklüyor. Toplam 2 GB ediyor ve telefon uygulamayı kapatıyor.',
+  idea: [
+    'Nesnenin bilgilerini ikiye ayır: herkes için aynı olanlar ve yalnızca ona özel olanlar. Burada resim ortak, gönderen özel.',
+    'Ortak kısım bir kez oluşturulur ve bir havuzda durur. Mesajlar resmin kendisini değil, yerini tutar.',
+    'Paylaşılan kısım hiç değişmemeli. Biri resmi değiştirirse aynı resmi kullanan bütün mesajlar değişir.',
+  ],
+  bad: 'Her çıkartma resmini kendisi yüklüyor. Ekranda aynı görünen 1000 resim, bellekte de 1000 kez duruyor.',
+  good: 'Resim bir kez yükleniyor ve bütün çıkartmalar onu paylaşıyor. Mesajda yalnızca gönderen kalıyor.',
+  avoidWhen: [
+    'Nesne sayısı azsa. On çıkartma için havuz kurmak kodu boşuna karıştırır.',
+    'Belleği ölçmediysen. Önce sorunun gerçekten tekrar eden veri olduğunu gör.',
+  ],
+  quiz: [
+    { question: 'Çıkartmanın hangi bilgisi paylaşılmamalı?', options: ['Resmi', 'Gönderen kişi', 'Resmin genişliği'], answer: 1, why: 'Gönderen her mesajda farklıdır. Resim ve ölçüsü aynı çıkartma için hep aynıdır.' },
+    { question: 'Paylaşılan nesne neden değişmez olmalı?', options: ['Bir yerde yapılan değişiklik onu kullanan herkeste görünür', 'Değişmez nesneler diske yazılamaz', 'Havuz yalnızca metin tutabilir'], answer: 0, why: 'Bir mesajda kediyi ters çevirirsen 1000 mesajdaki kedi de ters döner.' },
+    { question: 'Flyweight ile Singleton arasındaki fark nedir?', options: ['Fark yoktur', 'Flyweight daha hızlıdır', 'Singleton tek nesnedir, Flyweight’te her farklı değer için bir paylaşılan nesne olur'], answer: 2, why: 'Kedi için bir resim, köpek için bir resim. Amaç tek nesne tutmak değil, tekrarı kaldırmaktır.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Flyweight', url: 'https://refactoring.guru/design-patterns/flyweight' }],
+};
+
+export const chainOfResponsibility: Lesson = {
+  problem: 'Şirkette ekip lideri 1.000, müdür 20.000, direktör 100.000 liraya kadar masraf onaylayabiliyor. Bütün sınırlar tek bir fonksiyonda duruyor. Müdürün satırına üst sınır yazılmamış, bu yüzden 50.000 liralık masrafı müdür onayladı ve direktör hiç görmedi.',
+  idea: [
+    'Her kişi zincirin bir halkasıdır. Yalnızca iki şey bilir: kendi sınırını ve kendinden sonrakini.',
+    'İstek ilk halkaya verilir. Halka ya yanıtlar ya da bir sonrakine geçirir. İsteği gönderen, kimin yanıtlayacağını bilmez.',
+    'Zincirin sonunu unutma. Kimse yanıtlamazsa ne olacağı belli olmalı. Buradaki örnek “nobody” döndürüyor.',
+  ],
+  bad: 'Bütün sınırlar ve sıraları tek fonksiyonda. İkinci koşul her şeyi yakalıyor, üçüncüye hiç gelinmiyor.',
+  good: 'Herkes yalnızca kendi sınırına bakıyor. Sınırını aşan masraf kendiliğinden bir sonrakine gidiyor.',
+  avoidWhen: [
+    'Yanıtlayacak kişi baştan belliyse. Onu doğrudan çağırmak daha açıktır.',
+    'Halkalar az ve hiç değişmiyorsa. Üç satırlık doğru bir if zinciri okumak daha kolaydır.',
+  ],
+  quiz: [
+    { question: 'Zincirdeki müdür, direktör hakkında ne bilir?', options: ['Sınırını', 'Adını ve sınırını', 'Yalnızca kendinden sonra bir halka olduğunu'], answer: 2, why: 'Bu sayede araya yeni bir halka girdiğinde müdürün kodu değişmez.' },
+    { question: 'Müdür ile direktör arasına bölge müdürü geliyor. Ne değişir?', options: ['Zincirin kurulduğu yer', 'Bütün halkaların kodu', 'Masrafı gönderen ekran'], answer: 0, why: 'Yeni halka araya bağlanır. Diğer halkalar ve gönderen aynı kalır.' },
+    { question: 'Hangisi bu pattern’e benzer çalışır?', options: ['Fotoğrafa üst üste çerçeve ve tarih eklemek', 'Destek talebinin önce bota, çözülmezse temsilciye, o da çözemezse uzmana gitmesi', 'Bütün abonelere aynı anda haber vermek'], answer: 1, why: 'Talep, yanıtlayabilen birini bulana kadar ilerliyor. Çerçeve eklemek Decorator, haber vermek Observer’dır.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Chain of Responsibility', url: 'https://refactoring.guru/design-patterns/chain-of-responsibility' }],
+};
+
+export const command: Lesson = {
+  problem: 'Kullanıcı alışveriş listesinden sütü yanlışlıkla sildi ve geri al’a bastı. Hiçbir şey olmadı. Geri alma kodu yalnızca son eklenen maddeyi biliyordu, silme sonradan eklenmiş ve burası unutulmuştu.',
+  idea: [
+    'Yapılan işi bir nesneye çevir. Remove nesnesi neyi, hangi sıradan sildiğini hatırlar. Bu yüzden onu geri koyabilir.',
+    'Geçmiş, yapılmış komutların listesidir. Geri al denince sonuncuyu alır ve undo() der. Komutun ne iş yaptığını bilmesi gerekmez.',
+    'İş nesne olunca başka şeyler de yapılabilir: sıraya koymak, sonra çalıştırmak, kayda geçirmek. Düğme ve klavye kısayolu da aynı komutu kullanabilir.',
+  ],
+  bad: 'Geri alma ayrı bir yerde ve yalnızca eklemeyi tanıyor. Her yeni işlem burada da hatırlanmak zorunda.',
+  good: 'Her işlem kendi geri alınışını da taşıyor. Yeni işlem eklerken geçmişe dokunulmuyor.',
+  avoidWhen: [
+    'Geri alma, sıraya koyma veya kayıt gerekmiyorsa. Düz bir metot çağrısı yeterlidir.',
+    'İşlemin geri dönüşü yoksa. Gönderilmiş bir e-posta undo() ile geri gelmez.',
+  ],
+  quiz: [
+    { question: 'Remove komutu neden sırayı da hatırlıyor?', options: ['Daha hızlı silmek için', 'Geri alınınca maddeyi eski yerine koymak için', 'Listeyi alfabetik tutmak için'], answer: 1, why: 'Yalnızca adını bilseydi süt listenin sonuna eklenirdi, eski yerine değil.' },
+    { question: 'Uygulamaya “maddeyi yeniden adlandır” işlemi geliyor. Command ile ne yaparsın?', options: ['run() ve undo() içeren bir Rename sınıfı eklerim', 'History sınıfına bir koşul eklerim', 'Add sınıfına yeniden adlandırmayı da eklerim'], answer: 0, why: 'History her komutu aynı şekilde kullanır. Yeni işlem yeni bir sınıftır.' },
+    { question: 'Command ile Strategy arasındaki fark nedir?', options: ['Command yalnızca düğmelerde kullanılır', 'Strategy geri alınabilir, Command alınamaz', 'Strategy bir işin nasıl yapılacağını seçer, Command yapılacak işin kendisini saklar'], answer: 2, why: 'Komut saklanır, sıraya girer ve geri alınır. Strateji ise aynı iş için takılan bir kuraldır.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Command', url: 'https://refactoring.guru/design-patterns/command' }],
+};
+
+export const state: Lesson = {
+  problem: 'Sipariş kargoya verildi. Müşteri iptal düğmesine bastı, 900 lira iade edildi ve paket de kapıya geldi. Siparişte paid, shipped ve cancelled diye üç ayrı bayrak vardı. İptal kodunda shipped kontrolü unutulmuştu, bu yüzden sipariş aynı anda hem yolda hem iptaldi.',
+  idea: [
+    'Üç evet/hayır bayrağı sekiz birleşim eder ama gerçekte yalnızca birkaçı anlamlıdır. State’te sipariş her an tek bir durumdadır, anlamsız birleşim oluşamaz.',
+    'Her durum bir sınıftır ve o durumda neyin mümkün olduğunu bilir. Shipped iptali reddeder, Paid ise parayı iade edip Cancelled durumuna geçer.',
+    'Strategy’ye benzer, ikisinde de iş içerideki bir nesneye verilir. Strategy’yi dışarısı seçer. State’te ise durumlar birbirine kendisi geçer.',
+  ],
+  bad: 'Durum üç bayrağa dağılmış. Her metot hepsini doğru kontrol etmek zorunda, biri unutulunca para gidiyor.',
+  good: 'Sipariş tek bir durumda. Kargodaki siparişin iptal isteğini Shipped durumu geri çeviriyor.',
+  avoidWhen: [
+    'İki üç durum varsa ve davranış neredeyse aynıysa. Tek bir alan ve kısa bir koşul yeter.',
+    'Durumlar arasında geçiş yoksa. Yalnızca seçilen bir kural varsa Strategy daha uygundur.',
+  ],
+  quiz: [
+    { question: 'Üç ayrı bayrak yerine tek bir durum tutmanın en büyük kazancı nedir?', options: ['Daha az bellek', 'Hem yolda hem iptal gibi anlamsız birleşimler oluşamaz', 'Metotların daha kısa adları olur'], answer: 1, why: 'Bayraklar birbirinden habersizdir. Tek durum olunca çelişki yazılamaz.' },
+    { question: '“Teslim edildi” durumu geliyor ve bu durumda iade mümkün. State ile ne yaparsın?', options: ['Bütün metotlara delivered koşulu eklerim', 'Order sınıfına yeni bir bayrak eklerim', 'Delivered sınıfını yazar, Shipped’den ona geçiş eklerim'], answer: 2, why: 'Yeni durumun kuralları tek sınıfta toplanır. Yalnızca ona geçen durum değişir.' },
+    { question: 'State ile Strategy arasındaki fark nedir?', options: ['State’te durumlar bir sonraki duruma kendisi geçebilir', 'Strategy yalnızca ödemede kullanılır', 'State tek sınıfla yazılır'], answer: 0, why: 'Stratejiler birbirini tanımaz. Durumlar ise sıradakinin hangisi olduğunu bilir.' },
+  ],
+  further: [{ label: 'Refactoring Guru: State', url: 'https://refactoring.guru/design-patterns/state' }],
+};
+
+export const templateMethod: Lesson = {
+  problem: 'Telefonda yer açmak için fotoğraflar buluta kopyalanıp telefondan siliniyor. Hafıza kartı için yazılan sürüm, silmeden önce hepsinin kopyalandığını kontrol ediyordu. Bulut sürümünde bu adım unutuldu. Bağlantı koptu, 3 fotoğraftan 2’si kayboldu.',
+  idea: [
+    'İki sürümün adımları aynı: kopyala, kontrol et, sil. Değişen yalnızca kopyalama. Ortak sıra üst sınıfta bir kez yazılır.',
+    'Alt sınıf yalnızca copy() adımını doldurur. Kontrol etmeyi unutamaz, çünkü o adımı yazan kendisi değildir.',
+    'Factory Method, bunun özel bir hâlidir: alt sınıfa bırakılan adım bir nesne kurmaktır. Go ve Rust’ta sınıf kalıtımı yok. Aynı fikir orada arayüz veya trait ile yazılır.',
+  ],
+  bad: 'Her sürüm bütün adımları kendisi yazmış. Bulut sürümü kontrolü atlamış ve telefondaki fotoğrafları silmiş.',
+  good: 'Sıra tek yerde. Kopya eksikse silme adımına hiç gelinmiyor, hangi sürüm olursa olsun.',
+  avoidWhen: [
+    'Sürümlerin adımları farklı sıradaysa. Ortak akışa sığdırmak için bayraklar eklemeye başlarsın.',
+    'Çok sayıda adım alt sınıfa bırakılıyorsa. Küçük parçaları dışarıdan vermek, yani Strategy, daha rahat olur.',
+  ],
+  quiz: [
+    { question: 'Template Method’da adımların sırasını kim belirler?', options: ['Üst sınıf', 'Alt sınıf', 'Metodu çağıran kod'], answer: 0, why: 'Alt sınıf yalnızca boş bırakılan adımları doldurur.' },
+    { question: 'USB belleğe yedekleme geliyor. Ne yazarsın?', options: ['Kopyalama, kontrol ve silme adımlarının hepsini', 'Üst sınıfa USB koşulu', 'Yalnızca copy() adımını içeren bir alt sınıf'], answer: 2, why: 'Kontrol ve silme üst sınıftan hazır gelir.' },
+    { question: 'Aynı işi kalıtım olmadan yapmak istersen ne kullanırsın?', options: ['Singleton', 'Değişen adımı dışarıdan verilen bir nesne, yani Strategy', 'Prototype'], answer: 1, why: 'Go örneği tam olarak bunu yapıyor: sıra bir fonksiyonda, kopyalayan dışarıdan geliyor.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Template Method', url: 'https://refactoring.guru/design-patterns/template-method' }],
+};
+
+export const memento: Lesson = {
+  problem: 'Oyuncu 7. bölümde, 350 altınla oyunu kaydetti. Yüklediğinde bölüm doğruydu ama altın 0’dı. Kayıt menüsü oyunun alanlarını tek tek kopyalıyordu. Altın oyuna sonradan eklendi, menüye eklemeyi kimse hatırlamadı.',
+  idea: [
+    'Neyin kaydedileceğini en iyi oyunun kendisi bilir. Kaydı o çıkarır, geri yüklemeyi de o yapar.',
+    'Kayıt kapalı bir kutudur. Menü onu saklar, sıraya koyar, geri verir ama içine bakmaz. Böylece oyunun iç yapısı değişse de menü aynı kalır.',
+    'Kayıt, alındığı andaki hâli korumalıdır. İçinde sonradan değişen bir liste varsa listenin kendisini değil, kopyasını sakla.',
+  ],
+  bad: 'Kayıt menüsü oyunun içini biliyor. Oyuna yeni bir alan gelince menü sessizce eksik kaydediyor.',
+  good: 'Oyun kendi kaydını çıkarıyor. Menü yalnızca kayıtları tutuyor.',
+  avoidWhen: [
+    'Durum çok büyükse ve sık kaydediliyorsa. Her seferinde tam kopya almak belleği doldurur.',
+    'Geri almak için yapılan işin tersini uygulamak kolaysa. O zaman Command daha hafiftir.',
+  ],
+  quiz: [
+    { question: 'Kayıt menüsü, kaydın içinde ne olduğunu bilmeli mi?', options: ['Evet, yoksa saklayamaz', 'Hayır, yalnızca saklar ve geri verir', 'Yalnızca bölüm numarasını bilmeli'], answer: 1, why: 'İçini bilseydi oyundaki her yeni alan menüyü de değiştirirdi.' },
+    { question: 'Oyuna çanta geliyor ve içinde bir eşya listesi var. save() ne yapmalı?', options: ['Listenin kopyasını saklamalı', 'Aynı listeyi kayda koymalı', 'Menüden listeyi istemeli'], answer: 0, why: 'Aynı liste paylaşılırsa kayıttan sonra alınan eşyalar eski kayda da girer.' },
+    { question: 'Hangisi Memento yerine Command ile daha kolay çözülür?', options: ['Oyunu bir bölümün başına döndürmek', 'Ayarların tamamını eski hâline almak', 'Listeden silinen tek maddeyi geri koymak'], answer: 2, why: 'Tek maddeyi geri koymak için bütün listeyi saklamaya gerek yok, yapılan işin tersi yeter.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Memento', url: 'https://refactoring.guru/design-patterns/memento' }],
+};
+
+export const mediator: Lesson = {
+  problem: 'Evin elektriği 3500 watt kaldırıyor. Su ısıtıcısı çalışmadan önce fırının kapalı olduğuna bakıyordu. Sonra eve çamaşır makinesi geldi, ısıtıcı onu tanımıyordu. İkisi birlikte çalıştı, sigorta attı.',
+  idea: [
+    'Her cihaz diğerlerini tanırsa bağlantılar hızla artar: 3 cihazda 3, 10 cihazda 45 ikili. Yeni gelen cihazı hepsine öğretmek gerekir.',
+    'Mediator ortaya girer. Cihaz yalnızca panoya sorar: “Çalışabilir miyim?” Toplamı bilen ve karar veren panodur.',
+    'Observer’dan farkı, karar vermesidir. Observer olanı duyurur ve kimin ne yaptığıyla ilgilenmez. Mediator ise kimin ne yapacağını düzenler.',
+  ],
+  bad: 'Cihazlar birbirini tek tek tanıyor. Sonradan gelen çamaşır makinesi ısıtıcıya öğretilmemiş.',
+  good: 'Cihazlar yalnızca panoyu tanıyor. Pano toplamı hesaplıyor ve ısıtıcıyı bekletiyor.',
+  avoidWhen: [
+    'Yalnızca iki nesne konuşuyorsa. Araya üçüncüsünü koymak işi uzatır.',
+    'Bütün kurallar tek mediator’a yığılıyorsa. Zamanla God Object olur, konulara göre bölmek gerekir.',
+  ],
+  quiz: [
+    { question: 'Eve klima geliyor. Mediator ile hangi cihazların kodu değişir?', options: ['Hepsi', 'Yalnızca su ısıtıcısı', 'Hiçbiri'], answer: 2, why: 'Klima da panoya sorar. Diğer cihazlar onun varlığından haberdar bile olmaz.' },
+    { question: 'Mediator’ın en bilinen tehlikesi nedir?', options: ['Her kuralı toplayıp God Object’e dönüşmesi', 'Yalnızca bir cihazla çalışması', 'Cihazların birbirini tanımak zorunda kalması'], answer: 0, why: 'Karar vermek tek yerde toplandığı için o yer kolayca şişer.' },
+    { question: 'Hangisi mediator gibi çalışır?', options: ['Bir gazetenin abonelerine gönderilmesi', 'Uçakların birbiriyle değil, kuleyle konuşup iniş sırası alması', 'Bir belgenin kopyalanması'], answer: 1, why: 'Kule sırayı belirler, uçaklar birbirini tanımaz. Gazete Observer’a, kopya Prototype’a benzer.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Mediator', url: 'https://refactoring.guru/design-patterns/mediator' }],
+};
+
+export const iterator: Lesson = {
+  problem: 'Doğum günü daveti rehberdeki herkese gidecekti. Rehber kişileri sayfa sayfa tutuyordu ve daveti yazan kişi bunu bilmiyordu. Kod yalnızca ilk sayfayı gezdi. 5 kişiden 3’ü davet almadı.',
+  idea: [
+    'Koleksiyonun içi sayfa, ağaç veya düz liste olabilir. Onu gezen kod bunu bilmemeli, yalnızca “sıradaki” demeli.',
+    'Kaldığı yeri gezen nesne bilir: şu an hangi sayfadayım, kaçıncı kişideyim? Sayfa bitince sonrakine kendisi geçer.',
+    'Çoğu dilde hazırdır: for döngüsü zaten iterator kullanır. Kendi koleksiyonuna bunu öğretirsen herkes onu sıradan bir liste gibi gezer.',
+  ],
+  bad: 'Gezen kod sayfaları bilmek zorunda. Yalnızca ilk sayfayı geziyor ve hata vermiyor.',
+  good: 'Rehber kendini gezdiriyor. Davet kodu sayfalardan habersiz, herkese ulaşıyor.',
+  avoidWhen: [
+    'Elinde zaten düz bir liste varsa. Dilin kendi döngüsü yeterlidir, ayrı sınıf yazma.',
+    'Gezerken koleksiyon değişecekse. Önce kopyasını al veya değişiklikleri sonraya bırak.',
+  ],
+  quiz: [
+    { question: 'Hangi sayfada kalındığını kim bilmeli?', options: ['Daveti gönderen kod', 'Iterator', 'Davet edilen kişi'], answer: 1, why: 'Kalınan yer gezmenin ayrıntısıdır. Dışarıda durursa her döngü onu yeniden yazar.' },
+    { question: 'Rehber artık kişileri sayfa yerine harflere göre tutuyor. Iterator varsa davet kodunda ne değişir?', options: ['Hiçbir şey', 'Döngünün içi', 'Harf sayısı eklenir'], answer: 0, why: 'Davet kodu yalnızca sıradaki kişiyi ister. İç düzen iterator’ın işidir.' },
+    { question: 'Iterator’ın bir faydası da nedir?', options: ['Kişileri şifrelemesi', 'Listeyi kısaltması', 'Bütün sayfaları baştan yüklemeden, gerektikçe ilerleyebilmesi'], answer: 2, why: 'Sıradaki kişi istenince sonraki sayfa alınabilir. Aradığını ilk sayfada bulursan gerisi hiç yüklenmez.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Iterator', url: 'https://refactoring.guru/design-patterns/iterator' }],
+};
+
+export const visitor: Lesson = {
+  problem: 'Tarif uygulamasında tarif ekranda gösteriliyor ve sesli okunuyor. Tariflere sonradan alerji uyarısı eklendi. Ekrana eklendi ama sesli okuma unutuldu. Hata da çıkmadı, uyarı sessizce atlandı. Telefonu dinleyerek yemek yapan kişi fıstığı duymadı.',
+  idea: [
+    'Parça türleri adım, süre ve uyarı. İşler göstermek ve okumak. Her iş, bütün türler için ne yapacağını söylemek zorunda.',
+    'Visitor bir iştir ve her tür için bir metodu vardır. Tür eklenince arayüze yeni metot gelir, onu yazmayan iş derlenmez.',
+    'Bedeli de budur: yeni iş eklemek kolay, yeni tür eklemek bütün işleri açtırır. Rust’ta enum ve match, C++’ta variant aynı güvenceyi daha az kodla verir.',
+  ],
+  bad: 'Her iş türleri kendisi ayırıyor. Tanımadığı tür gelince sessizce atlıyor.',
+  good: 'Reader her tür için ne diyeceğini yazmak zorunda. Alerji uyarısı atlanamıyor.',
+  avoidWhen: [
+    'Türler sık değişiyorsa. Her yeni tür bütün visitor’ları değiştirir.',
+    'Tek bir iş varsa. Metodu parçaların kendisine yazmak daha basittir.',
+  ],
+  quiz: [
+    { question: 'Tarifi yazdırılabilir dosyaya çevirme işi geliyor. Visitor ile ne yazarsın?', options: ['Step, Timer ve Allergy sınıflarına birer metot', 'Tek bir yeni visitor sınıfı', 'Yeni bir parça türü'], answer: 1, why: 'Yeni iş yeni bir visitor’dır. Parça sınıflarına dokunulmaz.' },
+    { question: 'Tarife “video” parçası ekleniyor. Ne olur?', options: ['Hiçbir şey değişmez', 'Yalnızca Printer değişir', 'Bütün visitor’lara video metodu eklemek gerekir'], answer: 2, why: 'Pattern’in bedeli budur, ama aynı zamanda güvencesidir. Kimse videoyu unutamaz.' },
+    { question: 'accept() metodu ne iş yapar?', options: ['Parça kendi türüne uyan visitor metodunu çağırır', 'Visitor’ın izni olup olmadığına bakar', 'Parçayı listeden siler'], answer: 0, why: 'Parça kendi türünü bilir. Böylece dışarıda tür kontrolü yapmaya gerek kalmaz.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Visitor', url: 'https://refactoring.guru/design-patterns/visitor' }],
+};
+
+export const interpreter: Lesson = {
+  problem: 'Fotoğraf uygulamasında etiketle arama var: “cat and sofa” yazınca ikisi de olan fotoğraflar geliyor. Kullanıcı “cat and not dog” yazdı ve sonuç boş çıktı. Kod yazıyı yalnızca “and” ile bölüyordu, “not dog” diye bir etiket aradı.',
+  idea: [
+    'Küçük bir dilin varsa her kuralını bir nesne yap: Tag, Not, And. Hepsi aynı soruyu yanıtlar: bu fotoğraf uyuyor mu?',
+    'Kurallar iç içe girer. Not içine Tag, And içine Not koyabilirsin. Bu yapı Composite’in aynısıdır.',
+    'Yazıyı kurallara çevirmek ayrı bir iştir, adı ayrıştırmadır (parsing). Pattern bununla ilgilenmez, kuralların nasıl çalıştığını anlatır.',
+  ],
+  bad: 'Arama dili bir yazı bölme işlemine sıkışmış. Yeni bir kelime gelince onu etiket sanıyor.',
+  good: 'Her kural kendi sınıfında. “not” geldiğinde Not kuralı içindekinin tersini söylüyor.',
+  avoidWhen: [
+    'Dil büyüyorsa. Parantez, öncelik ve fonksiyon gerekiyorsa hazır bir ayrıştırıcı kullan.',
+    'Seçenekler belliyse. Birkaç onay kutusu, yazılan bir dilden daha kolaydır.',
+  ],
+  quiz: [
+    { question: '“cat and not dog” hangi yapıya çevrilir?', options: ['And(Tag(cat), Not(Tag(dog)))', 'Not(And(Tag(cat), Tag(dog)))', 'Tag(cat and not dog)'], answer: 0, why: '“not” yalnızca dog için geçerli. İkincisi kedi ile köpeğin birlikte olmadığı her fotoğrafı getirirdi.' },
+    { question: 'Dile “or” geliyor. Kurallarda ne değişir?', options: ['Tag, Not ve And sınıfları', 'Hiçbir şey, kendiliğinden çalışır', 'Yeni bir Or sınıfı gelir, var olan kurallar aynı kalır'], answer: 2, why: 'Or da matches() sorusunu yanıtlar. Yazıyı çeviren kısmın da “or” kelimesini öğrenmesi gerekir.' },
+    { question: 'Interpreter hangi pattern’in yapısını kullanır?', options: ['Singleton', 'Composite', 'Adapter'], answer: 1, why: 'Kurallar başka kuralları içinde taşır ve hepsi aynı arayüzü sağlar.' },
+  ],
+  further: [{ label: 'Refactoring Guru: tüm katalog (Interpreter’ı anlatmıyor)', url: 'https://refactoring.guru/design-patterns/catalog' }],
+};

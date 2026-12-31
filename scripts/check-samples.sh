@@ -16,7 +16,7 @@ for f in src/content/samples/*/*."$1".txt; do
   file=$d/sample.$ext; cp "$f" "$file"
   case $ext in
     java) tool=javac; run() { javac -d "$d/out" "$file" 2>&1 | grep -v '^Picked up'; return "${PIPESTATUS[0]}"; } ;;
-    go) tool=go; run() { (cd "$d" && printf 'module sample\ngo 1.21\n' > go.mod && go vet . && test -z "$(gofmt -l .)"); } ;;
+    go) tool=go; run() { (cd "$d" && printf 'module sample\ngo 1.23\n' > go.mod && go vet . && test -z "$(gofmt -l .)"); } ;;
     cpp) tool=g++; run() { g++ -std=c++17 -Wall -fsyntax-only "$file"; } ;;
     rs) tool=rustc; run() { rustc --edition 2021 --crate-type lib --emit=metadata --out-dir "$d" -D warnings -A dead_code "$file"; } ;;
     py) tool=python3; run() { python3 -I "$file"; } ;;

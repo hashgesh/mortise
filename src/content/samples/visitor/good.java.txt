@@ -1,0 +1,41 @@
+import java.util.List;
+
+// Visitor: her parça türü için bir metot. Biri eksikse kod derlenmez
+interface Visitor {
+    void step(String text);
+    void timer(int minutes);
+    void allergy(String food);
+}
+
+interface Part { void accept(Visitor visitor); }
+
+record Step(String text) implements Part {
+    public void accept(Visitor visitor) { visitor.step(text); }
+}
+
+record Timer(int minutes) implements Part {
+    public void accept(Visitor visitor) { visitor.timer(minutes); }
+}
+
+record Allergy(String food) implements Part {
+    public void accept(Visitor visitor) { visitor.allergy(food); }
+}
+
+class Printer implements Visitor {
+    public void step(String text) { System.out.println(text); }
+    public void timer(int minutes) { System.out.println(minutes + " min"); }
+    public void allergy(String food) { System.out.println("! " + food); }
+}
+
+class Reader implements Visitor {
+    public void step(String text) { System.out.println("say: " + text); }
+    public void timer(int minutes) { System.out.println("say: wait " + minutes + " minutes"); }
+    public void allergy(String food) { System.out.println("say: careful, contains " + food); }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Reader reader = new Reader();
+        for (Part part : List.of(new Allergy("peanuts"), new Step("Mix"), new Timer(20))) part.accept(reader);
+    }
+}

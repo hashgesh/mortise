@@ -1,0 +1,19 @@
+from collections.abc import Iterable, Iterator
+
+
+class Contacts:
+    def __init__(self) -> None:
+        self._pages = [["Ada", "Deniz"], ["Can", "Elif"], ["Mert"]]
+
+    # Iterator: sayfaları kendisi gezer, dışarıya tek tek kişi verir
+    def __iter__(self) -> Iterator[str]:
+        for page in self._pages:
+            yield from page
+
+
+def invite(contacts: Iterable[str]) -> None:
+    for name in contacts:
+        print(f"Invite {name}")
+
+
+invite(Contacts())  # 5 kişinin hepsi

@@ -1,0 +1,30 @@
+// Interpreter: dilin her kuralı küçük bir sınıf
+interface Rule {
+  matches(tags: string[]): boolean;
+}
+
+class Tag implements Rule {
+  constructor(private name: string) {}
+  matches(tags: string[]) { return tags.includes(this.name); }
+}
+
+class Not implements Rule {
+  constructor(private rule: Rule) {}
+  matches(tags: string[]) { return !this.rule.matches(tags); }
+}
+
+class And implements Rule {
+  constructor(private rules: Rule[]) {}
+  matches(tags: string[]) { return this.rules.every((rule) => rule.matches(tags)); }
+}
+
+// Yazıyı kurallara çevirir: "cat and not dog" → And(Tag, Not(Tag))
+function parse(query: string): Rule {
+  const parts = query.split(' and ');
+  if (parts.length > 1) return new And(parts.map(parse));
+  return query.startsWith('not ') ? new Not(parse(query.slice(4))) : new Tag(query);
+}
+
+const photos = [['cat'], ['cat', 'dog'], ['cat', 'sofa']];
+const rule = parse('cat and not dog');
+console.log(photos.filter((tags) => rule.matches(tags)).length); // 2

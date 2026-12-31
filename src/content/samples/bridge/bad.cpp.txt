@@ -1,0 +1,11 @@
+#include <iostream>
+#include <string>
+
+struct AlarmSms { void send(const std::string& text) { std::cout << "SMS: ALARM! " << text << "\n"; } };
+struct AlarmEmail { void send(const std::string& text) { std::cout << "Email: ALARM! " << text << "\n"; } };
+struct AlarmApp { void send(const std::string& text) { std::cout << "App: ALARM! " << text << "\n"; } };
+
+// Her tür ile her kanal için ayrı bir sınıf gerekiyor
+struct ReminderSms { void send(const std::string& text) { std::cout << "SMS: Reminder: " << text << "\n"; } };
+struct ReminderEmail { void send(const std::string& text) { std::cout << "Email: Reminder: " << text << "\n"; } };
+// ReminderApp unutulmuş

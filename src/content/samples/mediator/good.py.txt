@@ -1,0 +1,36 @@
+from __future__ import annotations
+
+
+# Mediator: cihazların ortak kuralı yalnızca burada
+class Panel:
+    def __init__(self, limit: int):
+        self.limit = limit
+        self.running: set[Device] = set()
+
+    def request(self, device: Device) -> bool:
+        if sum(d.watts for d in self.running) + device.watts > self.limit:
+            return False
+        self.running.add(device)
+        return True
+
+    def release(self, device: Device) -> None:
+        self.running.discard(device)
+
+
+# Cihaz diğerlerini değil, yalnızca panoyu tanıyor
+class Device:
+    def __init__(self, name: str, watts: int, panel: Panel):
+        self.name = name
+        self.watts = watts
+        self.panel = panel
+
+    def start(self) -> None:
+        print(self.name, "on" if self.panel.request(self) else "waiting")
+
+    def stop(self) -> None:
+        self.panel.release(self)
+
+
+panel = Panel(3500)
+Device("Washer", 2200, panel).start()  # on
+Device("Kettle", 2000, panel).start()  # waiting

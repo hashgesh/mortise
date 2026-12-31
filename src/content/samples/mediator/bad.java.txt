@@ -1,0 +1,22 @@
+class Oven { boolean on; }
+
+class Washer { boolean on; }
+
+// Su ısıtıcısı diğer cihazları tek tek tanıyor, sonradan gelen Washer unutulmuş
+class Kettle {
+    boolean on;
+    private final Oven oven;
+
+    Kettle(Oven oven) { this.oven = oven; }
+
+    void start() { if (!oven.on) on = true; }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Washer washer = new Washer();
+        Kettle kettle = new Kettle(new Oven());
+        washer.on = true; // 2200 W
+        kettle.start(); // 2000 W daha: 3500 W sınırı aşıldı, sigorta attı
+    }
+}

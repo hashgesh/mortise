@@ -1,0 +1,27 @@
+class AlarmSms:
+    def send(self, text: str) -> None:
+        print(f"SMS: ALARM! {text}")
+
+
+class AlarmEmail:
+    def send(self, text: str) -> None:
+        print(f"Email: ALARM! {text}")
+
+
+class AlarmApp:
+    def send(self, text: str) -> None:
+        print(f"App: ALARM! {text}")
+
+
+# Her tür ile her kanal için ayrı bir sınıf gerekiyor
+class ReminderSms:
+    def send(self, text: str) -> None:
+        print(f"SMS: Reminder: {text}")
+
+
+class ReminderEmail:
+    def send(self, text: str) -> None:
+        print(f"Email: Reminder: {text}")
+
+
+# ReminderApp unutulmuş

@@ -1,0 +1,23 @@
+class Step { constructor(readonly text: string) {} }
+class Timer { constructor(readonly minutes: number) {} }
+class Allergy { constructor(readonly food: string) {} } // Sonradan eklendi
+
+type Part = Step | Timer | Allergy;
+
+function print(parts: Part[]) {
+  for (const part of parts) {
+    if (part instanceof Step) console.log(part.text);
+    else if (part instanceof Timer) console.log(`${part.minutes} min`);
+    else console.log(`! ${part.food}`);
+  }
+}
+
+// Allergy burada unutulmuş, hata da vermiyor
+function readAloud(parts: Part[]) {
+  for (const part of parts) {
+    if (part instanceof Step) console.log(`say: ${part.text}`);
+    else if (part instanceof Timer) console.log(`say: wait ${part.minutes} minutes`);
+  }
+}
+
+readAloud([new Allergy('peanuts'), new Step('Mix'), new Timer(20)]);

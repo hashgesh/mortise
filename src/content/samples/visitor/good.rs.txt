@@ -1,0 +1,28 @@
+// Rust'ta visitor'ın yerini enum ve match tutar
+enum Part {
+    Step(String),
+    Timer(u32),
+    Allergy(String),
+}
+
+fn print(part: &Part) {
+    match part {
+        Part::Step(text) => println!("{text}"),
+        Part::Timer(minutes) => println!("{minutes} min"),
+        Part::Allergy(food) => println!("! {food}"),
+    }
+}
+
+// _ kolu yok: yeni bir tür eklenince burası derlenmez, unutulamaz
+fn read_aloud(part: &Part) {
+    match part {
+        Part::Step(text) => println!("say: {text}"),
+        Part::Timer(minutes) => println!("say: wait {minutes} minutes"),
+        Part::Allergy(food) => println!("say: careful, contains {food}"),
+    }
+}
+
+fn demo() {
+    let recipe = [Part::Allergy("peanuts".into()), Part::Step("Mix".into()), Part::Timer(20)];
+    recipe.iter().for_each(read_aloud);
+}

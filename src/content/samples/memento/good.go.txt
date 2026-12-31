@@ -1,0 +1,24 @@
+package game
+
+type progress struct{ level, coins int }
+
+type Game struct{ now progress }
+
+func (g *Game) Play() { g.now = progress{7, 350} }
+
+// Memento: alanı küçük harfle başlar, başka paketler içini göremez
+type Save struct{ at progress }
+
+func (g *Game) Save() Save  { return Save{g.now} }
+func (g *Game) Load(s Save) { g.now = s.at }
+
+// Menü yalnızca kayıtları saklar
+type SaveMenu struct{ saves []Save }
+
+func (m *SaveMenu) Save(g *Game) { m.saves = append(m.saves, g.Save()) }
+
+func (m *SaveMenu) Load(g *Game) {
+	if len(m.saves) > 0 {
+		g.Load(m.saves[len(m.saves)-1])
+	}
+}

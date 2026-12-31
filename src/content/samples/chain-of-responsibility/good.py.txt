@@ -1,0 +1,21 @@
+from __future__ import annotations
+
+
+# Her halka ya onaylar ya da isteği bir sonrakine verir
+class Approver:
+    def __init__(self, title: str, limit: int, next: Approver | None = None):
+        self.title = title
+        self.limit = limit
+        self.next = next
+
+    def approve(self, amount: int) -> str:
+        if amount <= self.limit:
+            return self.title
+        return self.next.approve(amount) if self.next else "nobody"
+
+
+director = Approver("director", 100_000)
+manager = Approver("manager", 20_000, director)
+first = Approver("team lead", 1_000, manager)
+
+print(first.approve(50_000))  # director

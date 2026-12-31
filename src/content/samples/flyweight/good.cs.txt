@@ -1,0 +1,29 @@
+// Flyweight: ortak ve hiç değişmeyen kısım bir kez yüklenir
+class Images
+{
+    private readonly Dictionary<string, byte[]> loaded = new();
+
+    public byte[] Get(string name)
+    {
+        if (!loaded.TryGetValue(name, out var image)) loaded[name] = image = Load(name);
+        return image;
+    }
+
+    private static byte[] Load(string name)
+    {
+        Console.WriteLine($"load {name}");
+        return new byte[2_000];
+    }
+}
+
+// Mesaja özel olan yalnızca gönderen
+record Sticker(byte[] Image, string Sender);
+
+class Demo
+{
+    public static List<Sticker> Run()
+    {
+        var images = new Images();
+        return Enumerable.Range(0, 1000).Select(_ => new Sticker(images.Get("cat"), "Ada")).ToList(); // 1 resim
+    }
+}

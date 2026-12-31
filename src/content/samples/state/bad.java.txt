@@ -1,0 +1,21 @@
+class Order {
+    private boolean paid, shipped, cancelled;
+
+    void pay() { paid = true; }
+    void ship() { if (paid) shipped = true; }
+
+    // shipped kontrolü unutulmuş: hem yolda hem iptal olabiliyor
+    void cancel() {
+        cancelled = true;
+        if (paid) System.out.println("Refund 900");
+    }
+
+    String status() { return "shipped: " + shipped + ", cancelled: " + cancelled; }
+
+    public static void main(String[] args) {
+        Order order = new Order();
+        order.pay();
+        order.ship();
+        order.cancel(); // Refund 900, paket yolda
+    }
+}

@@ -1,0 +1,23 @@
+abstract class Backup
+{
+    // Template method: adımlar ve sıraları burada, alt sınıf değiştiremez
+    public void Run(List<string> photos)
+    {
+        var copied = Copy(photos);
+        if (copied != photos.Count) throw new IOException("Copy failed, nothing was deleted");
+        Console.WriteLine($"delete {photos.Count} from phone");
+    }
+
+    // Alt sınıfın doldurduğu tek adım
+    protected abstract int Copy(List<string> photos);
+}
+
+class CardBackup : Backup
+{
+    protected override int Copy(List<string> photos) => photos.Count;
+}
+
+class CloudBackup : Backup
+{
+    protected override int Copy(List<string> photos) => 1; // Bağlantı koptu
+}

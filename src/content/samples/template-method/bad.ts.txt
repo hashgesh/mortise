@@ -1,0 +1,17 @@
+class CardBackup {
+  run(photos: string[]) {
+    const copied = photos.map((photo) => `card/${photo}`);
+    if (copied.length !== photos.length) throw new Error('Copy failed');
+    console.log(`delete ${photos.length} from phone`);
+  }
+}
+
+class CloudBackup {
+  run(photos: string[]) {
+    const copied = photos.slice(0, 1).map((photo) => `cloud/${photo}`); // Bağlantı koptu
+    // Kontrol adımı burada unutulmuş
+    console.log(`${copied.length} copied, delete ${photos.length} from phone`);
+  }
+}
+
+new CloudBackup().run(['beach', 'sunset', 'family']); // 1 copied, delete 3 from phone

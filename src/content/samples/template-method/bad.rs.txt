@@ -1,0 +1,21 @@
+struct CardBackup;
+impl CardBackup {
+    fn run(&self, photos: &[&str]) -> Result<(), String> {
+        let copied: Vec<String> = photos.iter().map(|photo| format!("card/{photo}")).collect();
+        if copied.len() != photos.len() {
+            return Err("Copy failed".into());
+        }
+        println!("delete {} from phone", photos.len());
+        Ok(())
+    }
+}
+
+struct CloudBackup;
+impl CloudBackup {
+    fn run(&self, photos: &[&str]) -> Result<(), String> {
+        let copied = 1; // Bağlantı koptu
+        // Kontrol adımı burada unutulmuş
+        println!("{copied} copied, delete {} from phone", photos.len());
+        Ok(())
+    }
+}

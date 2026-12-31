@@ -1,0 +1,17 @@
+import java.util.List;
+
+class CardBackup {
+    void run(List<String> photos) {
+        int copied = photos.size();
+        if (copied != photos.size()) throw new IllegalStateException("Copy failed");
+        System.out.println("delete " + photos.size() + " from phone");
+    }
+}
+
+class CloudBackup {
+    void run(List<String> photos) {
+        int copied = 1; // Bağlantı koptu
+        // Kontrol adımı burada unutulmuş
+        System.out.println(copied + " copied, delete " + photos.size() + " from phone");
+    }
+}

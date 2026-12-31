@@ -34,3 +34,12 @@ export const Box = ({ x, y, w, h = 34, text, fill, bad, size = 13 }: { x: number
     <text x={w / 2} y={h / 2 + size * 0.36} textAnchor="middle" fontSize={size} fontWeight="600" fill={bad ? red : ink}>{text}</text>
   </g>
 );
+
+export const Cat = ({ x, y, size = 1 }: { x: number; y: number; size?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${size})`}>
+    <path d="M-13-4l-1-13 9 6h10l9-6-1 13z" fill="#f08c00" stroke={ink} strokeWidth="1.6" strokeLinejoin="round" />
+    <ellipse rx="14" ry="12" fill="#f08c00" stroke={ink} strokeWidth="1.6" />
+    <circle cx="-5" cy="-2" r="1.8" fill={ink} /><circle cx="5" cy="-2" r="1.8" fill={ink} />
+    <path d="M-4 4q2 3 4 0q2 3 4 0" fill="none" stroke={ink} strokeWidth="1.5" strokeLinecap="round" />
+  </g>
+);

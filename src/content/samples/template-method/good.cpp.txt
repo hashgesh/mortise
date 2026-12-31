@@ -1,0 +1,29 @@
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using Photos = std::vector<std::string>;
+
+class Backup {
+public:
+    virtual ~Backup() = default;
+
+    // Template method: adımlar ve sıraları burada, alt sınıf değiştiremez
+    void run(const Photos& photos) {
+        if (copy(photos) != photos.size()) throw std::runtime_error("Copy failed, nothing was deleted");
+        std::cout << "delete " << photos.size() << " from phone\n";
+    }
+
+private:
+    // Alt sınıfın doldurduğu tek adım
+    virtual std::size_t copy(const Photos& photos) = 0;
+};
+
+class CardBackup : public Backup {
+    std::size_t copy(const Photos& photos) override { return photos.size(); }
+};
+
+class CloudBackup : public Backup {
+    std::size_t copy(const Photos&) override { return 1; } // Bağlantı koptu
+};

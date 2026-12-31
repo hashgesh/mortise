@@ -1,0 +1,27 @@
+interface IChannel { void Deliver(string text); }
+
+class Sms : IChannel { public void Deliver(string text) => Console.WriteLine($"SMS: {text}"); }
+class Email : IChannel { public void Deliver(string text) => Console.WriteLine($"Email: {text}"); }
+class App : IChannel { public void Deliver(string text) => Console.WriteLine($"App: {text}"); }
+
+// Bridge: mesajın türü, kanalı içinde taşır ve ondan ayrı büyür
+abstract class Message(IChannel channel)
+{
+    protected IChannel Channel { get; } = channel;
+    public abstract void Send(string text);
+}
+
+class Alarm(IChannel channel) : Message(channel)
+{
+    public override void Send(string text) => Channel.Deliver($"ALARM! {text}");
+}
+
+class Reminder(IChannel channel) : Message(channel)
+{
+    public override void Send(string text) => Channel.Deliver($"Reminder: {text}");
+}
+
+class Demo
+{
+    public static void Run() => new Reminder(new App()).Send("Dentist at 10");
+}

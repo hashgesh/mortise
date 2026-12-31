@@ -1,0 +1,46 @@
+from __future__ import annotations
+
+from typing import Protocol
+
+
+# State: her durum, kendisinde neyin mümkün olduğunu bilir
+class State(Protocol):
+    def ship(self) -> State: ...
+    def cancel(self) -> State: ...
+
+
+class Paid:
+    def ship(self) -> State:
+        return Shipped()
+
+    def cancel(self) -> State:
+        print("Refund 900")
+        return Cancelled()
+
+
+class Shipped:
+    def ship(self) -> State:
+        raise ValueError("Already shipped")
+
+    def cancel(self) -> State:
+        raise ValueError("On its way, return it instead")
+
+
+class Cancelled:
+    def ship(self) -> State:
+        raise ValueError("Order is cancelled")
+
+    def cancel(self) -> State:
+        raise ValueError("Already cancelled")
+
+
+# Sipariş aynı anda yalnızca tek bir durumda olabilir
+class Order:
+    def __init__(self) -> None:
+        self.state: State = Paid()
+
+    def ship(self) -> None:
+        self.state = self.state.ship()
+
+    def cancel(self) -> None:
+        self.state = self.state.cancel()

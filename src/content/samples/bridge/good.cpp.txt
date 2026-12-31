@@ -1,0 +1,37 @@
+#include <iostream>
+#include <string>
+
+struct Channel {
+    virtual ~Channel() = default;
+    virtual void deliver(const std::string& text) = 0;
+};
+
+struct Sms : Channel { void deliver(const std::string& text) override { std::cout << "SMS: " << text << "\n"; } };
+struct Email : Channel { void deliver(const std::string& text) override { std::cout << "Email: " << text << "\n"; } };
+struct App : Channel { void deliver(const std::string& text) override { std::cout << "App: " << text << "\n"; } };
+
+// Bridge: mesajın türü, kanalı içinde taşır ve ondan ayrı büyür
+class Message {
+protected:
+    Channel& channel;
+
+public:
+    explicit Message(Channel& c) : channel(c) {}
+    virtual ~Message() = default;
+    virtual void send(const std::string& text) = 0;
+};
+
+struct Alarm : Message {
+    using Message::Message;
+    void send(const std::string& text) override { channel.deliver("ALARM! " + text); }
+};
+
+struct Reminder : Message {
+    using Message::Message;
+    void send(const std::string& text) override { channel.deliver("Reminder: " + text); }
+};
+
+void demo() {
+    App app;
+    Reminder(app).send("Dentist at 10");
+}

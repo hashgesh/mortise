@@ -1,0 +1,14 @@
+class Contacts {
+  private pages = [['Ada', 'Deniz'], ['Can', 'Elif'], ['Mert']];
+
+  // Iterator: sayfaları kendisi gezer, dışarıya tek tek kişi verir
+  *[Symbol.iterator]() {
+    for (const page of this.pages) yield* page;
+  }
+}
+
+function invite(contacts: Iterable<string>) {
+  for (const name of contacts) console.log(`Invite ${name}`);
+}
+
+invite(new Contacts()); // 5 kişinin hepsi

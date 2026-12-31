@@ -1,0 +1,22 @@
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using Photos = std::vector<std::string>;
+
+struct CardBackup {
+    void run(const Photos& photos) {
+        const Photos copied = photos;
+        if (copied.size() != photos.size()) throw std::runtime_error("Copy failed");
+        std::cout << "delete " << photos.size() << " from phone\n";
+    }
+};
+
+struct CloudBackup {
+    void run(const Photos& photos) {
+        const Photos copied(photos.begin(), photos.begin() + 1); // Bağlantı koptu
+        // Kontrol adımı burada unutulmuş
+        std::cout << copied.size() << " copied, delete " << photos.size() << " from phone\n";
+    }
+};

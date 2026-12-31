@@ -1,0 +1,23 @@
+class Oven {
+  on = false;
+}
+
+class Washer {
+  on = false;
+}
+
+// Su ısıtıcısı diğer cihazları tek tek tanıyor, sonradan gelen Washer unutulmuş
+class Kettle {
+  on = false;
+  constructor(private oven: Oven) {}
+
+  start() {
+    if (!this.oven.on) this.on = true;
+  }
+}
+
+const oven = new Oven();
+const washer = new Washer();
+const kettle = new Kettle(oven);
+washer.on = true; // 2200 W
+kettle.start(); // 2000 W daha: 3500 W sınırı aşıldı, sigorta attı

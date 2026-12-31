@@ -1,0 +1,28 @@
+package notify
+
+import "fmt"
+
+type Channel interface{ Deliver(text string) }
+
+type SMS struct{}
+
+func (SMS) Deliver(text string) { fmt.Println("SMS:", text) }
+
+type Email struct{}
+
+func (Email) Deliver(text string) { fmt.Println("Email:", text) }
+
+type App struct{}
+
+func (App) Deliver(text string) { fmt.Println("App:", text) }
+
+// Bridge: mesajın türü, kanalı içinde taşır ve ondan ayrı büyür
+type Alarm struct{ Channel Channel }
+
+func (a Alarm) Send(text string) { a.Channel.Deliver("ALARM! " + text) }
+
+type Reminder struct{ Channel Channel }
+
+func (r Reminder) Send(text string) { r.Channel.Deliver("Reminder: " + text) }
+
+func Demo() { Reminder{App{}}.Send("Dentist at 10") }

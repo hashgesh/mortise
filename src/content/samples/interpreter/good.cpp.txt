@@ -1,0 +1,48 @@
+#include <iostream>
+#include <memory>
+#include <set>
+#include <string>
+#include <vector>
+
+using Tags = std::set<std::string>;
+
+// Interpreter: dilin her kuralı küçük bir sınıf
+struct Rule {
+    virtual ~Rule() = default;
+    virtual bool matches(const Tags& tags) const = 0;
+};
+
+using RulePtr = std::unique_ptr<Rule>;
+
+struct Tag : Rule {
+    std::string name;
+    explicit Tag(std::string n) : name(std::move(n)) {}
+    bool matches(const Tags& tags) const override { return tags.count(name) > 0; }
+};
+
+struct Not : Rule {
+    RulePtr rule;
+    explicit Not(RulePtr r) : rule(std::move(r)) {}
+    bool matches(const Tags& tags) const override { return !rule->matches(tags); }
+};
+
+struct And : Rule {
+    RulePtr left, right;
+    And(RulePtr l, RulePtr r) : left(std::move(l)), right(std::move(r)) {}
+    bool matches(const Tags& tags) const override { return left->matches(tags) && right->matches(tags); }
+};
+
+// Yazıyı kurallara çevirir: "cat and not dog" → And(Tag, Not(Tag))
+RulePtr parse(const std::string& query) {
+    const auto at = query.find(" and ");
+    if (at != std::string::npos) return std::make_unique<And>(parse(query.substr(0, at)), parse(query.substr(at + 5)));
+    if (query.rfind("not ", 0) == 0) return std::make_unique<Not>(parse(query.substr(4)));
+    return std::make_unique<Tag>(query);
+}
+
+void demo() {
+    int found = 0;
+    const RulePtr rule = parse("cat and not dog");
+    for (const Tags& tags : std::vector<Tags>{{"cat"}, {"cat", "dog"}, {"cat", "sofa"}}) found += rule->matches(tags);
+    std::cout << found << "\n"; // 2
+}

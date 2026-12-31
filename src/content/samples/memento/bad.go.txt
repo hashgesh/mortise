@@ -1,0 +1,16 @@
+package game
+
+type Game struct {
+	Level int
+	Coins int // Sonradan eklendi
+}
+
+type SaveMenu struct{ level int }
+
+// Menü oyunun alanlarını tek tek biliyor, Coins unutulmuş
+func (m *SaveMenu) Save(g *Game) { m.level = g.Level }
+
+func (m *SaveMenu) Load(g *Game) {
+	g.Level = m.level
+	g.Coins = 0
+}

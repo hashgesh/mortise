@@ -1,0 +1,41 @@
+package home
+
+import "fmt"
+
+// Mediator: cihazların ortak kuralı yalnızca burada
+type Panel struct {
+	Limit   int
+	running map[*Device]bool
+}
+
+func NewPanel(limit int) *Panel { return &Panel{limit, map[*Device]bool{}} }
+
+func (p *Panel) Request(device *Device) bool {
+	used := device.Watts
+	for d := range p.running {
+		used += d.Watts
+	}
+	if used > p.Limit {
+		return false
+	}
+	p.running[device] = true
+	return true
+}
+
+func (p *Panel) Release(device *Device) { delete(p.running, device) }
+
+// Cihaz diğerlerini değil, yalnızca panoyu tanıyor
+type Device struct {
+	Name  string
+	Watts int
+	Panel *Panel
+}
+
+func (d *Device) Start() { fmt.Println(d.Name, "started:", d.Panel.Request(d)) }
+func (d *Device) Stop()  { d.Panel.Release(d) }
+
+func Demo() {
+	panel := NewPanel(3500)
+	(&Device{"Washer", 2200, panel}).Start() // true
+	(&Device{"Kettle", 2000, panel}).Start() // false
+}

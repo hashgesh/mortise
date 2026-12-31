@@ -1,0 +1,36 @@
+// State: her durum, kendisinde neyin mümkün olduğunu bilir
+interface State {
+  readonly name: string;
+  ship(): State;
+  cancel(): State;
+}
+
+class Paid implements State {
+  readonly name = 'paid';
+  ship() { return new Shipped(); }
+  cancel() {
+    console.log('Refund 900');
+    return new Cancelled();
+  }
+}
+
+class Shipped implements State {
+  readonly name = 'shipped';
+  ship(): State { throw new Error('Already shipped'); }
+  cancel(): State { throw new Error('On its way, return it instead'); }
+}
+
+class Cancelled implements State {
+  readonly name = 'cancelled';
+  ship(): State { throw new Error('Order is cancelled'); }
+  cancel(): State { throw new Error('Already cancelled'); }
+}
+
+// Sipariş aynı anda yalnızca tek bir durumda olabilir
+class Order {
+  private state: State = new Paid();
+
+  ship() { this.state = this.state.ship(); }
+  cancel() { this.state = this.state.cancel(); }
+  status() { return this.state.name; }
+}

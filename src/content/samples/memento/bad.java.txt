@@ -1,0 +1,16 @@
+class Game {
+    int level = 1;
+    int coins = 0; // Sonradan eklendi
+}
+
+class SaveMenu {
+    private int level = 1;
+
+    // Menü oyunun alanlarını tek tek biliyor, coins unutulmuş
+    void save(Game game) { level = game.level; }
+
+    void load(Game game) {
+        game.level = level;
+        game.coins = 0;
+    }
+}

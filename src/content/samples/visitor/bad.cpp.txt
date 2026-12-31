@@ -1,0 +1,27 @@
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+struct Part { virtual ~Part() = default; };
+struct Step : Part { std::string text; };
+struct Timer : Part { int minutes = 0; };
+struct Allergy : Part { std::string food; }; // Sonradan eklendi
+
+using Recipe = std::vector<std::unique_ptr<Part>>;
+
+void print(const Recipe& recipe) {
+    for (const auto& part : recipe) {
+        if (auto* s = dynamic_cast<Step*>(part.get())) std::cout << s->text << "\n";
+        else if (auto* t = dynamic_cast<Timer*>(part.get())) std::cout << t->minutes << " min\n";
+        else if (auto* a = dynamic_cast<Allergy*>(part.get())) std::cout << "! " << a->food << "\n";
+    }
+}
+
+// Allergy burada unutulmuş, hata da vermiyor
+void readAloud(const Recipe& recipe) {
+    for (const auto& part : recipe) {
+        if (auto* s = dynamic_cast<Step*>(part.get())) std::cout << "say: " << s->text << "\n";
+        else if (auto* t = dynamic_cast<Timer*>(part.get())) std::cout << "say: wait " << t->minutes << " minutes\n";
+    }
+}

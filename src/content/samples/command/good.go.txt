@@ -1,0 +1,53 @@
+package notes
+
+import "slices"
+
+type Notes struct{ Items []string }
+
+// Command: işlem ve onun geri alınışı aynı nesnede
+type Command interface {
+	Run(n *Notes)
+	Undo(n *Notes)
+}
+
+type Add struct{ Text string }
+
+func (a *Add) Run(n *Notes)  { n.Items = append(n.Items, a.Text) }
+func (a *Add) Undo(n *Notes) { n.Items = n.Items[:len(n.Items)-1] }
+
+type Remove struct {
+	Index int
+	text  string
+}
+
+func (r *Remove) Run(n *Notes) {
+	r.text = n.Items[r.Index]
+	n.Items = slices.Delete(n.Items, r.Index, r.Index+1)
+}
+func (r *Remove) Undo(n *Notes) { n.Items = slices.Insert(n.Items, r.Index, r.text) }
+
+// Geçmiş, komutların ne yaptığını bilmiyor
+type History struct {
+	notes *Notes
+	done  []Command
+}
+
+func (h *History) Run(c Command) {
+	c.Run(h.notes)
+	h.done = append(h.done, c)
+}
+
+func (h *History) Undo() {
+	if last := len(h.done) - 1; last >= 0 {
+		h.done[last].Undo(h.notes)
+		h.done = h.done[:last]
+	}
+}
+
+func Demo() []string {
+	notes := &Notes{Items: []string{"Milk", "Bread"}}
+	history := History{notes: notes}
+	history.Run(&Remove{Index: 0})
+	history.Undo() // Milk geri geldi
+	return notes.Items
+}

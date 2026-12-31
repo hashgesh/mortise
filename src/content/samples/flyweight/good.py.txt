@@ -1,0 +1,19 @@
+from dataclasses import dataclass
+from functools import cache
+
+
+# Flyweight: ortak ve hiç değişmeyen kısım bir kez yüklenir
+@cache
+def load_image(name: str) -> bytes:
+    print(f"load {name}")
+    return bytes(2_000)
+
+
+# Mesaja özel olan yalnızca gönderen
+@dataclass(frozen=True, slots=True)
+class Sticker:
+    image: bytes
+    sender: str
+
+
+chat = [Sticker(load_image("cat"), "Ada") for _ in range(1000)]  # 1 resim

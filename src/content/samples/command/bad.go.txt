@@ -1,0 +1,25 @@
+package notes
+
+import "slices"
+
+type Notes struct {
+	Items     []string
+	lastAdded string
+}
+
+func (n *Notes) Add(text string) {
+	n.Items = append(n.Items, text)
+	n.lastAdded = text
+}
+
+func (n *Notes) Remove(text string) {
+	n.Items = slices.DeleteFunc(n.Items, func(item string) bool { return item == text })
+}
+
+// Geri alma yalnızca eklemeyi biliyor, silineni geri getiremiyor
+func (n *Notes) Undo() {
+	last := len(n.Items) - 1
+	if last >= 0 && n.Items[last] == n.lastAdded {
+		n.Items = n.Items[:last]
+	}
+}

@@ -1,0 +1,27 @@
+// Mediator: cihazların ortak kuralı yalnızca burada
+class Panel {
+  private running = new Set<Device>();
+
+  constructor(private limit: number) {}
+
+  request(device: Device) {
+    const used = [...this.running].reduce((sum, d) => sum + d.watts, 0);
+    if (used + device.watts > this.limit) return false;
+    this.running.add(device);
+    return true;
+  }
+
+  release(device: Device) { this.running.delete(device); }
+}
+
+// Cihaz diğerlerini değil, yalnızca panoyu tanıyor
+class Device {
+  constructor(readonly name: string, readonly watts: number, private panel: Panel) {}
+
+  start() { console.log(this.name, this.panel.request(this) ? 'on' : 'waiting'); }
+  stop() { this.panel.release(this); }
+}
+
+const panel = new Panel(3500);
+new Device('Washer', 2200, panel).start(); // on
+new Device('Kettle', 2000, panel).start(); // waiting

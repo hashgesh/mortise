@@ -1,0 +1,26 @@
+using System.Collections;
+
+class Contacts : IEnumerable<string>
+{
+    private readonly string[][] pages = [["Ada", "Deniz"], ["Can", "Elif"], ["Mert"]];
+
+    // Iterator: sayfaları kendisi gezer, dışarıya tek tek kişi verir
+    public IEnumerator<string> GetEnumerator()
+    {
+        foreach (var page in pages)
+            foreach (var name in page)
+                yield return name;
+    }
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+}
+
+static class Party
+{
+    public static void Invite(IEnumerable<string> contacts)
+    {
+        foreach (var name in contacts) Console.WriteLine($"Invite {name}");
+    }
+
+    public static void Demo() => Invite(new Contacts()); // 5 kişinin hepsi
+}

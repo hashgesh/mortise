@@ -1,0 +1,24 @@
+class Sticker
+{
+    public byte[] Image { get; }
+    public string Sender { get; }
+
+    // Her mesaj aynı resmi yeniden belleğe yüklüyor
+    public Sticker(string name, string sender)
+    {
+        Image = Load(name);
+        Sender = sender;
+    }
+
+    private static byte[] Load(string name)
+    {
+        Console.WriteLine($"load {name}");
+        return new byte[2_000];
+    }
+}
+
+class Demo
+{
+    public static List<Sticker> Run() =>
+        Enumerable.Range(0, 1000).Select(_ => new Sticker("cat", "Ada")).ToList(); // 1000 resim
+}

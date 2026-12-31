@@ -1,0 +1,12 @@
+# Sınırlar ve sıraları tek fonksiyonda, araya giren yanlış sıra fark edilmiyor
+def approve(amount: int) -> str:
+    if amount <= 1_000:
+        return "team lead"
+    if amount > 1_000:
+        return "manager"
+    if amount > 20_000:
+        return "director"  # Buraya hiç gelinmez
+    return "nobody"
+
+
+print(approve(50_000))  # manager

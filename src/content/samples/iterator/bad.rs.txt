@@ -1,0 +1,15 @@
+// Sunucu kişileri sayfa sayfa veriyor
+struct Contacts {
+    pages: Vec<Vec<&'static str>>,
+}
+
+fn invite(contacts: &Contacts) {
+    // Sayfaları bilmek çağırana kalmış, yalnızca ilki geziliyor
+    for name in &contacts.pages[0] {
+        println!("Invite {name}");
+    }
+}
+
+fn demo() {
+    invite(&Contacts { pages: vec![vec!["Ada", "Deniz"], vec!["Can", "Elif"], vec!["Mert"]] }); // 5 kişiden 2'si
+}

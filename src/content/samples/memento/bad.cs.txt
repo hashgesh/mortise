@@ -1,0 +1,19 @@
+class Game
+{
+    public int Level { get; set; } = 1;
+    public int Coins { get; set; } // Sonradan eklendi
+}
+
+class SaveMenu
+{
+    private int level = 1;
+
+    // Menü oyunun alanlarını tek tek biliyor, Coins unutulmuş
+    public void Save(Game game) => level = game.Level;
+
+    public void Load(Game game)
+    {
+        game.Level = level;
+        game.Coins = 0;
+    }
+}

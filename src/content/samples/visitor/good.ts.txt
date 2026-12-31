@@ -1,0 +1,39 @@
+// Visitor: her parça türü için bir metot. Biri eksikse kod derlenmez
+interface Visitor {
+  step(text: string): void;
+  timer(minutes: number): void;
+  allergy(food: string): void;
+}
+
+interface Part { accept(visitor: Visitor): void }
+
+class Step implements Part {
+  constructor(private text: string) {}
+  accept(visitor: Visitor) { visitor.step(this.text); }
+}
+
+class Timer implements Part {
+  constructor(private minutes: number) {}
+  accept(visitor: Visitor) { visitor.timer(this.minutes); }
+}
+
+class Allergy implements Part {
+  constructor(private food: string) {}
+  accept(visitor: Visitor) { visitor.allergy(this.food); }
+}
+
+class Printer implements Visitor {
+  step(text: string) { console.log(text); }
+  timer(minutes: number) { console.log(`${minutes} min`); }
+  allergy(food: string) { console.log(`! ${food}`); }
+}
+
+class Reader implements Visitor {
+  step(text: string) { console.log(`say: ${text}`); }
+  timer(minutes: number) { console.log(`say: wait ${minutes} minutes`); }
+  allergy(food: string) { console.log(`say: careful, contains ${food}`); }
+}
+
+const recipe: Part[] = [new Allergy('peanuts'), new Step('Mix'), new Timer(20)];
+const reader = new Reader();
+for (const part of recipe) part.accept(reader);

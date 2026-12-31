@@ -1,0 +1,19 @@
+class CardBackup
+{
+    public void Run(List<string> photos)
+    {
+        var copied = photos.Select(photo => $"card/{photo}").ToList();
+        if (copied.Count != photos.Count) throw new IOException("Copy failed");
+        Console.WriteLine($"delete {photos.Count} from phone");
+    }
+}
+
+class CloudBackup
+{
+    public void Run(List<string> photos)
+    {
+        var copied = photos.Take(1).Select(photo => $"cloud/{photo}").ToList(); // Bağlantı koptu
+        // Kontrol adımı burada unutulmuş
+        Console.WriteLine($"{copied.Count} copied, delete {photos.Count} from phone");
+    }
+}

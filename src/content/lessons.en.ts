@@ -403,6 +403,237 @@ export const proxy: Lesson = {
   further: [{ label: 'Refactoring Guru: Proxy', url: 'https://refactoring.guru/design-patterns/proxy' }],
 };
 
+export const bridge: Lesson = {
+  problem: 'The app has two kinds of message and three channels. Every combination was written as its own class: AlarmSms, AlarmEmail, AlarmApp, ReminderSms, ReminderEmail. The sixth was forgotten. A user who wanted their reminder as an app notification got nothing.',
+  idea: [
+    'There are two independent questions here: what is being said, and how is it sent? Put both in one class and the numbers multiply; keep them apart and they add up.',
+    'A message carries its channel inside. A new channel does not touch the messages, and a new kind of message does not touch the channels.',
+    'It resembles Strategy, since both hold an object inside. In Strategy, the rule for a single job changes. In Bridge, both sides vary on their own.',
+  ],
+  bad: 'There is a separate class for every kind and channel. One of the six combinations was forgotten, and nobody noticed.',
+  good: 'Kinds and channels are separate. Two kinds and three channels give all six combinations for free.',
+  avoidWhen: [
+    'Only one side varies. With a single kind of message, being able to swap the channel is enough.',
+    'The two sides are tightly bound. If every combination needs special behavior, separating them gains nothing.',
+  ],
+  quiz: [
+    { question: 'There are 4 kinds of message and 5 channels. How many classes do you write with Bridge?', options: ['20', '9', '5'], answer: 1, why: 'Four kinds plus five channels. A class for every combination would make 20. Shared interfaces are not counted.' },
+    { question: 'The app gets a WhatsApp channel. What changes with Bridge?', options: ['Every kind of message gets a WhatsApp class', 'The messages are edited to know WhatsApp', 'Only a new channel class is added'], answer: 2, why: 'Messages only know deliver() of the channel. To them, the new one is like all the others.' },
+    { question: 'Which is a good sign that Bridge fits?', options: ['Class names that combine two independent traits: PdfSalesReport, HtmlSalesReport, PdfStockReport', 'A class that is very long', 'The interface of another library does not fit'], answer: 0, why: 'The format and the subject of the report vary separately. For an interface that does not fit, use Adapter.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Bridge', url: 'https://refactoring.guru/design-patterns/bridge' }],
+};
+
+export const flyweight: Lesson = {
+  problem: 'The same cat sticker was sent 1000 times in a group chat. Every message loads the 2 MB image again for itself. That makes 2 GB, and the phone shuts the app down.',
+  idea: [
+    'Split what an object holds in two: what is the same for everyone and what belongs only to it. Here the image is shared and the sender is not.',
+    'The shared part is created once and kept in a pool. Messages do not hold the image itself, only where it is.',
+    'The shared part must never change. If someone changes the image, every message that uses it changes too.',
+  ],
+  bad: 'Every sticker loads its own image. 1000 pictures that look the same on screen also sit in memory 1000 times.',
+  good: 'The image is loaded once and all stickers share it. Only the sender stays in the message.',
+  avoidWhen: [
+    'There are few objects. A pool for ten stickers only complicates the code.',
+    'You have not measured memory. First make sure that repeated data really is the problem.',
+  ],
+  quiz: [
+    { question: 'Which part of a sticker should not be shared?', options: ['Its image', 'The sender', 'The width of the image'], answer: 1, why: 'The sender is different in every message. The image and its size are always the same for one sticker.' },
+    { question: 'Why must the shared object be immutable?', options: ['A change in one place shows up everywhere it is used', 'Immutable objects cannot be written to disk', 'The pool can only hold text'], answer: 0, why: 'Flip the cat in one message and the cat in all 1000 messages flips too.' },
+    { question: 'What is the difference between Flyweight and Singleton?', options: ['There is none', 'Flyweight is faster', 'Singleton is one object; Flyweight has one shared object for each different value'], answer: 2, why: 'One image for the cat, one for the dog. The goal is not a single object but removing the repetition.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Flyweight', url: 'https://refactoring.guru/design-patterns/flyweight' }],
+};
+
+export const chainOfResponsibility: Lesson = {
+  problem: 'In a company, a team lead can approve expenses up to 1,000, a manager up to 20,000 and a director up to 100,000 lira. All limits sit in one function. The line for the manager has no upper limit, so the manager approved an expense of 50,000 and the director never saw it.',
+  idea: [
+    'Each person is a link in a chain and knows only two things: their own limit and who comes next.',
+    'The request goes to the first link. A link either answers or passes it on. The sender does not know who will answer.',
+    'Do not forget the end of the chain. It must be clear what happens when nobody answers. This example returns “nobody”.',
+  ],
+  bad: 'All limits and their order are in one function. The second condition catches everything, so the third is never reached.',
+  good: 'Everyone checks only their own limit. An expense above it moves on to the next person by itself.',
+  avoidWhen: [
+    'You already know who should answer. Calling them directly is clearer.',
+    'The links are few and never change. A correct three-line if chain is easier to read.',
+  ],
+  quiz: [
+    { question: 'What does the manager in the chain know about the director?', options: ['Their limit', 'Their name and limit', 'Only that there is a next link'], answer: 2, why: 'That is why the manager’s code stays the same when a new link goes in between.' },
+    { question: 'A regional manager comes between the manager and the director. What changes?', options: ['The place where the chain is built', 'The code of every link', 'The screen that sends the expense'], answer: 0, why: 'The new link is connected in between. The other links and the sender stay the same.' },
+    { question: 'Which one works like this pattern?', options: ['Adding a frame and then a date to a photo', 'A support request goes to a bot, then to an agent if it is not solved, then to an expert', 'Telling all subscribers at the same time'], answer: 1, why: 'The request moves on until it finds someone who can answer. Adding a frame is Decorator, telling subscribers is Observer.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Chain of Responsibility', url: 'https://refactoring.guru/design-patterns/chain-of-responsibility' }],
+};
+
+export const command: Lesson = {
+  problem: 'A user deleted the milk from their shopping list by accident and pressed undo. Nothing happened. The undo code only knew the last item added; deleting came later, and this place was forgotten.',
+  idea: [
+    'Turn the action into an object. A Remove object remembers what it removed and from which position, so it can put it back.',
+    'The history is a list of commands that were run. On undo, it takes the last one and calls undo(). It does not need to know what the command does.',
+    'Once an action is an object, you can do more with it: queue it, run it later, log it. A button and a keyboard shortcut can use the same command.',
+  ],
+  bad: 'Undo lives in a separate place and only knows about adding. Every new action has to be remembered here too.',
+  good: 'Every action carries its own undo. Adding a new action does not touch the history.',
+  avoidWhen: [
+    'You need no undo, queue or log. A plain method call is enough.',
+    'The action cannot be taken back. undo() does not return an email that was already sent.',
+  ],
+  quiz: [
+    { question: 'Why does the Remove command also remember the position?', options: ['To delete faster', 'To put the item back where it was', 'To keep the list in alphabetical order'], answer: 1, why: 'If it knew only the name, the milk would come back at the end of the list, not in its old place.' },
+    { question: 'The app gets a “rename item” action. What do you do with Command?', options: ['Add a Rename class with run() and undo()', 'Add a condition to the History class', 'Put renaming in the Add class too'], answer: 0, why: 'History uses every command the same way. A new action is a new class.' },
+    { question: 'What is the difference between Command and Strategy?', options: ['Command is only for buttons', 'Strategy can be undone, Command cannot', 'Strategy picks how a job is done; Command stores the job itself'], answer: 2, why: 'A command is stored, queued and undone. A strategy is a rule plugged into one and the same job.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Command', url: 'https://refactoring.guru/design-patterns/command' }],
+};
+
+export const state: Lesson = {
+  problem: 'An order was shipped. The customer pressed cancel, got 900 lira back, and the parcel still arrived. The order had three separate flags: paid, shipped and cancelled. The cancel code forgot to check shipped, so the order was on its way and cancelled at the same time.',
+  idea: [
+    'Three yes/no flags make eight combinations, but only a few make sense. With State, the order is in exactly one state at any moment, so a meaningless combination cannot exist.',
+    'Each state is a class that knows what is possible in it. Shipped refuses to cancel; Paid gives the money back and moves to Cancelled.',
+    'It resembles Strategy, since both hand the work to an object inside. A strategy is picked from outside. States move on to each other by themselves.',
+  ],
+  bad: 'The state is spread over three flags. Every method has to check all of them correctly; forget one and money is lost.',
+  good: 'The order is in a single state. The Shipped state turns down the request to cancel.',
+  avoidWhen: [
+    'There are two or three states with nearly the same behavior. A single field and a short condition are enough.',
+    'There are no moves between states. If a rule is simply picked, Strategy fits better.',
+  ],
+  quiz: [
+    { question: 'What is the biggest gain of one state over three flags?', options: ['Less memory', 'Meaningless combinations, such as shipped and cancelled, cannot exist', 'Shorter method names'], answer: 1, why: 'Flags do not know about each other. With a single state, the contradiction cannot be written.' },
+    { question: 'A “delivered” state is coming, and returns are possible in it. What do you do with State?', options: ['Add a delivered condition to every method', 'Add a new flag to Order', 'Write a Delivered class and let Shipped move to it'], answer: 2, why: 'The rules of the new state sit in one class. Only the state that leads to it changes.' },
+    { question: 'What is the difference between State and Strategy?', options: ['In State, a state can move on to the next one by itself', 'Strategy is only used for payments', 'State is written with a single class'], answer: 0, why: 'Strategies do not know each other. States know which one comes next.' },
+  ],
+  further: [{ label: 'Refactoring Guru: State', url: 'https://refactoring.guru/design-patterns/state' }],
+};
+
+export const templateMethod: Lesson = {
+  problem: 'To free up space, photos are copied to the cloud and then deleted from the phone. The version for the memory card checked that everything was copied before deleting. The cloud version forgot that step. The connection dropped, and 2 of 3 photos were lost.',
+  idea: [
+    'Both versions have the same steps: copy, check, delete. Only copying differs. The shared order is written once, in the parent class.',
+    'The subclass fills in only copy(). It cannot forget the check, because it does not write that step.',
+    'Factory Method is a special case of this: the step left to the subclass creates an object. Go and Rust have no class inheritance; there, the same idea is written with an interface or a trait.',
+  ],
+  bad: 'Every version wrote all the steps itself. The cloud version skipped the check and deleted the photos on the phone.',
+  good: 'The order lives in one place. If the copy is incomplete, no version ever reaches the delete step.',
+  avoidWhen: [
+    'The versions need their steps in a different order. You will start adding flags to fit them into the shared flow.',
+    'Many steps are left to the subclass. Passing in small parts, which is Strategy, is more comfortable.',
+  ],
+  quiz: [
+    { question: 'Who decides the order of the steps in Template Method?', options: ['The parent class', 'The subclass', 'The code that calls the method'], answer: 0, why: 'The subclass only fills in the steps that were left open.' },
+    { question: 'Backup to a USB stick is coming. What do you write?', options: ['All of the copy, check and delete steps', 'A USB condition in the parent class', 'A subclass that contains only copy()'], answer: 2, why: 'Checking and deleting come ready from the parent class.' },
+    { question: 'What would you use for the same job without inheritance?', options: ['Singleton', 'An object passed in for the step that varies, which is Strategy', 'Prototype'], answer: 1, why: 'The Go sample does exactly this: the order is in a function and the copier comes from outside.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Template Method', url: 'https://refactoring.guru/design-patterns/template-method' }],
+};
+
+export const memento: Lesson = {
+  problem: 'A player saved the game on level 7 with 350 coins. After loading, the level was right but the coins were 0. The save menu copied the fields of the game one by one. Coins were added to the game later, and nobody remembered to add them to the menu.',
+  idea: [
+    'The game itself knows best what has to be saved. It makes the save, and it loads it back.',
+    'A save is a closed box. The menu keeps it, lines it up and hands it back, but never looks inside. The menu stays the same even when the inside of the game changes.',
+    'A save must keep the state of the moment it was made. If it holds a list that changes later, store a copy of the list, not the list itself.',
+  ],
+  bad: 'The save menu knows the inside of the game. When the game gets a new field, the menu silently saves too little.',
+  good: 'The game makes its own save. The menu only keeps the saves.',
+  avoidWhen: [
+    'The state is very large and saved often. A full copy every time fills up memory.',
+    'It is easy to reverse what was done. Then Command is lighter.',
+  ],
+  quiz: [
+    { question: 'Should the save menu know what is inside a save?', options: ['Yes, or it could not keep it', 'No, it only keeps it and hands it back', 'Only the level number'], answer: 1, why: 'If it knew the inside, every new field of the game would change the menu too.' },
+    { question: 'The game gets a bag with a list of items. What should save() do?', options: ['Store a copy of the list', 'Put the same list in the save', 'Ask the menu for the list'], answer: 0, why: 'If the list is shared, items picked up after saving also end up in the old save.' },
+    { question: 'Which one is easier with Command than with Memento?', options: ['Returning the game to the start of a level', 'Restoring all settings', 'Putting back a single item deleted from a list'], answer: 2, why: 'There is no need to store the whole list for one item; reversing the action is enough.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Memento', url: 'https://refactoring.guru/design-patterns/memento' }],
+};
+
+export const mediator: Lesson = {
+  problem: 'The wiring of a house can take 3500 watts. Before starting, the kettle checked that the oven was off. Then a washing machine arrived, and the kettle did not know it. Both ran together and the fuse blew.',
+  idea: [
+    'If every device knows the others, connections grow fast: 3 pairs for 3 devices, 45 pairs for 10. Each newcomer has to be introduced to all of them.',
+    'A mediator steps in between. A device only asks the panel: “May I start?” The panel knows the total and decides.',
+    'Unlike Observer, it makes decisions. Observer announces what happened and does not care who does what. A mediator arranges who does what.',
+  ],
+  bad: 'The devices know each other one by one. Nobody told the kettle about the washing machine that came later.',
+  good: 'The devices know only the panel. The panel adds up the power and makes the kettle wait.',
+  avoidWhen: [
+    'Only two objects talk. A third in between just makes it longer.',
+    'Every rule piles up in one mediator. It turns into a God Object over time and needs to be split by subject.',
+  ],
+  quiz: [
+    { question: 'An air conditioner arrives. Which devices need new code with Mediator?', options: ['All of them', 'Only the kettle', 'None'], answer: 2, why: 'The air conditioner asks the panel too. The other devices do not even know it exists.' },
+    { question: 'What is the best known danger of a mediator?', options: ['It collects every rule and becomes a God Object', 'It works with one device only', 'The devices have to know each other'], answer: 0, why: 'Since decisions gather in one place, that place swells easily.' },
+    { question: 'Which one works like a mediator?', options: ['A newspaper sent to its subscribers', 'Planes talk to the tower, not to each other, and get their turn to land', 'Copying a document'], answer: 1, why: 'The tower sets the order and the planes do not know each other. The newspaper is like Observer, the copy like Prototype.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Mediator', url: 'https://refactoring.guru/design-patterns/mediator' }],
+};
+
+export const iterator: Lesson = {
+  problem: 'A birthday invitation was meant for everyone in the contacts. The contacts were kept in pages, and whoever wrote the invitation did not know that. The code only went through the first page. 3 of 5 people got no invitation.',
+  idea: [
+    'Inside, a collection may be pages, a tree or a plain list. The code that walks through it should not know; it should only say “next”.',
+    'The walking object remembers where it is: which page, which person? When a page ends, it moves on to the next one by itself.',
+    'Most languages have it built in: a for loop already uses an iterator. Teach it to your own collection, and everyone can walk through it like a plain list.',
+  ],
+  bad: 'The code that walks has to know about pages. It only visits the first one and gives no error.',
+  good: 'The contacts walk through themselves. The invitation code does not know about pages and reaches everyone.',
+  avoidWhen: [
+    'You already have a plain list. The loop of the language is enough; do not write a separate class.',
+    'The collection will change while you walk through it. Take a copy first or postpone the changes.',
+  ],
+  quiz: [
+    { question: 'Who should know which page we are on?', options: ['The code that sends the invitation', 'The iterator', 'The person invited'], answer: 1, why: 'The current position is a detail of walking. If it sits outside, every loop writes it again.' },
+    { question: 'The contacts are now kept by letter instead of by page. What changes in the invitation code if there is an iterator?', options: ['Nothing', 'The inside of the loop', 'The number of letters is added'], answer: 0, why: 'The invitation code only asks for the next person. The inner layout is the job of the iterator.' },
+    { question: 'What else is an iterator good for?', options: ['It encrypts the contacts', 'It shortens the list', 'It can move on as needed, without loading all pages first'], answer: 2, why: 'The next page can be fetched when the next person is asked for. If you find what you want on the first page, the rest is never loaded.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Iterator', url: 'https://refactoring.guru/design-patterns/iterator' }],
+};
+
+export const visitor: Lesson = {
+  problem: 'A recipe app shows recipes on the screen and reads them aloud. Allergy warnings were added later. They were added to the screen, but reading aloud was forgotten. There was no error; the warning was silently skipped. Someone cooking by ear never heard about the peanuts.',
+  idea: [
+    'The kinds of part are step, timer and warning. The jobs are showing and reading. Every job must say what it does with every kind.',
+    'A visitor is a job, with one method for each kind. When a kind is added, the interface gets a new method, and a job without it does not compile.',
+    'That is also the price: a new job is easy, but a new kind opens up all the jobs. In Rust, enum and match give the same guarantee with less code; in C++, variant does.',
+  ],
+  bad: 'Every job tells the kinds apart by itself. When a kind it does not know comes along, it silently skips it.',
+  good: 'Reader has to say something for every kind. The allergy warning cannot be skipped.',
+  avoidWhen: [
+    'The kinds change often. Each new kind changes every visitor.',
+    'There is only one job. Writing the method in the parts themselves is simpler.',
+  ],
+  quiz: [
+    { question: 'Turning a recipe into a printable file is coming. What do you write with Visitor?', options: ['A method in each of Step, Timer and Allergy', 'A single new visitor class', 'A new kind of part'], answer: 1, why: 'A new job is a new visitor. The part classes are not touched.' },
+    { question: 'Recipes get a “video” part. What happens?', options: ['Nothing changes', 'Only Printer changes', 'Every visitor needs a method for video'], answer: 2, why: 'That is the price of the pattern, but also its guarantee: nobody can forget the video.' },
+    { question: 'What does accept() do?', options: ['The part calls the visitor method that fits its own kind', 'It checks whether the visitor has permission', 'It removes the part from the list'], answer: 0, why: 'The part knows its own kind, so no type checks are needed outside.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Visitor', url: 'https://refactoring.guru/design-patterns/visitor' }],
+};
+
+export const interpreter: Lesson = {
+  problem: 'A photo app can search by tag: “cat and sofa” finds photos with both. A user typed “cat and not dog” and got nothing. The code only split the text at “and”, so it looked for a tag named “not dog”.',
+  idea: [
+    'If you have a small language, make each of its rules an object: Tag, Not, And. All of them answer the same question: does this photo match?',
+    'Rules nest. You can put a Tag in a Not and a Not in an And. The structure is the same as Composite.',
+    'Turning text into rules is a separate job called parsing. The pattern is not about that; it describes how the rules work.',
+  ],
+  bad: 'The search language is squeezed into splitting text. When a new word comes along, it is taken for a tag.',
+  good: 'Each rule has its own class. When “not” comes, the Not rule says the opposite of what is inside it.',
+  avoidWhen: [
+    'The language is growing. If you need brackets, precedence and functions, use a ready-made parser.',
+    'The options are known. A few checkboxes are easier than a language to type.',
+  ],
+  quiz: [
+    { question: 'What does “cat and not dog” turn into?', options: ['And(Tag(cat), Not(Tag(dog)))', 'Not(And(Tag(cat), Tag(dog)))', 'Tag(cat and not dog)'], answer: 0, why: '“not” applies only to dog. The second one would return every photo that does not have both a cat and a dog.' },
+    { question: 'The language gets “or”. What changes in the rules?', options: ['The Tag, Not and And classes', 'Nothing, it works by itself', 'A new Or class is added; the existing rules stay the same'], answer: 2, why: 'Or answers matches() too. The part that turns text into rules also has to learn the word “or”.' },
+    { question: 'Whose structure does Interpreter use?', options: ['Singleton', 'Composite', 'Adapter'], answer: 1, why: 'Rules carry other rules inside, and all of them fulfill the same interface.' },
+  ],
+  further: [{ label: 'Refactoring Guru: full catalog (it does not cover Interpreter)', url: 'https://refactoring.guru/design-patterns/catalog' }],
+};
+
 export const summaries: Record<string, string> = {
   srp: 'A module has a single reason to change.',
   ocp: 'Add new behavior without reopening working code.',
@@ -414,6 +645,17 @@ export const summaries: Record<string, string> = {
   prototype: 'Let an object make its own copy.',
   composite: 'Use a single part and a group the same way.',
   facade: 'Give a job with many steps a single, simple entrance.',
+  bridge: 'Split two things that vary separately and connect them.',
+  flyweight: 'Share repeated data instead of storing it in every object.',
+  'chain-of-responsibility': 'Pass a request along until someone can answer it.',
+  command: 'Turn an action into an object that can be stored and undone.',
+  state: 'Keep an object in one state that knows what can be done.',
+  'template-method': 'Fix the order of the steps and leave the blanks to subclasses.',
+  memento: 'Let an object make its own save, kept by others.',
+  mediator: 'Manage how objects affect each other from one place.',
+  iterator: 'Go through a collection without knowing how it is built.',
+  visitor: 'Put a new job in its own class that covers every kind.',
+  interpreter: 'Turn each rule of a small language into an object.',
   proxy: 'Control access to the real object with a stand-in.',
   builder: 'Create objects with many options in named steps.',
   singleton: 'Keep a single instance, and the price of doing so.',

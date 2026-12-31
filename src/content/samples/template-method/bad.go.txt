@@ -1,0 +1,26 @@
+package backup
+
+import (
+	"errors"
+	"fmt"
+)
+
+type Card struct{}
+
+func (Card) Run(photos []string) error {
+	copied := len(photos)
+	if copied != len(photos) {
+		return errors.New("copy failed")
+	}
+	fmt.Println("delete", len(photos), "from phone")
+	return nil
+}
+
+type Cloud struct{}
+
+func (Cloud) Run(photos []string) error {
+	copied := 1 // Bağlantı koptu
+	// Kontrol adımı burada unutulmuş
+	fmt.Println(copied, "copied, delete", len(photos), "from phone")
+	return nil
+}

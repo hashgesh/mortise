@@ -1,0 +1,17 @@
+// Sınırlar ve sıraları tek fonksiyonda, araya giren yanlış sıra fark edilmiyor
+fn approve(amount: u32) -> &'static str {
+    if amount <= 1_000 {
+        return "team lead";
+    }
+    if amount > 1_000 {
+        return "manager";
+    }
+    if amount > 20_000 {
+        return "director"; // Buraya hiç gelinmez
+    }
+    "nobody"
+}
+
+fn demo() {
+    println!("{}", approve(50_000)); // manager
+}

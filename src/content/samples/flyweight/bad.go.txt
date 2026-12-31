@@ -1,0 +1,25 @@
+package chat
+
+import "fmt"
+
+type Sticker struct {
+	Image  []byte
+	Sender string
+}
+
+func load(name string) []byte {
+	fmt.Println("load", name)
+	return make([]byte, 2_000)
+}
+
+// Her mesaj aynı resmi yeniden belleğe yüklüyor
+func NewSticker(name, sender string) Sticker {
+	return Sticker{Image: load(name), Sender: sender}
+}
+
+func Demo() (chat []Sticker) {
+	for i := 0; i < 1000; i++ {
+		chat = append(chat, NewSticker("cat", "Ada")) // 1000 resim
+	}
+	return chat
+}

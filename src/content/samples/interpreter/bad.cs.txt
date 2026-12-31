@@ -1,0 +1,12 @@
+static class Search
+{
+    // Yalnızca "and" biliniyor, "not dog" diye bir etiket aranıyor
+    public static bool Matches(string query, string[] tags) =>
+        query.Split(" and ").All(word => tags.Contains(word));
+
+    public static void Demo()
+    {
+        string[][] photos = [["cat"], ["cat", "dog"], ["cat", "sofa"]];
+        Console.WriteLine(photos.Count(tags => Matches("cat and not dog", tags))); // 0
+    }
+}

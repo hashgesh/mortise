@@ -1,0 +1,24 @@
+package home
+
+type Oven struct{ On bool }
+
+type Washer struct{ On bool }
+
+// Su ısıtıcısı diğer cihazları tek tek tanıyor, sonradan gelen Washer unutulmuş
+type Kettle struct {
+	On   bool
+	oven *Oven
+}
+
+func (k *Kettle) Start() {
+	if !k.oven.On {
+		k.On = true
+	}
+}
+
+func Demo() (Washer, *Kettle) {
+	washer := Washer{On: true} // 2200 W
+	kettle := &Kettle{oven: &Oven{}}
+	kettle.Start() // 2000 W daha: 3500 W sınırı aşıldı, sigorta attı
+	return washer, kettle
+}

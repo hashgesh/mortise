@@ -1,0 +1,15 @@
+import java.util.List;
+
+class Contacts {
+    // Sunucu kişileri sayfa sayfa veriyor
+    final List<List<String>> pages = List.of(List.of("Ada", "Deniz"), List.of("Can", "Elif"), List.of("Mert"));
+}
+
+class Party {
+    static void invite(Contacts contacts) {
+        // Sayfaları bilmek çağırana kalmış, yalnızca ilki geziliyor
+        for (String name : contacts.pages.get(0)) System.out.println("Invite " + name);
+    }
+
+    public static void main(String[] args) { invite(new Contacts()); } // 5 kişiden 2'si
+}

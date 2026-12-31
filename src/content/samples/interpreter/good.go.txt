@@ -1,0 +1,53 @@
+package search
+
+import (
+	"slices"
+	"strings"
+)
+
+// Interpreter: dilin her kuralı küçük bir tip
+type Rule interface{ Matches(tags []string) bool }
+
+type Tag string
+
+func (t Tag) Matches(tags []string) bool { return slices.Contains(tags, string(t)) }
+
+type Not struct{ Rule Rule }
+
+func (n Not) Matches(tags []string) bool { return !n.Rule.Matches(tags) }
+
+type And []Rule
+
+func (a And) Matches(tags []string) bool {
+	for _, rule := range a {
+		if !rule.Matches(tags) {
+			return false
+		}
+	}
+	return true
+}
+
+// Yazıyı kurallara çevirir: "cat and not dog" → And(Tag, Not(Tag))
+func Parse(query string) Rule {
+	if parts := strings.Split(query, " and "); len(parts) > 1 {
+		var rules And
+		for _, part := range parts {
+			rules = append(rules, Parse(part))
+		}
+		return rules
+	}
+	if rest, found := strings.CutPrefix(query, "not "); found {
+		return Not{Parse(rest)}
+	}
+	return Tag(query)
+}
+
+func Demo() (found int) {
+	rule := Parse("cat and not dog")
+	for _, tags := range [][]string{{"cat"}, {"cat", "dog"}, {"cat", "sofa"}} {
+		if rule.Matches(tags) {
+			found++
+		}
+	}
+	return found // 2
+}

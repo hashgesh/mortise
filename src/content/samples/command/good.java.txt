@@ -1,0 +1,56 @@
+import java.util.*;
+
+// Command: işlem ve onun geri alınışı aynı nesnede
+interface Command {
+    void run();
+    void undo();
+}
+
+class Add implements Command {
+    private final List<String> items;
+    private final String text;
+
+    Add(List<String> items, String text) {
+        this.items = items;
+        this.text = text;
+    }
+
+    public void run() { items.add(text); }
+    public void undo() { items.remove(items.size() - 1); }
+}
+
+class Remove implements Command {
+    private final List<String> items;
+    private final int index;
+    private String text;
+
+    Remove(List<String> items, String text) {
+        this.items = items;
+        this.index = items.indexOf(text);
+    }
+
+    public void run() { text = items.remove(index); }
+    public void undo() { items.add(index, text); }
+}
+
+// Geçmiş, komutların ne yaptığını bilmiyor
+class History {
+    private final Deque<Command> done = new ArrayDeque<>();
+
+    void run(Command command) {
+        command.run();
+        done.push(command);
+    }
+
+    void undo() { if (!done.isEmpty()) done.pop().undo(); }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        List<String> items = new ArrayList<>(List.of("Milk", "Bread"));
+        History history = new History();
+        history.run(new Remove(items, "Milk"));
+        history.undo(); // Milk geri geldi
+        System.out.println(items);
+    }
+}
