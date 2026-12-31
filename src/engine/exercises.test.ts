@@ -173,6 +173,17 @@ describe('pattern exercises', () => {
     ['composite', [0, 2, 3], [0]],
     ['facade', [4], [0]],
     ['proxy', [4], [0]],
+    ['bridge', [4], [0]],
+    ['flyweight', [1], [0]],
+    ['chain-of-responsibility', [], [0]],
+    ['command', [3, 4], [0]],
+    ['interpreter', [4, 5], [0]],
+    ['iterator', [2, 3], [0]],
+    ['mediator', [2], [0]],
+    ['memento', [1, 2, 3], [0]],
+    ['state', [4], [0]],
+    ['template-method', [1], [0, 1]],
+    ['visitor', [2], [0]],
   ] as const)('%s starter code fails only what has to be improved', (id, tests, checks) => {
     const ex = exercise(id);
     expect(failed(evaluate(ex, ex.files, 1))).toEqual([...tests.map((i) => ex.tests[i].name), ...checks.map((i) => ex.checks[i].name)]);
@@ -188,6 +199,17 @@ describe('pattern exercises', () => {
   });
   it('catches a card that shares its items with its copy', () => {
     expect(change('prototype', 'cards.ts', 'this.items.map((item) => ({ ...item }))', '[...this.items]')).toEqual([exercise('prototype').tests[4].name]);
+  });
+  it('catches a drawing that leaks into an older save', () => {
+    expect(change('memento', 'canvas.ts', '[...this.lines]', 'this.lines')).toEqual([1, 2, 3].map((i) => exercise('memento').tests[i].name));
+  });
+  it('catches pages loaded before they are needed', () => {
+    expect(change('iterator', 'headlines.ts', '*[Symbol.iterator]() {', '*[Symbol.iterator]() { this.server.page(2);')).toEqual([1, 4].map((i) => exercise('iterator').tests[i].name));
+  });
+  it('explains a missing error in the app language', () => {
+    const detail = (locale: 'tr' | 'en') => evaluate(exercise('state', locale), exercise('state').files, 1, undefined, locale).tests[4].detail;
+    expect(detail('tr')).toBe('Hata vermesi gerekiyordu, vermedi.');
+    expect(detail('en')).toBe('It should have thrown an error, but it did not.');
   });
   it('catches kiosks that do not share a counter', () => {
     expect(change('singleton', 'main.ts', "new Kiosk('B', counter)", "new Kiosk('B', new Counter())")).toEqual([0, 2].map((i) => exercise('singleton').tests[i].name));

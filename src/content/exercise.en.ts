@@ -8,9 +8,9 @@ import { toEnglish } from './samples.en';
 import type { Exercise, Files, TestCase } from './types';
 
 const base = ocp.exercise!;
-const rename = (cases: TestCase[], names: string[]) => cases.map((c, i) => ({ ...c, name: names[i] ?? c.name }));
+export const rename = (cases: TestCase[], names: string[]) => cases.map((c, i) => ({ ...c, name: names[i] ?? c.name }));
 
-const translate = (files: Files): Files => Object.fromEntries(Object.entries(files).map(([file, code]) => [file, toEnglish(code)]));
+export const translate = (files: Files): Files => Object.fromEntries(Object.entries(files).map(([file, code]) => [file, toEnglish(code)]));
 
 export const ocpExercise: Exercise = {
   ...base,
@@ -117,7 +117,7 @@ const observerExercise: Exercise = {
   },
 };
 
-const mainRule = 'main.ts is where the parts are wired together, so you may change it in either step.';
+export const mainRule = 'main.ts is where the parts are wired together, so you may change it in either step.';
 
 const factoryMethodExercise: Exercise = {
   ...factoryMethodBase,

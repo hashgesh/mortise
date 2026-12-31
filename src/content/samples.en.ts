@@ -176,6 +176,12 @@ const phrases: [string, string][] = [
   ["İade süresi 14'ten 30'a çıktı ve bütün 14'ler 30 yapıldı", 'The return period went from 14 to 30, and every 14 was turned into 30'], ['Bu 14 iade değil, teslimat süresiydi', 'This 14 was the delivery time, not the return period'],
   ['İki sayı eskiden aynıydı ama anlamları hep farklıydı', 'The two numbers used to be equal, but they always meant different things'],
   // Exercise
+  ['Ses sınırı burada unutulmuş', 'The volume limit was forgotten here'], ['Aynı resim her nokta için yeniden yükleniyor', 'The same image is loaded again for every place'],
+  ['Silinen metin hiçbir yerde saklanmıyor', 'The erased text is not kept anywhere'], ['Diğer kurallarla "not" unutulmuş', '"not" with other rules was forgotten'],
+  ['Yalnızca ilk sayfa geziliyor', 'Only the first page is visited'], ["Sayfalar 1'den başlar, son sayfadan sonrası boştur", 'Pages start at 1, everything after the last page is empty'],
+  ['Projeksiyon çalışırken açılırsa kimsenin haberi olmuyor', 'Nobody finds out if it is opened while the projector is running'], ['Çizgiler burada unutulmuş', 'The lines were forgotten here'],
+  ['Yayındaki yazı burada unutulmuş', 'Published articles were forgotten here'], ['İncelemedeyken değişmez', 'Cannot change during review'], ['Bu durumda yapılamaz', 'Not possible in this state'],
+  ['Üsse dönüş burada unutulmuş', 'Returning to the dock was forgotten here'], ['Resim burada unutulmuş', 'Pictures were forgotten here'],
   ['Daha derindeki gruplar unutulmuş', 'Deeper groups were forgotten'], ['Koltuğu geri bırakmak burada unutulmuş', 'Releasing the seat was forgotten here'],
   ['Koltuk dolu', 'The seat is taken'], ['Özel belgeler burada unutulmuş', 'Private documents were forgotten here'], ['İzin yok', 'Not allowed'], ['Belge yok', 'No such document'],
   ['Üslup burada unutulmuş', 'The style was forgotten here'], ['Bilinmeyen üslup', 'Unknown style'],

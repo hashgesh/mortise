@@ -1,4 +1,5 @@
 import type { Files } from '../content/types';
+import { moreSolutions } from './exercises.solutions.more';
 
 /** Reference solutions for the tests: the files changed in each phase, on top of the previous ones. */
 export const solutions: Record<string, { first: Files; second: Files }> = {
@@ -556,4 +557,5 @@ export const createTranslators = (output: Output) => ({
 `,
     },
   },
+  ...moreSolutions,
 };

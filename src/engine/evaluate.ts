@@ -1,5 +1,6 @@
 import ts from 'typescript';
 import { messages, type Locale, type Messages } from '../i18n';
+import { NoErrorThrown } from '../content/noError';
 import type { Exercise, Files, StructureCheck, TestCase } from '../content/types';
 
 export type Phase = 1 | 2;
@@ -120,7 +121,7 @@ function runTests(files: Files, exercise: Exercise, cases: TestCase[], t: Messag
       run(subject, output);
       return { name, ok: true };
     } catch (e) {
-      return { name, ok: false, detail: message(e) };
+      return { name, ok: false, detail: e instanceof NoErrorThrown ? t.noErrorThrown : message(e) };
     }
   });
   return { tests, usesCore };

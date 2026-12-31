@@ -1,9 +1,11 @@
 import type { Locale } from '../i18n';
 import { englishExercises } from './exercise.en';
+import * as moreEnglish from './exercise.more.en';
 import {
   abstractFactoryExercise, adapterExercise, builderExercise, compositeExercise, decoratorExercise, facadeExercise, factoryMethodExercise, godObjectExercise, observerExercise, prototypeExercise,
   proxyExercise, singletonExercise, strategyExercise,
 } from './exercises';
+import * as more from './exercises.more';
 import * as lessons from './lessons';
 import * as english from './lessons.en';
 import { ocp } from './ocp';
@@ -32,11 +34,11 @@ const patternGroups: Group[] = [
     summary: 'Sınıf ve nesnelerin nasıl bir araya getirildiğiyle ilgilenir.',
     topics: [
       topic('adapter', 'Adapter', 'Adapter', 'Bir arayüzü ihtiyacın olana çevirmek.', lessons.adapter, adapterExercise),
-      topic('bridge', 'Bridge', 'Bridge', 'Ayrı ayrı çeşitlenen iki şeyi ayırıp bağlamak.', lessons.bridge),
+      topic('bridge', 'Bridge', 'Bridge', 'Ayrı ayrı çeşitlenen iki şeyi ayırıp bağlamak.', lessons.bridge, more.bridgeExercise),
       topic('composite', 'Composite', 'Composite', 'Tek parçayı ve grubu aynı şekilde kullanmak.', lessons.composite, compositeExercise),
       topic('decorator', 'Decorator', 'Decorator', 'Nesneyi değiştirmeden, sararak davranış eklemek.', lessons.decorator, decoratorExercise),
       topic('facade', 'Facade', 'Facade', 'Çok adımlı bir işe tek ve basit bir giriş açmak.', lessons.facade, facadeExercise),
-      topic('flyweight', 'Flyweight', 'Flyweight', 'Tekrar eden veriyi nesneler arasında paylaşmak.', lessons.flyweight),
+      topic('flyweight', 'Flyweight', 'Flyweight', 'Tekrar eden veriyi nesneler arasında paylaşmak.', lessons.flyweight, more.flyweightExercise),
       topic('proxy', 'Proxy', 'Proxy', 'Asıl nesneye erişimi bir vekille yönetmek.', lessons.proxy, proxyExercise),
     ],
     upcoming: [],
@@ -46,17 +48,17 @@ const patternGroups: Group[] = [
     name: 'Behavioral',
     summary: 'Nesnelerin nasıl haberleştiği ve işi nasıl paylaştığıyla ilgilenir.',
     topics: [
-      topic('chain-of-responsibility', 'Chain of Responsibility', 'Chain of Responsibility', 'İsteği, yanıtlayabilen birini bulana kadar dolaştırmak.', lessons.chainOfResponsibility),
-      topic('command', 'Command', 'Command', 'Yapılan işi saklanabilen ve geri alınabilen bir nesneye çevirmek.', lessons.command),
-      topic('interpreter', 'Interpreter', 'Interpreter', 'Küçük bir dilin her kuralını bir nesne yapmak.', lessons.interpreter),
-      topic('iterator', 'Iterator', 'Iterator', 'Koleksiyonun içini bilmeden elemanlarını gezmek.', lessons.iterator),
-      topic('mediator', 'Mediator', 'Mediator', 'Nesnelerin birbirini etkilemesini tek yerden yönetmek.', lessons.mediator),
-      topic('memento', 'Memento', 'Memento', 'Nesnenin kendi kaydını çıkarması.', lessons.memento),
+      topic('chain-of-responsibility', 'Chain of Responsibility', 'Chain of Responsibility', 'İsteği, yanıtlayabilen birini bulana kadar dolaştırmak.', lessons.chainOfResponsibility, more.chainExercise),
+      topic('command', 'Command', 'Command', 'Yapılan işi saklanabilen ve geri alınabilen bir nesneye çevirmek.', lessons.command, more.commandExercise),
+      topic('interpreter', 'Interpreter', 'Interpreter', 'Küçük bir dilin her kuralını bir nesne yapmak.', lessons.interpreter, more.interpreterExercise),
+      topic('iterator', 'Iterator', 'Iterator', 'Koleksiyonun içini bilmeden elemanlarını gezmek.', lessons.iterator, more.iteratorExercise),
+      topic('mediator', 'Mediator', 'Mediator', 'Nesnelerin birbirini etkilemesini tek yerden yönetmek.', lessons.mediator, more.mediatorExercise),
+      topic('memento', 'Memento', 'Memento', 'Nesnenin kendi kaydını çıkarması.', lessons.memento, more.mementoExercise),
       topic('observer', 'Observer', 'Observer', 'Bir olayı, dinleyenleri tanımadan duyurmak.', lessons.observer, observerExercise),
-      topic('state', 'State', 'State', 'Nesnenin tek bir durumda olması ve ne yapılacağını onun bilmesi.', lessons.state),
+      topic('state', 'State', 'State', 'Nesnenin tek bir durumda olması ve ne yapılacağını onun bilmesi.', lessons.state, more.stateExercise),
       topic('strategy', 'Strategy', 'Strategy', 'Kuralları birbirinin yerine takılabilir yapmak.', lessons.strategy, strategyExercise),
-      topic('template-method', 'Template Method', 'Template Method', 'Adımların sırasını sabitleyip boşlukları alt sınıfa bırakmak.', lessons.templateMethod),
-      topic('visitor', 'Visitor', 'Visitor', 'Yeni bir işi, her türü karşılayan ayrı bir sınıfa yazmak.', lessons.visitor),
+      topic('template-method', 'Template Method', 'Template Method', 'Adımların sırasını sabitleyip boşlukları alt sınıfa bırakmak.', lessons.templateMethod, more.templateMethodExercise),
+      topic('visitor', 'Visitor', 'Visitor', 'Yeni bir işi, her türü karşılayan ayrı bir sınıfa yazmak.', lessons.visitor, more.visitorExercise),
     ],
     upcoming: [],
   },
@@ -128,8 +130,14 @@ const englishLessons: Record<string, Topic['lesson']> = {
   'singleton-addiction': english.singletonAddiction, 'premature-optimization': english.prematureOptimization, 'anemic-domain-model': english.anemicDomainModel, 'magic-numbers': english.magicNumbers,
 };
 
+const moreEnglishExercises: typeof englishExercises = {
+  bridge: moreEnglish.bridge, flyweight: moreEnglish.flyweight, 'chain-of-responsibility': moreEnglish.chain, command: moreEnglish.command,
+  interpreter: moreEnglish.interpreter, iterator: moreEnglish.iterator, mediator: moreEnglish.mediator, memento: moreEnglish.memento,
+  state: moreEnglish.state, 'template-method': moreEnglish.templateMethod, visitor: moreEnglish.visitor,
+};
+
 const toEnglishTopic = (t: Topic): Topic => ({
-  ...t, summary: english.summaries[t.id], lesson: englishLessons[t.id], exercise: englishExercises[t.id],
+  ...t, summary: english.summaries[t.id], lesson: englishLessons[t.id], exercise: englishExercises[t.id] ?? moreEnglishExercises[t.id],
 });
 
 export const tracks: Record<Locale, Track[]> = {

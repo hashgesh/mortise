@@ -1,14 +1,15 @@
+import { NoErrorThrown } from './noError';
 import type { Exercise } from './types';
 
-const same = (actual: unknown, expected: unknown) => {
+export const same = (actual: unknown, expected: unknown) => {
   const [a, e] = [actual, expected].map((x) => JSON.stringify(x));
   if (a !== e) throw new Error(`${a} ≠ ${e}`);
 };
-const throws = (run: () => void) => {
+export const throws = (run: () => void) => {
   try { run(); } catch { return; }
-  throw new Error('no error was thrown');
+  throw new NoErrorThrown();
 };
-const repeat = (times: number, run: () => void) => { for (let i = 0; i < times; i++) run(); };
+export const repeat = (times: number, run: () => void) => { for (let i = 0; i < times; i++) run(); };
 
 /** Names the missing method; the browser's own message would show a minified variable. */
 const subscribe = (auction: any, listener: (event: any) => void): (() => void) => {
@@ -282,7 +283,7 @@ export type Output = (line: string) => void;
   },
 };
 
-const mainRule = 'main.ts parçaların bağlandığı yerdir, onu her aşamada değiştirebilirsin.';
+export const mainRule = 'main.ts parçaların bağlandığı yerdir, onu her aşamada değiştirebilirsin.';
 
 export const factoryMethodExercise: Exercise = {
   title: 'Oyun bölümleri',
