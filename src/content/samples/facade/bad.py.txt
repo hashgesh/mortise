@@ -1,0 +1,37 @@
+class Bill:
+    def close(self, room: int) -> None:
+        print(f"Hesap kapandı: {room}")
+
+
+class Keys:
+    def disable(self, room: int) -> None:
+        print(f"Kart kapandı: {room}")
+
+
+class Cleaning:
+    def request(self, room: int) -> None:
+        print(f"Temizlik istendi: {room}")
+
+
+# Adımlar her ekranda tekrar ediyor
+class Reception:
+    def __init__(self, bill: Bill, keys: Keys, cleaning: Cleaning):
+        self.bill = bill
+        self.keys = keys
+        self.cleaning = cleaning
+
+    def check_out(self, room: int) -> None:
+        self.bill.close(room)
+        self.keys.disable(room)
+        self.cleaning.request(room)
+
+
+class MobileApp:
+    def __init__(self, bill: Bill, cleaning: Cleaning):
+        self.bill = bill
+        self.cleaning = cleaning
+
+    def check_out(self, room: int) -> None:
+        self.bill.close(room)
+        # Anahtar kartını kapatmak burada unutulmuş
+        self.cleaning.request(room)

@@ -1,0 +1,27 @@
+class ServerFile
+{
+    public string Name { get; }
+
+    // Nesne kurulurken iner, hiç açılmasa bile
+    public ServerFile(string name)
+    {
+        Name = name;
+        Console.WriteLine($"İndiriliyor: {name}");
+    }
+
+    public void Open() => Console.WriteLine($"Açıldı: {Name}");
+}
+
+class Mail(IEnumerable<string> names)
+{
+    public List<ServerFile> Files { get; } = names.Select(name => new ServerFile(name)).ToList();
+}
+
+class Demo
+{
+    public static void Run()
+    {
+        var mail = new Mail(["plan.pdf", "film.mp4"]);
+        mail.Files[0].Open();
+    }
+}

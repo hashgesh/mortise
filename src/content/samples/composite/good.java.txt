@@ -1,0 +1,27 @@
+import java.util.List;
+
+interface Item { int size(); }
+
+class Document implements Item {
+    private final int mb;
+
+    Document(int mb) { this.mb = mb; }
+
+    public int size() { return mb; }
+}
+
+// Klasör de bir Item: içindekilere sorar, türlerine bakmaz
+class Folder implements Item {
+    private final List<Item> items;
+
+    Folder(Item... items) { this.items = List.of(items); }
+
+    public int size() { return items.stream().mapToInt(Item::size).sum(); }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Folder holiday = new Folder(new Document(12), new Folder(new Folder(new Document(800))));
+        System.out.println(holiday.size()); // 812
+    }
+}

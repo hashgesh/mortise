@@ -306,3 +306,72 @@ export const prototype: Lesson = {
   ],
   further: [{ label: 'Refactoring Guru: Prototype', url: 'https://refactoring.guru/design-patterns/prototype' }],
 };
+
+export const composite: Lesson = {
+  problem: 'Telefonundaki depolama ekranı bir klasörün boyutunu gösteriyor. Kod önce dosyaları topluyor, klasöre rastlayınca bir kat daha iniyor. Biri klasörün içindeki klasöre bir klasör daha koyunca oradaki video hesaba girmedi. Aynı kontrol silme ve paylaşma kodunda da tekrar ediyor.',
+  idea: [
+    'Dosya ile klasör aynı arayüzü sağlar: size(). Dosya kendi boyutunu söyler, klasör ise içindekilere sorup toplar.',
+    'Klasörün içinde klasör olması özel bir durum değildir, çünkü klasör içindekinin ne olduğuna bakmaz. Derinliği kod değil, yapının kendisi belirler.',
+    'Bu pattern ağaç biçimindeki yapılar içindir: menü ve alt menü, ekip ve alt ekip, ekrandaki kutular. Verin ağaç değilse uymaz.',
+    'Rust’ta ve benzeri dillerde türler belliyse bir enum ve kendini çağıran bir fonksiyon aynı işi görür. Go örneğinde ise klasör, Item listesinin kendisidir.',
+  ],
+  bad: 'Boyutu hesaplayan kod her öğenin türünü soruyor ve kaç kat ineceği koda yazılı.',
+  good: 'Dosya da klasör de size() sorusunu yanıtlıyor. Kaç kat olduğu fark etmiyor.',
+  avoidWhen: [
+    'Verin iç içe geçmiyorsa düz bir liste yeter.',
+    'Tek parça ile grup gerçekte çok farklı davranıyorsa ortak arayüz, dosyada anlamsız kalan add() gibi metotlarla dolar.',
+    'Ağaç çok büyükse her seferinde baştan toplamak yavaş kalır. O zaman sonucu saklamayı da düşünmen gerekir.',
+  ],
+  quiz: [
+    { question: 'Klasörün size() metodu, içindeki öğe bir klasörse ne yapar?', options: ['Türüne bakıp farklı bir hesap yapar', 'Ona da size() diye sorar', 'Onu atlar'], answer: 1, why: 'Dosya ile klasör aynı arayüzü sağlar. Klasör bu yüzden içindekinin türünü bilmek zorunda kalmaz.' },
+    { question: 'Yapıya kısayol türü ekleniyor, boyutu 0. Düzeltilmiş kodda ne değişir?', options: ['Yalnızca yeni bir Shortcut sınıfı eklenir', 'Folder içindeki toplama değişir', 'Boyutu soran bütün ekranlar değişir'], answer: 0, why: 'Shortcut, Item arayüzünü sağlar ve 0 döndürür. Folder yine aynı soruyu sorar.' },
+    { question: 'Hangisi Composite için iyi bir adaydır?', options: ['Sıralı bir fiyat listesi', 'Tek bir ayar dosyası', 'Alt menüleri olan bir menü'], answer: 2, why: 'Alt menü de bir menüdür. İç içe geçen bu yapı bir ağaçtır.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Composite', url: 'https://refactoring.guru/design-patterns/composite' }],
+};
+
+export const facade: Lesson = {
+  problem: 'Otelden çıkışta üç şey olmalı: hesap kapanır, oda kartı devre dışı kalır, temizlik istenir. Bu adımları önce resepsiyon ekranı yazdı, sonra mobil uygulama kendisi için yeniden yazdı ve kartı unuttu. Uygulamadan çıkış yapan misafirin kartı odayı hâlâ açıyor.',
+  idea: [
+    'Adımlar tek bir sınıfa, burada Hotel’e taşınır. Resepsiyon ve mobil uygulama yalnızca checkOut(oda) der.',
+    'Yeni bir adım gelirse, örneğin otopark kartını kapatmak, tek bir yere yazılır ve bütün ekranlar onu kazanır.',
+    'Facade arkadaki sınıfları yasaklamaz. Temizlik ekibinin ekranı Cleaning’i doğrudan kullanabilir. Facade yalnızca en sık gereken yolu kolaylaştırır.',
+    'Adapter ile karıştırma. Adapter var olan bir arayüzü başka bir arayüze uydurur. Facade ise birçok parçanın önüne yeni ve daha basit bir arayüz koyar.',
+  ],
+  bad: 'Çıkış adımları iki ekranda ayrı ayrı yazılı. Biri kartı kapatmayı unutmuş.',
+  good: 'Adımlar yalnızca Hotel’de. İki ekran da aynı metodu çağırıyor.',
+  avoidWhen: [
+    'Arkada tek bir sınıf varsa facade yalnızca çağrıyı aktaran boş bir kat olur.',
+    'Facade’e her yeni iş ekleniyorsa bir süre sonra God Object’e dönüşür. Konulara göre birkaç küçük facade daha iyidir.',
+    'Her kullananın adımları gerçekten farklıysa tek kapı, seçenek parametreleriyle dolup taşar.',
+  ],
+  quiz: [
+    { question: 'Çıkışa “otopark kartını kapat” adımı ekleniyor. Düzeltilmiş kodda nereyi değiştirirsin?', options: ['Resepsiyonu ve mobil uygulamayı', 'Yalnızca Hotel’i', 'Bill sınıfını'], answer: 1, why: 'Adımlar yalnızca Hotel’de yazılı. Ekranlar aynı metodu çağırmaya devam eder.' },
+    { question: 'Temizlik ekibinin ekranı Cleaning’i doğrudan çağırıyor. Bu yanlış mı?', options: ['Evet, her şey facade’den geçmeli', 'Evet, Cleaning gizli olmalı', 'Hayır, facade bir kolaylıktır, yasak değildir'], answer: 2, why: 'Facade ortak yolu basitleştirir. Tek bir parçaya ihtiyacı olan onu doğrudan kullanabilir.' },
+    { question: 'Facade ile Adapter arasındaki fark nedir?', options: ['Facade birçok parçaya basit bir giriş açar, Adapter bir arayüzü başkasına uydurur', 'Facade yalnızca web içindir', 'Fark yoktur'], answer: 0, why: 'Adapter uyumsuzluğu çözer, Facade karmaşıklığı gizler.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Facade', url: 'https://refactoring.guru/design-patterns/facade' }],
+};
+
+export const proxy: Lesson = {
+  problem: 'E-posta uygulaman ekleri listeliyor. Her ek, nesnesi kurulurken sunucudan iniyor. Kullanıcı yalnızca plan.pdf dosyasına bakacaktı ama 900 MB’lık film de indi ve mobil verisi bitti.',
+  idea: [
+    'E-posta, dosyanın kendisi yerine LazyFile alır. LazyFile dosyanın adını bilir, indirmeyi ilk open() çağrısına bırakır ve inen dosyayı saklar.',
+    'E-posta aradaki farkı görmez, çünkü ikisi de Attachment arayüzünü sağlar. Bu yüzden vekil sonradan eklenebilir.',
+    'Vekilin görevi yalnızca geciktirmek olmayabilir. İzin denetleyen, sonucu önbellekte tutan veya uzaktaki bir servisle konuşan vekiller de vardır.',
+    'Decorator’a çok benzer, ikisi de aynı arayüzle sarar. Decorator davranış ekler ve onu dışarıdaki kod seçip üst üste koyar. Proxy ise asıl nesneye erişimi yönetir, çoğu zaman onu kendisi kurar.',
+  ],
+  bad: 'Ek, nesne kurulduğu anda iniyor. Listeyi göstermek bile bütün dosyaları indirtiyor.',
+  good: 'Vekil yalnızca adı biliyor. Dosya ilk açılışta, bir kez iniyor.',
+  avoidWhen: [
+    'Asıl nesneyi kurmak ucuzsa ve her zaman kullanılıyorsa vekil yalnızca fazladan bir kattır.',
+    'Gecikmenin ne zaman olacağı önemliyse dikkat et. İndirme artık açılışta başlar, kullanıcı orada bekler ve hata da orada çıkar.',
+    'Birden fazla thread aynı anda açabiliyorsa örnekteki kontrol yetmez, dilin güvenli aracını kullan.',
+  ],
+  quiz: [
+    { question: 'E-posta kodu neden LazyFile kullandığını fark etmez?', options: ['LazyFile daha hızlı olduğu için', 'LazyFile, ServerFile’ın bir kopyası olduğu için', 'İkisi de aynı arayüzü sağladığı için'], answer: 2, why: 'Mail yalnızca Attachment’ı tanır. Arkasında asıl dosya mı vekil mi var, bilmez.' },
+    { question: 'plan.pdf iki kez açılıyor. Düzeltilmiş kodda kaç kez iner?', options: ['Bir', 'İki', 'Hiç'], answer: 0, why: 'LazyFile ilk açılışta inen dosyayı saklar, ikinci açılışta onu kullanır.' },
+    { question: 'Hangisi bir proxy’dir?', options: ['Fotoğrafa çerçeve ekleyen sınıf', 'Raporu göstermeden önce kullanıcının iznine bakan, aynı arayüzlü sınıf', 'Mili kilometreye çeviren sınıf'], answer: 1, why: 'Erişimi yönetiyor. Çerçeve ekleyen Decorator, birim çeviren Adapter’dır.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Proxy', url: 'https://refactoring.guru/design-patterns/proxy' }],
+};

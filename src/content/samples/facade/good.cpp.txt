@@ -1,0 +1,35 @@
+#include <iostream>
+
+struct Bill { void close(int room) { std::cout << "Hesap kapandı: " << room << "\n"; } };
+struct Keys { void disable(int room) { std::cout << "Kart kapandı: " << room << "\n"; } };
+struct Cleaning { void request(int room) { std::cout << "Temizlik istendi: " << room << "\n"; } };
+
+// Facade: adımlar ve sıraları yalnızca burada
+class Hotel {
+    Bill bill;
+    Keys keys;
+    Cleaning cleaning;
+
+public:
+    void checkOut(int room) {
+        bill.close(room);
+        keys.disable(room);
+        cleaning.request(room);
+    }
+};
+
+class Reception {
+    Hotel& hotel;
+
+public:
+    explicit Reception(Hotel& h) : hotel(h) {}
+    void leave(int room) { hotel.checkOut(room); }
+};
+
+class MobileApp {
+    Hotel& hotel;
+
+public:
+    explicit MobileApp(Hotel& h) : hotel(h) {}
+    void leave(int room) { hotel.checkOut(room); }
+};

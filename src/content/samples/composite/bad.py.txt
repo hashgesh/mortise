@@ -1,0 +1,29 @@
+from __future__ import annotations
+
+
+class Document:
+    def __init__(self, mb: int):
+        self.mb = mb
+
+
+class Folder:
+    def __init__(self, *items: Document | Folder):
+        self.items = items
+
+
+# Dosya mı, klasör mü? Kullanan her kod bunu soruyor
+def size(folder: Folder) -> int:
+    total = 0
+    for item in folder.items:
+        if isinstance(item, Document):
+            total += item.mb
+        else:
+            # Daha derindeki klasörler unutulmuş
+            for inner in item.items:
+                if isinstance(inner, Document):
+                    total += inner.mb
+    return total
+
+
+holiday = Folder(Document(12), Folder(Folder(Document(800))))
+print(size(holiday))  # 12

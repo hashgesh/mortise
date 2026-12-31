@@ -1,0 +1,31 @@
+#include <iostream>
+
+struct Bill { void close(int room) { std::cout << "Hesap kapandı: " << room << "\n"; } };
+struct Keys { void disable(int room) { std::cout << "Kart kapandı: " << room << "\n"; } };
+struct Cleaning { void request(int room) { std::cout << "Temizlik istendi: " << room << "\n"; } };
+
+// Adımlar her ekranda tekrar ediyor
+class Reception {
+    Bill bill;
+    Keys keys;
+    Cleaning cleaning;
+
+public:
+    void checkOut(int room) {
+        bill.close(room);
+        keys.disable(room);
+        cleaning.request(room);
+    }
+};
+
+class MobileApp {
+    Bill bill;
+    Cleaning cleaning;
+
+public:
+    void checkOut(int room) {
+        bill.close(room);
+        // Anahtar kartını kapatmak burada unutulmuş
+        cleaning.request(room);
+    }
+};

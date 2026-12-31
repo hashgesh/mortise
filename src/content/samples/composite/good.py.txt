@@ -1,0 +1,26 @@
+from typing import Protocol
+
+
+class Item(Protocol):
+    def size(self) -> int: ...
+
+
+class Document:
+    def __init__(self, mb: int):
+        self.mb = mb
+
+    def size(self) -> int:
+        return self.mb
+
+
+# Klasör de bir Item: içindekilere sorar, türlerine bakmaz
+class Folder:
+    def __init__(self, *items: Item):
+        self.items = items
+
+    def size(self) -> int:
+        return sum(item.size() for item in self.items)
+
+
+holiday = Folder(Document(12), Folder(Folder(Document(800))))
+print(holiday.size())  # 812

@@ -1,0 +1,20 @@
+class Document { constructor(readonly mb: number) {} }
+class Folder { constructor(readonly items: (Document | Folder)[]) {} }
+
+// Dosya mı, klasör mü? Kullanan her kod bunu soruyor
+function size(folder: Folder) {
+  let total = 0;
+  for (const item of folder.items) {
+    if (item instanceof Document) total += item.mb;
+    else {
+      // Daha derindeki klasörler unutulmuş
+      for (const inner of item.items) {
+        if (inner instanceof Document) total += inner.mb;
+      }
+    }
+  }
+  return total;
+}
+
+const holiday = new Folder([new Document(12), new Folder([new Folder([new Document(800)])])]);
+console.log(size(holiday)); // 12

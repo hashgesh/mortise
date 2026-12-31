@@ -1,0 +1,28 @@
+struct ServerFile {
+    name: String,
+}
+
+impl ServerFile {
+    // Nesne kurulurken iner, hiç açılmasa bile
+    fn download(name: &str) -> Self {
+        println!("İndiriliyor: {name}");
+        Self { name: name.into() }
+    }
+
+    fn open(&self) { println!("Açıldı: {}", self.name); }
+}
+
+struct Mail {
+    files: Vec<ServerFile>,
+}
+
+impl Mail {
+    fn new(names: &[&str]) -> Self {
+        Self { files: names.iter().map(|name| ServerFile::download(name)).collect() }
+    }
+}
+
+fn demo() {
+    let mail = Mail::new(&["plan.pdf", "film.mp4"]);
+    mail.files[0].open();
+}

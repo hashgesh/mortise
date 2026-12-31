@@ -334,6 +334,75 @@ export const prototype: Lesson = {
   further: [{ label: 'Refactoring Guru: Prototype', url: 'https://refactoring.guru/design-patterns/prototype' }],
 };
 
+export const composite: Lesson = {
+  problem: 'The storage screen on your phone shows the size of a folder. The code adds up the files, and goes one level down when it meets a folder. When someone put another folder inside the inner one, the video in it was not counted. The same check is repeated in the code for deleting and sharing.',
+  idea: [
+    'A file and a folder fulfill the same interface: size(). A file tells its own size, a folder asks its contents and adds up the answers.',
+    'A folder inside a folder is not a special case, because a folder does not check what is inside it. The depth is decided by the structure, not by the code.',
+    'The pattern is for structures shaped like a tree: menus and submenus, teams and subteams, boxes on a screen. If your data is not a tree, it does not fit.',
+    'In Rust and similar languages, an enum and a function that calls itself do the same job when the types are known. In the Go example, the folder is itself a list of Items.',
+  ],
+  bad: 'The code that calculates the size asks for the type of every item, and the number of levels is written into it.',
+  good: 'Files and folders both answer size(). It does not matter how many levels there are.',
+  avoidWhen: [
+    'Your data is not nested. A flat list is enough.',
+    'A single part and a group really behave very differently. The shared interface then fills up with methods such as add() that mean nothing for a file.',
+    'The tree is very large. Adding everything up each time is slow, so you also have to think about storing the result.',
+  ],
+  quiz: [
+    { question: 'What does size() of a folder do when an item inside is a folder too?', options: ['Checks its type and calculates differently', 'Asks it for size() as well', 'Skips it'], answer: 1, why: 'Files and folders fulfill the same interface, so a folder does not need to know the type of what is inside.' },
+    { question: 'A shortcut type with size 0 is being added. What changes in the improved code?', options: ['Only a new Shortcut class is added', 'The sum inside Folder changes', 'Every screen that asks for a size changes'], answer: 0, why: 'Shortcut fulfills the Item interface and returns 0. Folder keeps asking the same question.' },
+    { question: 'Which one is a good candidate for Composite?', options: ['A sorted price list', 'A single settings file', 'A menu with submenus'], answer: 2, why: 'A submenu is a menu too. This nested structure is a tree.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Composite', url: 'https://refactoring.guru/design-patterns/composite' }],
+};
+
+export const facade: Lesson = {
+  problem: 'Three things must happen when a guest leaves a hotel: the bill is closed, the key card is turned off, and cleaning is requested. The reception screen had these steps first. Then the mobile app wrote them again for itself and forgot the card. The card of a guest who checked out with the app still opens the room.',
+  idea: [
+    'The steps move into a single class, Hotel in this case. The reception and the mobile app only say checkOut(room).',
+    'When a new step arrives, such as turning off the parking card, it is written in one place and every screen gets it.',
+    'A facade does not forbid the classes behind it. The screen of the cleaning team can use Cleaning directly. The facade only makes the most common path easy.',
+    'Do not confuse it with Adapter. An adapter makes an existing interface fit another one. A facade puts a new, simpler interface in front of many parts.',
+  ],
+  bad: 'The check-out steps are written separately in two screens. One forgot to turn off the card.',
+  good: 'The steps are only in Hotel. Both screens call the same method.',
+  avoidWhen: [
+    'There is a single class behind it. The facade is then an empty layer that only passes calls on.',
+    'Every new job is added to the facade. After a while it becomes a God Object. A few small facades, one per subject, are better.',
+    'Every caller really needs different steps. A single front door then fills up with option parameters.',
+  ],
+  quiz: [
+    { question: 'The step “turn off the parking card” is added to check-out. What do you change in the improved code?', options: ['The reception and the mobile app', 'Only Hotel', 'The Bill class'], answer: 1, why: 'The steps are written only in Hotel. The screens keep calling the same method.' },
+    { question: 'The screen of the cleaning team calls Cleaning directly. Is that wrong?', options: ['Yes, everything must go through the facade', 'Yes, Cleaning must be hidden', 'No, a facade is a convenience, not a ban'], answer: 2, why: 'A facade simplifies the common path. Whoever needs a single part can use it directly.' },
+    { question: 'What is the difference between Facade and Adapter?', options: ['Facade gives many parts a simple entrance, Adapter makes one interface fit another', 'Facade is only for the web', 'There is no difference'], answer: 0, why: 'Adapter solves a mismatch, Facade hides complexity.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Facade', url: 'https://refactoring.guru/design-patterns/facade' }],
+};
+
+export const proxy: Lesson = {
+  problem: 'Your email app lists attachments. Each one is downloaded from the server when its object is created. The user only wanted to look at plan.pdf, but the 900 MB film was downloaded too and used up their mobile data.',
+  idea: [
+    'The email receives a LazyFile instead of the file itself. LazyFile knows the name of the file, leaves the download to the first open() call and keeps the downloaded file.',
+    'The email does not see the difference, because both fulfill the Attachment interface. That is why a proxy can be added later.',
+    'A proxy can do more than delay. Some check permissions, some keep results in a cache, some talk to a remote service.',
+    'It looks a lot like Decorator; both wrap with the same interface. A decorator adds behavior, and outside code picks and stacks it. A proxy controls access to the real object and often creates it itself.',
+  ],
+  bad: 'An attachment is downloaded the moment its object is created. Just showing the list downloads every file.',
+  good: 'The proxy only knows the name. The file is downloaded once, when it is first opened.',
+  avoidWhen: [
+    'The real object is cheap to create and always used. The proxy is just an extra layer.',
+    'It matters when the delay happens. The download now starts on opening, so that is where the user waits and where errors appear.',
+    'Several threads can open the file at once. The check in the example is not enough; use the safe tool of your language.',
+  ],
+  quiz: [
+    { question: 'Why does the email code not notice that it uses LazyFile?', options: ['Because LazyFile is faster', 'Because LazyFile is a copy of ServerFile', 'Because both fulfill the same interface'], answer: 2, why: 'Mail only knows Attachment. It cannot tell whether the real file or a proxy is behind it.' },
+    { question: 'plan.pdf is opened twice. How many times is it downloaded in the improved code?', options: ['Once', 'Twice', 'Never'], answer: 0, why: 'LazyFile keeps the file it downloaded the first time and uses it again.' },
+    { question: 'Which one is a proxy?', options: ['A class that adds a frame to a photo', 'A class with the same interface that checks the user’s permission before showing a report', 'A class that converts miles to kilometers'], answer: 1, why: 'It controls access. Adding a frame is Decorator, converting units is Adapter.' },
+  ],
+  further: [{ label: 'Refactoring Guru: Proxy', url: 'https://refactoring.guru/design-patterns/proxy' }],
+};
+
 export const summaries: Record<string, string> = {
   srp: 'A module has a single reason to change.',
   ocp: 'Add new behavior without reopening working code.',
@@ -343,6 +412,9 @@ export const summaries: Record<string, string> = {
   'factory-method': 'Leave creating an object to the subclasses of a shared flow.',
   'abstract-factory': 'Get objects that must fit together from a single place.',
   prototype: 'Let an object make its own copy.',
+  composite: 'Use a single part and a group the same way.',
+  facade: 'Give a job with many steps a single, simple entrance.',
+  proxy: 'Control access to the real object with a stand-in.',
   builder: 'Create objects with many options in named steps.',
   singleton: 'Keep a single instance, and the price of doing so.',
   adapter: 'Translate an interface into the one you need.',

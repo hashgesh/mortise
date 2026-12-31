@@ -1,0 +1,24 @@
+class Bill { public void Close(int room) => Console.WriteLine($"Hesap kapandı: {room}"); }
+class Keys { public void Disable(int room) => Console.WriteLine($"Kart kapandı: {room}"); }
+class Cleaning { public void Request(int room) => Console.WriteLine($"Temizlik istendi: {room}"); }
+
+// Adımlar her ekranda tekrar ediyor
+class Reception(Bill bill, Keys keys, Cleaning cleaning)
+{
+    public void CheckOut(int room)
+    {
+        bill.Close(room);
+        keys.Disable(room);
+        cleaning.Request(room);
+    }
+}
+
+class MobileApp(Bill bill, Cleaning cleaning)
+{
+    public void CheckOut(int room)
+    {
+        bill.Close(room);
+        // Anahtar kartını kapatmak burada unutulmuş
+        cleaning.Request(room);
+    }
+}

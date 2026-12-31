@@ -1,0 +1,23 @@
+// Türler belliyse Rust'ta composite için trait yerine enum yeterlidir
+enum Item {
+    Document(u32),
+    Folder(Vec<Item>),
+}
+
+impl Item {
+    // Klasör de bir Item: içindekilere aynı soruyu sorar
+    fn size(&self) -> u32 {
+        match self {
+            Item::Document(mb) => *mb,
+            Item::Folder(items) => items.iter().map(Item::size).sum(),
+        }
+    }
+}
+
+fn demo() {
+    let holiday = Item::Folder(vec![
+        Item::Document(12),
+        Item::Folder(vec![Item::Folder(vec![Item::Document(800)])]),
+    ]);
+    println!("{}", holiday.size()); // 812
+}

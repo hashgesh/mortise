@@ -1,0 +1,45 @@
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+struct Attachment {
+    virtual ~Attachment() = default;
+    virtual void open() = 0;
+};
+
+class ServerFile : public Attachment {
+    std::string name;
+
+public:
+    explicit ServerFile(std::string n) : name(std::move(n)) {
+        std::cout << "İndiriliyor: " << name << "\n";
+    }
+
+    void open() override { std::cout << "Açıldı: " << name << "\n"; }
+};
+
+// Proxy: aynı arayüz, ama indirmeyi ilk açılışa bırakır
+class LazyFile : public Attachment {
+    std::string name;
+    std::unique_ptr<ServerFile> file;
+
+public:
+    explicit LazyFile(std::string n) : name(std::move(n)) {}
+
+    void open() override {
+        if (!file) file = std::make_unique<ServerFile>(name);
+        file->open();
+    }
+};
+
+struct Mail {
+    std::vector<std::unique_ptr<Attachment>> files;
+};
+
+void demo() {
+    Mail mail;
+    mail.files.push_back(std::make_unique<LazyFile>("plan.pdf"));
+    mail.files.push_back(std::make_unique<LazyFile>("film.mp4"));
+    mail.files[0]->open();
+}

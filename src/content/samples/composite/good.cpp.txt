@@ -1,0 +1,29 @@
+#include <memory>
+#include <vector>
+
+struct Item {
+    virtual ~Item() = default;
+    virtual int size() const = 0;
+};
+
+class Document : public Item {
+    int mb;
+
+public:
+    explicit Document(int m) : mb(m) {}
+    int size() const override { return mb; }
+};
+
+// Klasör de bir Item: içindekilere sorar, türlerine bakmaz
+class Folder : public Item {
+    std::vector<std::unique_ptr<Item>> items;
+
+public:
+    void add(std::unique_ptr<Item> item) { items.push_back(std::move(item)); }
+
+    int size() const override {
+        int total = 0;
+        for (const auto& item : items) total += item->size();
+        return total;
+    }
+};

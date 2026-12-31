@@ -1,0 +1,28 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+class ServerFile {
+    std::string name;
+
+public:
+    // Nesne kurulurken iner, hiç açılmasa bile
+    explicit ServerFile(std::string n) : name(std::move(n)) {
+        std::cout << "İndiriliyor: " << name << "\n";
+    }
+
+    void open() const { std::cout << "Açıldı: " << name << "\n"; }
+};
+
+struct Mail {
+    std::vector<ServerFile> files;
+
+    explicit Mail(const std::vector<std::string>& names) {
+        for (const auto& name : names) files.emplace_back(name);
+    }
+};
+
+void demo() {
+    Mail mail({"plan.pdf", "film.mp4"});
+    mail.files[0].open();
+}

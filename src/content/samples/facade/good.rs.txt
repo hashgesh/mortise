@@ -1,0 +1,45 @@
+struct Bill;
+impl Bill {
+    fn close(&self, room: u32) { println!("Hesap kapandı: {room}"); }
+}
+
+struct Keys;
+impl Keys {
+    fn disable(&self, room: u32) { println!("Kart kapandı: {room}"); }
+}
+
+struct Cleaning;
+impl Cleaning {
+    fn request(&self, room: u32) { println!("Temizlik istendi: {room}"); }
+}
+
+// Facade: adımlar ve sıraları yalnızca burada
+struct Hotel {
+    bill: Bill,
+    keys: Keys,
+    cleaning: Cleaning,
+}
+
+impl Hotel {
+    fn check_out(&self, room: u32) {
+        self.bill.close(room);
+        self.keys.disable(room);
+        self.cleaning.request(room);
+    }
+}
+
+struct Reception<'a> {
+    hotel: &'a Hotel,
+}
+
+impl Reception<'_> {
+    fn leave(&self, room: u32) { self.hotel.check_out(room); }
+}
+
+struct MobileApp<'a> {
+    hotel: &'a Hotel,
+}
+
+impl MobileApp<'_> {
+    fn leave(&self, room: u32) { self.hotel.check_out(room); }
+}

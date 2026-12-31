@@ -1,0 +1,47 @@
+use std::cell::OnceCell;
+
+trait Attachment {
+    fn open(&self);
+}
+
+struct ServerFile {
+    name: String,
+}
+
+impl ServerFile {
+    fn download(name: &str) -> Self {
+        println!("İndiriliyor: {name}");
+        Self { name: name.into() }
+    }
+}
+
+impl Attachment for ServerFile {
+    fn open(&self) { println!("Açıldı: {}", self.name); }
+}
+
+// Proxy: aynı arayüz, ama indirmeyi ilk açılışa bırakır
+struct LazyFile {
+    name: String,
+    file: OnceCell<ServerFile>,
+}
+
+impl LazyFile {
+    fn new(name: &str) -> Self {
+        Self { name: name.into(), file: OnceCell::new() }
+    }
+}
+
+impl Attachment for LazyFile {
+    fn open(&self) {
+        self.file.get_or_init(|| ServerFile::download(&self.name)).open();
+    }
+}
+
+struct Mail {
+    files: Vec<Box<dyn Attachment>>,
+}
+
+fn demo() {
+    let mail = Mail { files: vec![Box::new(LazyFile::new("plan.pdf")), Box::new(LazyFile::new("film.mp4"))] };
+    mail.files[0].open();
+}

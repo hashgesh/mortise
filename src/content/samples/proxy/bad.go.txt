@@ -1,0 +1,28 @@
+package mail
+
+import "fmt"
+
+type ServerFile struct{ Name string }
+
+// Nesne kurulurken iner, hiç açılmasa bile
+func Download(name string) *ServerFile {
+	fmt.Println("İndiriliyor:", name)
+	return &ServerFile{Name: name}
+}
+
+func (f *ServerFile) Open() { fmt.Println("Açıldı:", f.Name) }
+
+type Mail struct{ Files []*ServerFile }
+
+func NewMail(names ...string) Mail {
+	var m Mail
+	for _, name := range names {
+		m.Files = append(m.Files, Download(name))
+	}
+	return m
+}
+
+func Demo() {
+	mail := NewMail("plan.pdf", "film.mp4")
+	mail.Files[0].Open()
+}

@@ -32,9 +32,12 @@ const patternGroups: Group[] = [
     summary: 'Sınıf ve nesnelerin nasıl bir araya getirildiğiyle ilgilenir.',
     topics: [
       topic('adapter', 'Adapter', 'Adapter', 'Bir arayüzü ihtiyacın olana çevirmek.', lessons.adapter, adapterExercise),
+      topic('composite', 'Composite', 'Composite', 'Tek parçayı ve grubu aynı şekilde kullanmak.', lessons.composite),
       topic('decorator', 'Decorator', 'Decorator', 'Nesneyi değiştirmeden, sararak davranış eklemek.', lessons.decorator, decoratorExercise),
+      topic('facade', 'Facade', 'Facade', 'Çok adımlı bir işe tek ve basit bir giriş açmak.', lessons.facade),
+      topic('proxy', 'Proxy', 'Proxy', 'Asıl nesneye erişimi bir vekille yönetmek.', lessons.proxy),
     ],
-    upcoming: ['Bridge', 'Composite', 'Facade', 'Flyweight', 'Proxy'],
+    upcoming: ['Bridge', 'Flyweight'],
   },
   {
     id: 'behavioral',
@@ -98,7 +101,7 @@ const englishGroups: Record<string, string> = {
 const englishLessons: Record<string, Topic['lesson']> = {
   srp: english.srp, ocp: english.ocp, lsp: english.lsp, isp: english.isp, dip: english.dip,
   'factory-method': english.factoryMethod, 'abstract-factory': english.abstractFactory, prototype: english.prototype, builder: english.builder, singleton: english.singleton,
-  adapter: english.adapter, decorator: english.decorator,
+  adapter: english.adapter, decorator: english.decorator, composite: english.composite, facade: english.facade, proxy: english.proxy,
   strategy: english.strategy, observer: english.observer, 'god-object': english.godObject,
 };
 

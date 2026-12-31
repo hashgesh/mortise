@@ -1,0 +1,38 @@
+class Bill { void close(int room) { System.out.println("Hesap kapandı: " + room); } }
+class Keys { void disable(int room) { System.out.println("Kart kapandı: " + room); } }
+class Cleaning { void request(int room) { System.out.println("Temizlik istendi: " + room); } }
+
+// Facade: adımlar ve sıraları yalnızca burada
+class Hotel {
+    private final Bill bill;
+    private final Keys keys;
+    private final Cleaning cleaning;
+
+    Hotel(Bill bill, Keys keys, Cleaning cleaning) {
+        this.bill = bill;
+        this.keys = keys;
+        this.cleaning = cleaning;
+    }
+
+    void checkOut(int room) {
+        bill.close(room);
+        keys.disable(room);
+        cleaning.request(room);
+    }
+}
+
+class Reception {
+    private final Hotel hotel;
+
+    Reception(Hotel hotel) { this.hotel = hotel; }
+
+    void leave(int room) { hotel.checkOut(room); }
+}
+
+class MobileApp {
+    private final Hotel hotel;
+
+    MobileApp(Hotel hotel) { this.hotel = hotel; }
+
+    void leave(int room) { hotel.checkOut(room); }
+}

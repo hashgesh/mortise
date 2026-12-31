@@ -1,0 +1,28 @@
+enum Item {
+    Document(u32),
+    Folder(Vec<Item>),
+}
+
+// Dosya mı, klasör mü? Kullanan her kod bunu soruyor
+fn size(folder: &[Item]) -> u32 {
+    let mut total = 0;
+    for item in folder {
+        match item {
+            Item::Document(mb) => total += mb,
+            Item::Folder(items) => {
+                // Daha derindeki klasörler unutulmuş
+                for inner in items {
+                    if let Item::Document(mb) = inner {
+                        total += mb;
+                    }
+                }
+            }
+        }
+    }
+    total
+}
+
+fn demo() {
+    let holiday = [Item::Document(12), Item::Folder(vec![Item::Folder(vec![Item::Document(800)])])];
+    println!("{}", size(&holiday)); // 12
+}
