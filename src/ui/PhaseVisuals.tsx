@@ -4,10 +4,10 @@ import { Compare, type Side } from './Compare';
 import { Banner, Box, gray, green, ink, Mark, red, Row, Scene, Screen } from './pictures';
 
 /** The pictures of the phases of software development. They compare ways of working, not designs. */
-const Ways = ({ text, bad, good }: { text: { example: string; lead: string }; bad: Side; good: Side }) => (
+export const Ways = ({ text, bad, good }: { text: { example: string; lead: string }; bad: Side; good: Side }) => (
   <Compare text={text} titles={useMessages().visual.ways} bad={bad} good={good} />
 );
-const Title = ({ children }: { children: ReactNode }) => <text x="64" y="50" fontSize="16" fontWeight="700" fill={ink}>{children}</text>;
+export const Title = ({ children }: { children: ReactNode }) => <text x="64" y="50" fontSize="16" fontWeight="700" fill={ink}>{children}</text>;
 
 /** An order that is already in the oven. Can it still be canceled? */
 export function RequirementsVisual() {

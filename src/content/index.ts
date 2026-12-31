@@ -91,15 +91,19 @@ const sdlcGroups: Group[] = [
     id: 'models',
     name: 'Çalışma modelleri',
     summary: 'Ekibin aşamaları hangi sırayla ve ne sıklıkla yaptığı.',
-    topics: [],
-    upcoming: ['Waterfall', 'Scrum', 'Kanban'],
+    topics: [
+      phase('waterfall', 'Waterfall', 'Aşamaları sırayla, birer kez yapmak.'),
+      phase('scrum', 'Scrum', 'Kısa turlarla çalışıp her turda göstermek.'),
+      phase('kanban', 'Kanban', 'İşi görünür yapıp aynı anda yapılanı sınırlamak.'),
+    ],
+    upcoming: [],
   },
   {
     id: 'automation',
     name: 'Otomasyon',
     summary: 'Tekrar eden işleri makineye bırakmak.',
-    topics: [],
-    upcoming: ['CI/CD'],
+    topics: [phase('cicd', 'CI/CD', 'Her değişikliği kendiliğinden test edip yayına hazırlamak.')],
+    upcoming: [],
   },
 ];
 
@@ -176,6 +180,10 @@ const englishPhases: Record<string, { name: string; summary: string }> = {
   testing: { name: 'Testing', summary: 'See the bug before the user does.' },
   release: { name: 'Release', summary: 'Give a new version to a few people first.' },
   maintenance: { name: 'Maintenance', summary: 'Keep released software working.' },
+  waterfall: { name: 'Waterfall', summary: 'Go through the phases in order, once each.' },
+  scrum: { name: 'Scrum', summary: 'Work in short rounds and show something in each.' },
+  kanban: { name: 'Kanban', summary: 'Make work visible and limit what is in progress.' },
+  cicd: { name: 'CI/CD', summary: 'Test every change and get it ready for release automatically.' },
 };
 const englishLessons: Record<string, Topic['lesson']> = {
   srp: english.srp, ocp: english.ocp, lsp: english.lsp, isp: english.isp, dip: english.dip,

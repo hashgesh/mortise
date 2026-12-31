@@ -324,3 +324,218 @@ export const maintenance: Phase = {
     },
   },
 };
+
+export const waterfall: Phase = {
+  lesson: {
+    problem: 'Metroya 200 bilet makinesi sipariş edildi. Tasarım kâğıt üzerinde güzeldi, kimse gerçek boyunda denemedi. Makineler yerine takılınca ekranın çocuklar ve tekerlekli sandalye kullananlar için çok yüksekte olduğu görüldü.',
+    idea: [
+      'Waterfall (şelale), aşamaları sırayla yapmaktır: önce gereksinimler, sonra tasarım, geliştirme, test ve yayın. Su gibi aşağı akar, geri dönmek zordur.',
+      'Bu yüzden her adımın sonunda durup kontrol etmek çok önemlidir. Bir adımda gözden kaçan hata, sonraki bütün adımlara taşınır ve her adımda pahalanır.',
+      'Ne istendiği baştan belliyse ve sonradan değiştirmek zaten çok pahalıysa iyi çalışır. İhtiyaç yolda ortaya çıkacaksa kötü çalışır, çünkü kullanıcı ürünü en sonda görür.',
+    ],
+    avoidWhen: [
+      'İnsanların ne isteyeceğini henüz bilmiyorsan. Bir yıl sonra yanlış ürünü bitirmiş olabilirsin.',
+      'İnternetten her gün güncellenebilen işler. Küçük adımlarla ilerleyip her seferinde öğrenmek daha ucuzdur.',
+    ],
+    quiz: [
+      { question: 'Waterfall’da kullanıcı çalışan ürünü ne zaman görür?', options: ['Her hafta', 'En sonda', 'Tasarımdan önce'], answer: 1, why: 'Asıl risk bu. O yüzden aradaki adımlarda model, çizim veya maket göstermek gerekir.' },
+      { question: 'Hangi iş sıralı çalışmaya daha uygun?', options: ['Üretilip duvara takılacak bir cihaz', 'Yeni bir sosyal uygulama', 'Bir blogun görünümü'], answer: 0, why: 'Cihaz üretildikten sonra değiştirilemez. Kararların önceden bitmesi gerekir.' },
+      { question: 'Tasarım onaylandı, geliştirme sürüyor. Gereksinimlerde büyük bir yanlış bulundu. Ne yaparsın?', options: ['Plan bozulmasın diye susarım', 'Testte düzeltilir', 'Şimdi geri dönerim'], answer: 2, why: 'Geri dönmek pahalı ama beklemek daha pahalı. Sıralı çalışmak hatayı görmezden gelmek demek değildir.' },
+    ],
+    further: [],
+  },
+  sort: {
+    title: 'Sırayla mı, kısa turlarla mı?',
+    brief: 'Bir yazılım şirketine altı iş geldi. Hangisinde her şeyi baştan kararlaştırıp sırayla ilerlemek uygun, hangisinde küçük turlarla deneyerek gitmek?',
+    bins: [
+      { id: 'order', name: 'Sırayla', help: 'Ne istendiği belli, sonradan değiştirmek çok pahalı veya imkânsız.' },
+      { id: 'rounds', name: 'Kısa turlarla', help: 'İhtiyaç denedikçe ortaya çıkacak ve değiştirmek ucuz.' },
+    ],
+    cards: [
+      { text: '200 bilet makinesi üretilip istasyonlara takılacak.', bin: 'order', why: 'Kalıp bir kez dökülür. 200 makineyi geri toplamak istemezsin.' },
+      { text: 'Yeni bir telefon oyunu. Kimin seveceği bilinmiyor.', bin: 'rounds', why: 'Eğlenceli olup olmadığını plan söylemez, oynayanlar söyler.' },
+      { text: 'Uzaya gidecek bir aracın yazılımı.', bin: 'order', why: 'Fırlatıldıktan sonra düzeltmek çok zor. Her adım kontrol edilip kapatılır.' },
+      { text: 'Mağazanın ana sayfası. Hangi düzenin işe yarayacağı merak ediliyor.', bin: 'rounds', why: 'Bugün dene, yarın sonuca bak, öbür gün değiştir.' },
+      { text: 'Kuralları yasada yazan, 1 Ocak’ta başlayacak bir vergi hesabı.', bin: 'order', why: 'Hem ne yapılacağı hem tarih belli. Denenecek değil, eksiksiz yapılacak bir iş.' },
+      { text: 'Komşuların buluşması için bir uygulama. İstekler konuştukça çıkıyor.', bin: 'rounds', why: 'İnsanlar ilk hâlini görünce asıl istediklerini söyler.' },
+    ],
+    change: {
+      request: 'Bilet makinesi işini aldınız.',
+      detail: 'İş başladı ve parçalara ayrıldı. Tek bir projenin her parçası aynı şekilde mi yürümeli?',
+      cards: [
+        { text: 'Makinenin metal kasası üretime gidecek.', bin: 'order', why: 'Üretimden sonra değişmez. Önce kartondan maketini dene, sonra onayla.' },
+        { text: 'Ekrandaki yazılar. İnternetten güncellenebiliyor, yolcular sık soru soruyor.', bin: 'rounds', why: 'Değiştirmek ucuz ve yolcular her hafta yeni bir şey öğretiyor.' },
+        { text: 'Elektrik bağlantısı için resmi güvenlik onayı alınacak.', bin: 'order', why: 'Kurallar belli. Onaydan sonra yapılan her değişiklik onayı baştan başlatır.' },
+      ],
+    },
+    debrief: {
+      title: 'Aynı projede ikisi birlikte olabilir',
+      paragraphs: [
+        'Kasa sırayla yapıldı, ekrandaki yazılar turlarla gelişti. Seçimi modanın değil, değiştirmenin ne kadar pahalı olduğu belirledi.',
+        'Sıralı çalışırken bile kullanıcıya erken bir şey göster. Kartondan bir maket 200 makineden ucuzdur.',
+      ],
+    },
+  },
+};
+
+export const scrum: Phase = {
+  lesson: {
+    problem: 'Bir ekip yemek tarifi uygulamasını altı ay boyunca kimseye göstermeden yaptı. İlk kullanan kişi mutfakta denedi: elleri hamurluydu, ekrana dokunamıyordu, küçük yazıları da okuyamadı. Altı aylık işin çoğu yeniden yapıldı.',
+    idea: [
+      'Scrum, işi kısa ve eşit turlara bölmektir. Bir tura sprint denir, genelde iki hafta sürer. Her turun sonunda gösterilebilen, çalışan bir parça olur.',
+      'Tur dört konuşmayla döner. Planlama: bu turda ne bitecek? Günlük toplantı: bugün takılan var mı? Gösterim: kullanan ne dedi? Değerlendirme: çalışma şeklimizde neyi düzeltelim?',
+      'Üç rol vardır. Ürün sahibi neyin önce yapılacağını seçer. Ekip nasıl yapılacağına karar verir. Scrum master, işleyişin önündeki engelleri kaldırmaya yardım eder.',
+    ],
+    avoidWhen: [
+      'İşler önceden planlanamıyor, gün içinde geliyorsa. Tamir veya destek ekiplerine Kanban daha uygundur.',
+      'Toplantılar yapılıyor ama kimseye bir şey gösterilmiyorsa. Geriye yalnızca takvim kalır.',
+    ],
+    quiz: [
+      { question: 'Bir turun (sprint) sonunda en az ne olmalı?', options: ['Gösterilebilen, çalışan bir parça', 'Uzun bir rapor', 'Bütün ürün'], answer: 0, why: 'Küçük de olsa çalışan bir şey, gerçek bir tepki almanı sağlar.' },
+      { question: 'Günlük toplantı kimin için yapılır?', options: ['Yöneticinin hesap sorması için', 'Müşterinin izlemesi için', 'Ekibin birbirine yardım edebilmesi için'], answer: 2, why: 'On beş dakikada takılan işi görmek içindir, rapor vermek için değil.' },
+      { question: 'Turun ortasında yeni ve acil olmayan bir istek geldi. Ne olur?', options: ['Hemen herkes ona geçer', 'Listeye yazılır, sıradaki planlamada konuşulur', 'Reddedilir'], answer: 1, why: 'En fazla iki hafta bekler. Böylece ekip başladığını bitirebilir.' },
+    ],
+    further: [],
+  },
+  sort: {
+    title: 'Hangi toplantının işi?',
+    brief: 'Tarif uygulaması artık iki haftalık turlarla yapılıyor. Ekipte bu cümleler geçti. Her birini hangi toplantıda konuşmalı?',
+    bins: [
+      { id: 'plan', name: 'Planlama', help: 'Turun başı. Bu turda neyi bitireceğiz?' },
+      { id: 'daily', name: 'Günlük toplantı', help: 'Her gün 15 dakika. Bugün kim takıldı, kim yardım edecek?' },
+      { id: 'review', name: 'Gösterim', help: 'Turun sonu. Çalışan parçayı kullananlara gösterip dinlemek. Adı: sprint review.' },
+      { id: 'retro', name: 'Değerlendirme', help: 'Turun en sonu. Ürünü değil, çalışma şeklimizi konuşmak. Adı: retrospective.' },
+    ],
+    cards: [
+      { text: '“Bu iki haftada sesli okumayı bitirebilir miyiz?”', bin: 'plan', why: 'Tura ne gireceği başında konuşulur.' },
+      { text: '“Dünden beri aynı hataya takıldım, bakabilecek var mı?”', bin: 'daily', why: 'İki hafta beklemesin. Bugün biri yardım etsin.' },
+      { text: '“Mutfakta denedim, yazılar küçük kalıyor.”', bin: 'review', why: 'Kullananın tepkisi. Bir sonraki turun işini belirler.' },
+      { text: '“Testleri hep son güne bırakıyoruz.”', bin: 'retro', why: 'Sorun üründe değil, çalışma şeklinde.' },
+      { text: '“Yeni sesli okumayı şimdi birlikte açıp deneyelim.”', bin: 'review', why: 'Slayt değil, çalışan parça gösterilir.' },
+      { text: '“Bu turun tek cümlelik hedefi ne olsun?”', bin: 'plan', why: 'Hedef belli olunca, sıkışınca neyin bırakılacağı da belli olur.' },
+    ],
+    change: {
+      request: 'Turun ortası, işler karıştı.',
+      detail: 'Beşinci gün. Üç cümle daha geldi.',
+      cards: [
+        { text: '“Can bugün hasta. Yarım kalan işini kim alsın?”', bin: 'daily', why: 'Bugünü ilgilendiriyor, bugün çözülür.' },
+        { text: '“Toplantılarımız hep uzuyor, ne yapsak?”', bin: 'retro', why: 'Çalışma şekliyle ilgili. Turun sonunda sakin kafayla konuşulur.' },
+        { text: '“Alışveriş listesi de istiyorlar. Sıradaki tura sığar mı?”', bin: 'plan', why: 'Bu turu bozmaz. Listeye yazılır, sıradaki planlamada yer aranır.' },
+      ],
+    },
+    debrief: {
+      title: 'Turun amacı hız değil, erken öğrenmek',
+      paragraphs: [
+        'Yazıların küçük olduğunu altı ay sonra değil, iki hafta sonra duydun. Kazanç burada.',
+        'Dört toplantının her biri başka bir soruyu cevaplar. Bir toplantı uzuyorsa çoğu zaman içine başka toplantının sorusu girmiştir.',
+      ],
+    },
+  },
+};
+
+export const kanban: Phase = {
+  lesson: {
+    problem: 'Bisiklet tamircisi hiçbir müşteriyi bekletmemek için gelen her bisiklete hemen başladı. Hafta sonunda altı bisiklet sökülmüş hâlde duruyordu ve hiçbiri bitmemişti. Herkes çok çalışmıştı, hiçbir müşteri bisikletini alamadı.',
+    idea: [
+      'Kanban, işleri bir tahtada görünür yapmaktır. Her iş bir karttır ve soldan sağa ilerler: yapılacak, yapılıyor, bitti. Nerede biriktiğini tahtaya bakan herkes görür.',
+      'Asıl kural sınırdır: aynı anda yapılan iş sayısı sınırlıdır. Sınır doluysa yeni işe başlanmaz, başlanmış olan bitirilir. Az işe birlikte bakmak, çok işe yarım bakmaktan hızlıdır.',
+      'Tur veya bitiş tarihi yoktur. Yer açılınca sıradaki iş çekilir. Bu yüzden işlerin ne zaman geleceği bilinmeyen ekiplere iyi uyar.',
+    ],
+    avoidWhen: [
+      'Belirli bir güne yetişmesi gereken büyük ve tek parça işlerde tahta yetmez, bir plan da gerekir.',
+      'Sınır yazılı ama kimse uymuyorsa. Sınırsız tahta yalnızca uzun bir listedir.',
+    ],
+    quiz: [
+      { question: 'Tahtada “yapılıyor” sütununun sınırı 3 ve üçü de dolu. Sen boştasın. Ne yaparsın?', options: ['Dördüncü işe başlarım', 'Boş otururum', 'Süren işlerden birini bitirmeye yardım ederim'], answer: 2, why: 'Biten iş değerlidir, başlanan iş değil.' },
+      { question: 'Kartlar hep “inceleme” sütununda birikiyor. Bu ne söyler?', options: ['Tıkanıklık incelemede, oraya destek gerek', 'Herkes daha hızlı yazmalı', 'Sütun silinmeli'], answer: 0, why: 'Daha hızlı yazmak yığını büyütür. Önce dar yeri açmak gerekir.' },
+      { question: 'Kanban’ı Scrum’dan ayıran nedir?', options: ['Tahta kullanması', 'Tur olmaması, yer açıldıkça iş çekilmesi', 'Tek kişiyle yapılması'], answer: 1, why: 'Scrum ekipleri de tahta kullanır. Fark, işin turlarla mı yoksa sürekli mi aktığıdır.' },
+    ],
+    further: [],
+  },
+  sort: {
+    title: 'Tamirhane tahtası',
+    brief: 'Tamirhanede artık bir tahta var ve aynı anda en fazla 3 bisiklet tamir ediliyor. Sen de ustalardan birisin. Her durumda sıradaki en doğru hareket ne?',
+    bins: [
+      { id: 'pull', name: 'Yeni iş al', help: 'Sınırda yer var ve bekleyen bir şey yok. En üstteki kartı çek.' },
+      { id: 'help', name: 'Bitirmeye yardım et', help: 'Sınır dolu veya bir yerde iş birikmiş. Önce başlanan bitsin.' },
+      { id: 'unblock', name: 'Engeli kaldır', help: 'Bir iş, dışarıdan bir şey beklediği için ilerlemiyor.' },
+    ],
+    cards: [
+      { text: 'Tamirde 1 bisiklet var. Sen boştasın.', bin: 'pull', why: 'Sınır 3, yer var. Sıradaki bisikleti al.' },
+      { text: 'Tamirde 3 bisiklet var. Sen boştasın.', bin: 'help', why: 'Dördüncüyü sökmek üçünü de yavaşlatır. Birine el ver.' },
+      { text: 'Bir bisiklet 6 gündür yedek parça bekliyor.', bin: 'unblock', why: 'Yanında durmak işe yaramaz. Parçacıyı ara veya başka yerden bul.' },
+      { text: 'Son kontrol için 4 bisiklet sıra bekliyor.', bin: 'help', why: 'Tıkanıklık kontrolde. Yeni tamir bitirmek yığını büyütür.' },
+      { text: 'Müşteri rengi onaylamadığı için boya duruyor.', bin: 'unblock', why: 'Bir telefonla açılacak bir engel.' },
+      { text: 'Bir tamiri bitirdin. Şimdi tamirde 2 bisiklet var, her şey akıyor.', bin: 'pull', why: 'Yer açıldı. Kanban’da iş böyle çekilir.' },
+    ],
+    change: {
+      request: 'Yarın bisiklet yarışı var, dükkân doldu.',
+      detail: 'Herkes telaşlı. Üç yeni durum geldi.',
+      cards: [
+        { text: 'Tamirde 3 bisiklet var. Kapıda bekleyen biri “benimkine de başlayın” diyor.', bin: 'help', why: 'Başlamak onu sevindirir ama kimsenin bisikleti yetişmez. Önce biri bitsin.' },
+        { text: 'Özel anahtar yan dükkânda kalmış, iki tamir onu bekliyor.', bin: 'unblock', why: 'Beş dakikalık yol iki işi birden açar.' },
+        { text: 'İki bisiklet teslim edildi, tamirde 1 bisiklet kaldı.', bin: 'pull', why: 'Yer var. Kapıda bekleyenin sırası şimdi geldi.' },
+      ],
+    },
+    debrief: {
+      title: 'Başlamayı bırak, bitirmeye başla',
+      paragraphs: [
+        'Sınır, insanları yavaşlatmak için değil tıkanıklığı göstermek için var. Sınıra takıldığın an, düzeltilecek yeri buldun demektir.',
+        'Doğru sınırı kimse baştan bilmez. Bir sayı seç, iki hafta dene, işler daha çabuk bitiyor mu diye bak.',
+      ],
+    },
+  },
+};
+
+export const cicd: Phase = {
+  lesson: {
+    problem: 'Pastane sitesini her seferinde Elif elle güncelliyordu: on iki adımlık bir liste vardı. Yılbaşı günü acele etti ve dokuzuncu adımı atladı. Site açıldı ama bütün pasta resimleri kayıptı.',
+    idea: [
+      'CI/CD, bir değişikliğin kullanıcıya giden yolunu makineye yaptırmaktır. Her seferinde aynı adımlar aynı sırayla çalışır, kimse bir adımı unutmaz.',
+      'CI (sürekli birleştirme): her değişiklik gönderildiğinde kod kendiliğinden derlenir ve test edilir. Bir şey bozulduysa dakikalar içinde öğrenirsin.',
+      'CD (sürekli teslim): testlerden geçen kod her an yayına hazır tutulur. Bazı ekipler son düğmeye kendisi basar, bazılarında o da kendiliğinden olur. Bir test kalırsa yol orada durur.',
+    ],
+    avoidWhen: [
+      'Bir kez yayınlanıp bir daha dokunulmayacak küçük bir sayfa. Kurması, elle yapmaktan uzun sürer.',
+      'Testlerin yoksa. Makine o zaman hataları da aynı hızla yayınlar. Önce en önemli birkaç testi yaz.',
+    ],
+    quiz: [
+      { question: 'CI en az neyi yapar?', options: ['Kodu senin yerine yazar', 'Her değişiklikte kodu derler ve test eder', 'Müşterilere e-posta atar'], answer: 1, why: 'Amaç, bozulanı birleştiği anda görmek.' },
+      { question: 'Yol üzerinde bir test kaldı. Ne olmalı?', options: ['Yayın durmalı ve ekip haber almalı', 'Yayın sürmeli, sonra bakılır', 'Test silinmeli'], answer: 0, why: 'Kalan testi geçen bir yol, hiç test olmamasından farksızdır.' },
+      { question: 'Neden adımları elle değil makineyle yaparız?', options: ['İnsanlar yavaş olduğu için sadece', 'Daha havalı olduğu için', 'Her seferinde aynı yapıldığı ve unutulmadığı için'], answer: 2, why: 'Hız da gelir ama asıl kazanç güvendir. Cuma da çalışır, pazartesi de.' },
+    ],
+    further: [],
+  },
+  sort: {
+    title: 'Makine mi, insan mı?',
+    brief: 'Pastane sitesi için kendiliğinden çalışan bir yayın yolu kuruyorsun. Hangi işi makineye verirsin, hangisinde karar insanda kalmalı?',
+    bins: [
+      { id: 'machine', name: 'Makine yapsın', help: 'Her seferinde aynı. Doğru sonucu önceden yazabilirsin.' },
+      { id: 'human', name: 'İnsan karar versin', help: 'Tek bir doğru cevabı yok. Duruma ve insanlara bakmak gerekir.' },
+    ],
+    cards: [
+      { text: 'Her değişiklikte bütün testleri çalıştırmak.', bin: 'machine', why: 'Sıkıcı, tekrarlı ve kuralı belli. Tam makineye göre.' },
+      { text: 'Yeni ana sayfa müşteriye anlaşılır geliyor mu?', bin: 'human', why: 'Test, düğmenin çalıştığını söyler. Anlaşıldığını insan söyler.' },
+      { text: 'Dosyaları sunucuya kopyalamak.', bin: 'machine', why: 'Resimlerin unutulduğu adım buydu.' },
+      { text: 'Hata oranı yazdığınız sınırı geçince eski sürüme dönmek.', bin: 'machine', why: 'Sınırı siz belirlediniz. Gece üçte makine sizden hızlı davranır.' },
+      { text: 'Fiyat artışını müşterilere nasıl duyuracağız?', bin: 'human', why: 'Doğru cümle duruma göre değişir ve sorumluluk ister.' },
+      { text: 'Bu özellik gerçekten yapılmaya değer mi?', bin: 'human', why: 'Yol, yapılanı taşır. Neyin yapılacağını o seçmez.' },
+    ],
+    change: {
+      request: 'Testler artık 40 dakika sürüyor ve bazen boşuna kalıyor.',
+      detail: 'Ekip beklemekten sıkıldı. Şu üç işi de ayır.',
+      cards: [
+        { text: 'Testleri dört bilgisayara bölüp aynı anda çalıştırmak.', bin: 'machine', why: '40 dakika 10 dakikaya yaklaşır ve kimsenin uğraşması gerekmez.' },
+        { text: 'Bazen geçip bazen kalan test düzeltilsin mi, silinsin mi?', bin: 'human', why: 'Gerçek bir hatayı mı gösteriyor, yoksa test mi kötü yazılmış? Birinin bakması gerekir.' },
+        { text: 'Aynı kodda bir geçip bir kalan testleri bulup listelemek.', bin: 'machine', why: 'Sonuçları saymak yeter. Listeyle ne yapılacağına siz karar verirsiniz.' },
+      ],
+    },
+    debrief: {
+      title: 'Makine yolu taşır, yönü insan seçer',
+      paragraphs: [
+        'Tekrar eden her adımı makineye verdin. Geriye kalan zaman, makinenin yapamadığı kararlara kaldı.',
+        'Mortise de böyle yayınlanıyor. Değişiklik birleşince testler çalışır, üç işletim sistemi için paketler kendiliğinden üretilir.',
+      ],
+    },
+  },
+};

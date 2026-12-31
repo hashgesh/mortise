@@ -6,12 +6,12 @@ A desktop app for learning, practising and testing your knowledge of SOLID princ
 
 ## Features
 
-- **Lessons** on the five SOLID principles, all 23 classic design patterns, nine antipatterns and the phases of software development. More topics are planned.
+- **Lessons** on the five SOLID principles, all 23 classic design patterns, nine antipatterns, and the phases and ways of working in software development.
   - Creational: Factory Method, Abstract Factory, Builder, Prototype, Singleton
   - Structural: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy
   - Behavioral: Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor
   - Antipatterns: God Object, Spaghetti Code, Golden Hammer, Lava Flow, Copy-Paste Programming, Singleton Addiction, Premature Optimization, Anemic Domain Model, Magic Numbers
-  - Development process: Requirements, Design, Development, Testing, Release, Maintenance
+  - Development process: Requirements, Design, Development, Testing, Release, Maintenance, Waterfall, Scrum, Kanban, CI/CD
 - **Drawn examples** for every topic: the same request met by a bad design and by the right one, side by side.
 - **Code samples** for every lesson on principles, patterns and antipatterns, before and after, in Java, C#, TypeScript, Python, Go, C++ and Rust.
 - **Quizzes** for each lesson.
